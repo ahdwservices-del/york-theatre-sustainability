@@ -250,7 +250,7 @@ function next(){
   document.getElementById("nextGrid").innerHTML=NEXT.map(([n,t,p])=>{
     const k=st(n),tk=TAKEN.has(n);
     const badge=k==="done"?`<span class="pill done">Done</span>`:tk?`<span class="avail no">Someone's on it</span>`:`<span class="avail">Up for grabs</span>`;
-    return `<div class="ncard"><div class="row"><span class="small muted">Roadmap #${n}</span>${badge}</div><h3>${esc(t)}</h3><p>${esc(p)}</p><div class="go">${k!=="done"&&!tk?`<a class="btn solid" href="roadmap.html#a${n}">Volunteer →</a>`:`<a href="roadmap.html#a${n}">See it on the roadmap →</a>`}</div></div>`;
+    return `<div class="ncard"><div class="row">${badge}</div><h3>${esc(t)}</h3><p>${esc(p)}</p><div class="go">${k!=="done"&&!tk?`<a class="btn solid" href="roadmap.html#a${n}">Volunteer →</a>`:`<a href="roadmap.html#a${n}">See it on the roadmap →</a>`}</div></div>`;
   }).join("");
 }
 score();next();
