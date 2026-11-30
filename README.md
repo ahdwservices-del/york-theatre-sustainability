@@ -9,6 +9,9 @@ Static site of operating theatre sustainability resources.
 - `quiz.html` – Which bin? quiz
 - `propofol.html` – Plan Your Propofol poster
 - `reading.html` – Additional reading: detail, evidence and sources kept off the main pages
+- `projects.html` – Projects hub: one card per project, filterable by role (`?role=anaes` etc.)
+- `gases.html` – Anaesthetic gases project: scoreboard, three habits, low flow progress, what's next with volunteer status, posters, change log
+- `status.js` – shared data: roadmap action status (`ROADMAP_STATUS`), sign-up URL and the project list (`PROJECTS`). Mark an action done here and the roadmap, hub and project pages all update
 - `roadmap.html` – Green Theatres Roadmap: 42 actions with case-example links and volunteer sign-up
 - `drug-waste.html` – Drug waste audit: logs syringes drawn up but not used (site, theatre, drug, propofol / remifentanil mg band, reason) to the "Drug waste" tab of the Apps Script sheet. In the main nav ("Drug audit"). Theatre lists live in both the page and `Code.gs`
 - `apps-script/Code.gs` – Google Apps Script backend for volunteer sign-ups (emails the project lead, returns public names)
