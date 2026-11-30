@@ -82,6 +82,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 .bar .t i.g{background:#e9a400}
 .pc .links{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto;padding-top:4px}
 .pc .links a.sub{font-weight:600;font-size:.92rem}
+.bar a.rm{font-weight:600}
 .empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:30px}
 .start{background:var(--hero);color:var(--hero-ink);border-radius:var(--r);padding:24px 26px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:28px}
 .start p{opacity:.88;margin-top:6px}
@@ -142,11 +143,11 @@ function card(p){
   const main=p.page?`<a class="btn solid" href="${esc(p.page)}">Open project →</a>`:`<a class="btn solid" href="roadmap.html#a${p.acts[0]}">Volunteer →</a>`;
   const subs=p.links.filter(([,u])=>u!==p.page).map(([t,u])=>`<a class="sub" href="${esc(u)}">${esc(t)}</a>`).join("");
   return `<article class="pc ${soon?"soon":"live"}">
-    <div class="head">${pill}<span class="small muted">Roadmap ${p.acts.map(a=>"#"+a).join(", ")}</span></div>
+    <div class="head">${pill}</div>
     <h2>${esc(p.name)}</h2>
     <p>${esc(p.blurb)}</p>
     <div class="doit"><small>You can</small>${esc(p.doit)}</div>
-    <div class="bar"><span>${d} of ${n} done${g?`, ${g} in progress`:""}${open?` · ${open} up for grabs`:""}</span>
+    <div class="bar"><span><a class="rm" href="roadmap.html#a${p.acts[0]}">Roadmap ideas</a>: ${d} of ${n} done${g?`, ${g} in progress`:""}${open?` · ${open} up for grabs`:""}</span>
       <div class="t" role="img" aria-label="${d} of ${n} actions done"><i class="d" style="width:${100*d/n}%"></i><i class="g" style="width:${100*g/n}%"></i></div></div>
     <div class="links">${main}${subs}</div>
   </article>`;
