@@ -11,7 +11,8 @@ Static site of operating theatre sustainability resources.
 - `reading.html` – Additional reading: detail, evidence and sources kept off the main pages
 - `projects.html` – Projects hub: one card per project, filterable by role (`?role=anaes` etc.)
 - `gases.html` – Anaesthetic gases project: scoreboard, three habits, low flow progress, what's next with volunteer status, posters, change log
-- `status.js` – shared data: roadmap action status (`ROADMAP_STATUS`), sign-up URL and the project list (`PROJECTS`). Mark an action done here and the roadmap, hub and project pages all update
+- `status.js` – shared data: roadmap action status (`ROADMAP_STATUS`), sign-up URL, the project list (`PROJECTS`), low flow headline figures (`LOW_FLOW`, shown on home and gases pages; update every three months) and "You said, we did" (`CHANGES`, shown on home, projects and gases pages). Edit here and every page that uses it updates
+- `nav.css` / `nav.js` – shared main menu: Home, Projects, Tools, Learn, Tell us, with dropdowns on wide screens and a single Menu button on phones. The menu markup is repeated in each page; keep the groups the same when adding a page
 - `roadmap.html` – Green Theatres Roadmap: 42 actions with case-example links and volunteer sign-up
 - `drug-waste.html` – Drug waste audit: logs syringes drawn up but not used (site, theatre, drug, propofol / remifentanil mg band, reason) to the "Drug waste" tab of the Apps Script sheet. In the main nav ("Drug audit"). Theatre lists live in both the page and `Code.gs`
 - `apps-script/Code.gs` – Google Apps Script backend for volunteer sign-ups (emails the project lead, returns public names)

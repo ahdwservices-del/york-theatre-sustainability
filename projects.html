@@ -87,26 +87,45 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 .start{background:var(--hero);color:var(--hero-ink);border-radius:var(--r);padding:24px 26px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:28px}
 .start p{opacity:.88;margin-top:6px}
 .start .btn{background:#5fd0c5;color:#062a28}
+.changes{margin-top:40px}
+.changes>p{color:var(--muted);margin-top:4px}
+.ysd{list-style:none;margin:16px 0 0 8px;padding:0;border-left:3px solid var(--line);max-width:720px}
+.ysd li{position:relative;padding:0 0 16px 20px}
+.ysd li::before{content:"";position:absolute;left:-9px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.ysd li.d::before{background:var(--accent)}
+.ysd b{display:block}
+.ysd span{color:var(--muted);font-size:.95rem}
+.ysd small{display:block;color:var(--muted);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 </style>
+<link rel="stylesheet" href="nav.css">
 </head>
 <body>
 <header class="top">
   <div class="topbar">
     <a class="brand" href="index.html#home"><i></i>York Theatre Sustainability</a>
-    <nav aria-label="Main">
-      <a href="index.html#home">Home</a>
-      <a href="projects.html" aria-current="page">Projects</a>
-      <a href="drug-waste.html">Drug waste audit</a>
-      <a href="why-bother.html">Why bother?</a>
-      <a href="boundaries.html">Planet</a>
-      <a href="sixrs.html">6 Rs</a>
-      <a href="index.html#waste-finder">Which bin?</a>
-      <a href="quiz.html">Quiz</a>
-      <a href="index.html#low-flow">Low flow</a>
-      <a href="propofol.html">Propofol</a>
-      <a href="roadmap.html">Roadmap</a>
-      <a href="reading.html">Reading</a>
-      <a href="feedback.html">Tell us</a>
+    <nav aria-label="Main" class="gnav">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navlist"><i aria-hidden="true"></i> Menu</button>
+      <ul class="nav-list" id="navlist">
+        <li><a href="index.html#home">Home</a></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Projects</button><ul class="sub">
+          <li><a href="projects.html" aria-current="page">All projects</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="index.html#low-flow">Low flow results</a></li>
+        </ul></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Tools</button><ul class="sub">
+          <li><a href="index.html#waste-finder">Which bin?</a></li>
+          <li><a href="drug-waste.html">Drug waste audit</a></li>
+          <li><a href="quiz.html">Bin quiz</a></li>
+        </ul></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Learn</button><ul class="sub">
+          <li><a href="why-bother.html">Why bother?</a></li>
+          <li><a href="boundaries.html">Planet health check</a></li>
+          <li><a href="sixrs.html">The 6 Rs</a></li>
+          <li><a href="propofol.html">Plan your propofol</a></li>
+          <li><a href="reading.html">Additional reading</a></li>
+        </ul></li>
+        <li><a href="feedback.html">Tell us</a></li>
+      </ul>
     </nav>
   </div>
 </header>
@@ -119,6 +138,11 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     <p class="count" id="count" aria-live="polite"></p>
   </div>
   <div class="grid" id="grid"></div>
+  <section class="changes" id="changes" aria-labelledby="chH">
+    <h2 id="chH">You said, we did</h2>
+    <p>Everything that has changed so far, newest first. <a href="feedback.html">Tell us what should be next.</a></p>
+    <ul class="ysd" id="changeList"></ul>
+  </section>
   <div class="start">
     <div><h2>Got an idea of your own?</h2><p>The roadmap has 42 ideas. Put your name to one and it could be the next project here.</p></div>
     <a class="btn" href="roadmap.html">See the roadmap →</a>
@@ -162,6 +186,14 @@ document.getElementById("roles").addEventListener("click",e=>{const b=e.target.c
   try{const u=new URL(location.href);role==="any"?u.searchParams.delete("role"):u.searchParams.set("role",role);history.replaceState(null,"",u)}catch(e){}});
 roles();draw();
 if(window.SIGNUP_URL){fetch(window.SIGNUP_URL+"?list=1").then(r=>r.json()).then(j=>{if(j&&Array.isArray(j.taken)){TAKEN=new Set(j.taken.map(Number));draw();}}).catch(()=>{});}
+
+// "You said, we did" from status.js (CHANGES), newest first.
+(function(){
+  const C=(window.CHANGES||[]).slice().reverse();
+  const name=id=>id==="all"?"Whole department":((P.find(p=>p.id===id)||{}).name||"");
+  document.getElementById("changeList").innerHTML=C.map(c=>`<li${c.done?' class="d"':''}><small>${esc(c.when)} · ${esc(name(c.project))}</small><b>${esc(c.what)}</b><span>${esc(c.detail)}</span></li>`).join("");
+})();
 </script>
+<script src="nav.js"></script>
 </body>
 </html>
