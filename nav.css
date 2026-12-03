@@ -1,0 +1,36 @@
+/* Shared main navigation. Markup lives in each page; nav.js adds the dropdowns and the phone menu. */
+.gnav{display:flex;align-items:center;gap:4px;position:relative}
+.gnav ul{list-style:none;margin:0;padding:0}
+.gnav .nav-list{display:flex;gap:4px;align-items:center}
+.gnav .nav-list>li{position:relative}
+.gnav .nav-list>li>a,.gnav .grp-btn{display:inline-flex;align-items:center;gap:6px;color:var(--hero-ink);text-decoration:none;padding:8px 14px;border-radius:999px;font:500 .95rem var(--body);opacity:.88;background:none;border:0;cursor:pointer;min-height:40px}
+.gnav .grp-btn::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.gnav .grp-btn[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
+.gnav .nav-list>li>a:hover,.gnav .grp-btn:hover{opacity:1;background:rgba(255,255,255,.1)}
+.gnav .nav-list>li>a[aria-current="page"],.gnav .grp:has(a[aria-current="page"])>.grp-btn,.gnav .grp.cur>.grp-btn{background:#5fd0c5;color:#062a28;opacity:1;font-weight:600}
+.gnav .sub{display:none;margin:0;position:absolute;top:calc(100% + 6px);left:0;min-width:210px;background:#fff;border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.22);z-index:20}
+.gnav .grp-btn[aria-expanded="true"]+.sub{display:block}
+.gnav .sub a{display:block;opacity:1;padding:10px 14px;border-radius:10px;color:#10302f;text-decoration:none;font:500 .95rem var(--body)}
+.gnav .sub a:hover{background:#dcefec}
+.gnav .sub a[aria-current="page"]{background:#dcefec;color:#0b6e69;font-weight:700}
+.gnav .nav-toggle{display:none;align-items:center;gap:8px;font:600 .95rem var(--body);color:var(--hero-ink);background:rgba(255,255,255,.12);border:0;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer}
+.gnav .nav-toggle i,.gnav .nav-toggle i::before,.gnav .nav-toggle i::after{display:block;width:16px;height:2px;background:currentColor;border-radius:2px;position:relative}
+.gnav .nav-toggle i::before,.gnav .nav-toggle i::after{content:"";position:absolute;left:0}
+.gnav .nav-toggle i::before{top:-5px}.gnav .nav-toggle i::after{top:5px}
+
+@media (max-width:760px){
+  .topbar{position:relative;gap:8px 10px}
+  .gnav{position:static;margin-left:auto}
+  .gnav .nav-toggle{padding:9px 13px}
+  .gnav .nav-toggle{display:inline-flex}
+  .js .gnav .nav-list{display:none}
+  .gnav .nav-list{position:absolute;right:12px;top:calc(100% - 4px);width:min(92vw,340px);max-height:calc(100vh - 90px);overflow:auto;flex-direction:column;align-items:stretch;gap:2px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 16px 40px rgba(0,0,0,.28);z-index:30}
+  .gnav.open .nav-list{display:flex}
+  .gnav .nav-list>li>a,.gnav .grp-btn{color:#10302f;opacity:1;width:100%;border-radius:10px;font-weight:600}
+  .gnav .nav-list>li>a:hover{background:#dcefec}
+  .gnav .grp-btn{cursor:default;pointer-events:none;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#51696a;min-height:0;padding:12px 14px 4px}
+  .gnav .grp-btn::after{display:none}
+  .gnav .grp:has(a[aria-current="page"])>.grp-btn,.gnav .grp.cur>.grp-btn{background:none;color:#51696a}
+  .gnav .sub,.gnav .grp-btn[aria-expanded="true"]+.sub{display:block;position:static;box-shadow:none;padding:0;min-width:0}
+  .gnav .nav-list>li>a[aria-current="page"],.gnav .sub a[aria-current="page"]{background:#dcefec;color:#0b6e69}
+}

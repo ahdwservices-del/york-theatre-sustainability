@@ -106,25 +106,35 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;colo
 @media(max-width:820px){.hero .wrap,.panel,.triple{grid-template-columns:1fr}.stats{margin-top:20px}.ripple{max-width:320px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="nav.css">
 </head>
 <body>
 <header class="top">
   <div class="topbar">
     <a class="brand" href="index.html#home"><i></i>York Theatre Sustainability</a>
-    <nav aria-label="Main">
-      <a href="index.html#home">Home</a>
-      <a href="projects.html">Projects</a>
-      <a href="drug-waste.html">Drug waste audit</a>
-      <a href="why-bother.html" aria-current="page">Why bother?</a>
-      <a href="boundaries.html">Planet</a>
-      <a href="sixrs.html">6 Rs</a>
-      <a href="index.html#waste-finder">Which bin?</a>
-      <a href="quiz.html">Quiz</a>
-      <a href="index.html#low-flow">Low flow</a>
-      <a href="propofol.html">Propofol</a>
-      <a href="roadmap.html">Roadmap</a>
-      <a href="reading.html">Reading</a>
-      <a href="feedback.html">Tell us</a>
+    <nav aria-label="Main" class="gnav">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navlist"><i aria-hidden="true"></i> Menu</button>
+      <ul class="nav-list" id="navlist">
+        <li><a href="index.html#home">Home</a></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Projects</button><ul class="sub">
+          <li><a href="projects.html">All projects</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="index.html#low-flow">Low flow results</a></li>
+        </ul></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Tools</button><ul class="sub">
+          <li><a href="index.html#waste-finder">Which bin?</a></li>
+          <li><a href="drug-waste.html">Drug waste audit</a></li>
+          <li><a href="quiz.html">Bin quiz</a></li>
+        </ul></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Learn</button><ul class="sub">
+          <li><a href="why-bother.html" aria-current="page">Why bother?</a></li>
+          <li><a href="boundaries.html">Planet health check</a></li>
+          <li><a href="sixrs.html">The 6 Rs</a></li>
+          <li><a href="propofol.html">Plan your propofol</a></li>
+          <li><a href="reading.html">Additional reading</a></li>
+        </ul></li>
+        <li><a href="feedback.html">Tell us</a></li>
+      </ul>
     </nav>
   </div>
 </header>
@@ -327,5 +337,6 @@ document.getElementById("examples").innerHTML = examples.map(x => `<div class="e
 document.getElementById("faqs").innerHTML = faqs.map(f => `<details><summary>${esc(f[0])}</summary><div><p>${esc(f[1])}</p></div></details>`).join("");
 }
 </script>
+<script src="nav.js"></script>
 </body>
 </html>

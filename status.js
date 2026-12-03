@@ -34,3 +34,27 @@ window.PROJECTS = [
    roles: ["scrub", "surgeon"], acts: [14, 27, 34, 35],
    links: []}
 ];
+
+// Low flow headline figures. Shown on the home page and the gases page.
+// Update roughly every three months from the anaesthetic machine data.
+window.LOW_FLOW = {
+  period: "York, January to November 2026",
+  stats: [
+    {big: "57%", text: "of our sevoflurane goes to the scavenger, not the patient.", target: "Target: 50% or less"},
+    {big: "2.0 L/min", text: "our usual fresh gas flow once the patient is asleep.", target: "Target: below 1, aim for 0.5"},
+    {big: "1 in 3", text: "sevoflurane cases never get down to 1 L/min.", target: "Target: fewer than 1 in 7"}
+  ]
+};
+
+// "You said, we did": what has changed. Oldest first. "project" matches an id in PROJECTS ("all" = whole department).
+// done: true = finished; false = next step agreed but not done yet.
+// Shown in full on projects.html, the latest few on the home page, and each project's own items on its page.
+window.CHANGES = [
+  {when: "2022", what: "Desflurane removed", detail: "No more desflurane in our theatres.", project: "gases", done: true},
+  {when: "2026", what: "Nitrous oxide pipeline switched off", detail: "No more leaks from the theatre manifold.", project: "gases", done: true},
+  {when: "November 2026", what: "Which bin? finder and quiz", detail: "Look up any item to find the right bin, then test yourself.", project: "waste", done: true},
+  {when: "November 2026", what: "Anonymous Tell us page", detail: "Somewhere to say what gets in the way of doing the green thing.", project: "all", done: true},
+  {when: "November 2026", what: "Drug waste audit started", detail: "Log syringes drawn up but not used, at York, Scarborough and Bridlington.", project: "medicines", done: true},
+  {when: "November 2026", what: "Low flow results shared", detail: "Machine data from York, Scarborough and Bridlington, with three things to change.", project: "gases", done: true},
+  {when: "November 2026", what: "Entonox manifolds added to the roadmap", detail: "Next step: measure how much is lost compared with how much is used.", project: "gases", done: false}
+];
