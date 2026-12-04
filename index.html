@@ -70,7 +70,7 @@ section.block{padding:32px 0 0}
 .btn.ghost{border-color:rgba(255,255,255,.4);color:var(--hero-ink);background:transparent}
 .btn.solid{background:var(--accent);color:var(--accent-ink)}
 .btn.line{border-color:var(--line);color:var(--ink);background:var(--surface)}
-.binrow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.binrow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .binrow button{background:#fff;border:0;border-radius:var(--r);padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#10302f;font:600 .74rem var(--body);text-align:center;cursor:pointer;transition:transform .15s}
 @media (hover:hover){.binrow button:hover{transform:translateY(-3px)}}
 .bincap{font-size:.88rem;opacity:.85;margin-top:10px;text-align:center;max-width:none}
@@ -144,6 +144,8 @@ a.card:hover{border-color:var(--accent)}
 .rbody ul{margin:0;padding-left:18px;font-size:.93rem;display:flex;flex-direction:column;gap:4px}
 .empty{color:var(--muted);text-align:center;padding:38px 16px}
 .tiger{background:repeating-linear-gradient(135deg,#ffd400 0 16px,#141414 16px 32px)!important}
+.rhead.cyto{background:repeating-linear-gradient(135deg,#ffd400 0 16px,#7b2d8e 16px 32px)!important}
+.rhead.cyto>div:not(.ph){background:#4a1257;color:#fff;padding:8px 12px;border-radius:8px}
 .tiger>div:not(.ph){background:#141414;color:#ffd400;padding:8px 12px;border-radius:8px}
 
 /* streams */
@@ -195,8 +197,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 .lf-save-bot strong{display:block;font-family:var(--display);font-size:1.2rem}
 .lf-save-bot span{color:var(--muted);font-size:.92rem}
 .lf-tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (max-width:820px){.lf-stats{grid-template-columns:1fr}.lf-save-bot{grid-template-columns:1fr 1fr}.lf-save-bot>p:first-child{grid-column:1/-1}.lf-tips{grid-template-columns:1fr}.binrow{grid-template-columns:repeat(5,1fr)}.binrow button{font-size:.62rem}.binrow svg{height:52px;width:44px}}
-@media (max-width:420px){.lf-save-bot{grid-template-columns:1fr}.lf-act{gap:12px;padding:14px}.lf-num{width:34px;height:34px;font-size:1rem}.binrow{grid-template-columns:repeat(5,1fr);gap:4px}}
+@media (max-width:820px){.lf-stats{grid-template-columns:1fr}.lf-save-bot{grid-template-columns:1fr 1fr}.lf-save-bot>p:first-child{grid-column:1/-1}.lf-tips{grid-template-columns:1fr}.binrow{grid-template-columns:repeat(6,1fr)}.binrow button{font-size:.62rem}.binrow svg{height:52px;width:44px}}
+@media (max-width:420px){.lf-save-bot{grid-template-columns:1fr}.lf-act{gap:12px;padding:14px}.lf-num{width:34px;height:34px;font-size:1rem}.binrow{grid-template-columns:repeat(6,1fr);gap:4px}}
 @media (max-width:820px){
   header.top{position:static}
   .items{max-height:none;overflow:visible}
@@ -488,7 +490,7 @@ const S={
   no:["Anything that has touched a patient or body fluids. Use the tiger or orange bag.","PPE, drapes, swabs or dressings from a case. Use the tiger or orange bag.","Medicines, empty vials, ampoules or blister packs. Use the blue-lid bin.","Sharps of any kind","Recyclable card, paper, cans and plastic bottles. Use the clear bag.","Liquids, glass, batteries, electrical items and aerosols. These need their own streams."]},
  clear:{name:"Clear bag",sub:"Recycling",kind:"bag",c:"#e9f0f2",t:"#10302f",
   yes:["Clean outer cardboard and paper packaging, including the outer layer of sterile wrap","Clean, uncontaminated plastic film and wrappers","Alcohol hand-gel dispensers and wall-mount boxes, rinsed thoroughly with water and left to dry","Outer packaging from airway kit and circuits"],
-  no:["IV fluid bags and giving sets. These go in the tiger bag because the cannula port can draw back body fluids.","Anything with medicine, chemical or blood residue","Un-rinsed gel containers. These go in the yellow bag.","Paper hand towels, coffee cups and food-contaminated packaging. These go in the black bag."]},
+  no:["IV fluid bags and giving sets. These go in the tiger bag because the cannula port can draw back body fluids.","Anything with medicine, chemical or blood residue","Un-rinsed gel containers. These go in the yellow bag.","Paper hand towels, coffee cups and food-contaminated packaging. These go in the black bag.","Paper or labels with patient or staff details. These go in confidential waste."]},
  tiger:{name:"Tiger bag",sub:"Offensive waste",kind:"bag",c:"#ffd400",t:"#141414",tiger:true,
   yes:["PPE from non-infectious patients (body fluids, no medicines)","IV fluid bags and giving sets with no medicines added and no needle","Dressings, wipes and drapes from non-infectious patients","Non-infectious dressings and drapes from the scrub field","Used airway kit from non-infectious patients: LMAs, tubes, oral and nasal airways, face masks, filters, circuits, catheter mounts and sampling lines"],
   no:["Waste from suspected or confirmed infection. Use the orange bag.","Anything contaminated with medicines or chemicals. Use the yellow bag.","Sharps or free-flowing liquids"]},
@@ -498,15 +500,21 @@ const S={
  yellowbag:{name:"Yellow bag",sub:"Medicine or chemical contaminated, and infectious",kind:"bag",c:"#ffd400",t:"#141414",
   yes:["IV bags, lines and tubing with medicines added, once you have checked there is no needle","PPE and dressings contaminated with medicine and body fluids","Body fluids mixed with medicines or chemicals","Chemically contaminated items","Scrub solution bottles","Airway kit or circuits that a medicine was given through, such as drugs down the tube or a nebuliser in the circuit"],
   no:["Infectious-only waste with no medicines. Use the orange bag.","Sharps. Use the yellow-lid sharps bin.","Clean packaging. Use the clear recycling bag."]},
+ purplebag:{name:"Purple-striped bag",sub:"Soft waste contaminated with cytotoxic drugs",kind:"bag",c:"#6d2077",t:"#ffffff",
+  yes:["Gloves, aprons and gowns worn to prepare or give cytotoxic or cytostatic drugs","IV bags and giving sets used for cytotoxic drugs, once you have checked there is no needle","Catheters used to instil cytotoxic drugs, such as mitomycin into the bladder","Swabs, wipes and dressings contaminated with cytotoxic drugs"],
+  no:["Cytotoxic sharps and any line with a needle on the end. Use the purple-lid bin.","Cytotoxic vials and ampoules. Use the purple-lid bin.","Waste with no cytotoxic contamination","Sharps or free-flowing liquids"]},
+ confidential:{name:"Confidential waste",sub:"Paper with patient or staff details",kind:"bin",c:"#1c6fae",t:"#ffffff",
+  yes:["Printed theatre lists","Copies of anaesthetic charts, care plans and consent forms","Spare patient ID labels and sticker sheets","Handover sheets and notes with patient or staff details"],
+  no:["Clean paper with no personal details. Use the clear bag.","Paper contaminated with blood or body fluids. Use the tiger or orange bag.","Sharps, packaging and general waste"],nosharps:true},
  orangesharps:{name:"Orange-lid sharps bin",sub:"Sharps with no medicine contamination",kind:"bin",c:"#e8590c",t:"#ffffff",
   yes:["Blood-only sharps","Scissors, scalpels and forceps","Uncontaminated metal sharps","Single-use metal laryngoscope blades and handles (batteries removed) and metal stylets","Metal is extracted and recycled from the orange stream. It is not recovered from yellow."],
   no:["Any sharps contaminated with medicines","Soft healthcare waste","Packaging"],fill:true},
  yellowsharps:{name:"Yellow-lid sharps bin",sub:"Medicine-contaminated sharps, non-cytotoxic",kind:"bin",c:"#ffd400",t:"#141414",
   yes:["Needles used to draw up or give medicines","Syringes with the needle still attached and medicine residue","Non-cytotoxic sharps from the anaesthetic room","IV lines with a needle at the end: the entire assembly"],
   no:["Cytotoxic or cytostatic sharps. Use the purple-lid bin.","Blood-only sharps and recyclable metal such as blades, scissors and forceps. Use the orange-lid bin so the metal is recycled."],fill:true},
- purple:{name:"Purple-lid bin",sub:"Cytotoxic and cytostatic waste",kind:"bin",c:"#6d2077",t:"#ffffff",
-  yes:["Cytotoxic or cytostatic drug vials, ampoules and part-used syringes","IV bags and giving sets contaminated with cytotoxic drugs","Gloves, gowns and PPE worn when preparing or giving cytotoxic agents","Wipes, swabs and dressings contaminated with cytotoxic agents","Cytotoxic sharps. Never the yellow-lid bin."],
-  no:["Non-cytotoxic medicines. Use the blue-lid bin or yellow bag.","Uncontaminated waste","Never mix cytotoxic waste with general clinical waste"],fill:true},
+ purple:{name:"Purple-lid bin",sub:"Cytotoxic sharps and medicines",kind:"bin",c:"#6d2077",t:"#ffffff",
+  yes:["Cytotoxic or cytostatic sharps: needles, and syringes with the needle still on","Cytotoxic drug vials and ampoules, empty or part-used","Chemotherapy lines with a needle still on the end: the whole assembly"],
+  no:["Gloves, aprons, gowns, swabs and wipes contaminated with cytotoxic drugs. Use the purple-striped bag.","IV bags, lines and catheters used for cytotoxic drugs, with no needle. Use the purple-striped bag.","Non-cytotoxic medicines. Use the blue-lid bin.","Non-cytotoxic sharps. Use the yellow-lid or orange-lid sharps bin."],fill:true},
  blue:{name:"Blue-lid burn bin",sub:"Pharmaceutical waste, non-cytotoxic",kind:"bin",c:"#1f3fd6",t:"#ffffff",
   yes:["Vials and ampoules, empty or part-used","Blister packs from the anaesthetic room","Syringes with medicine residue, needle removed, not in direct contact with the patient","Empty or part-used vials from the scrub field"],
   no:["Any sharps","Cytotoxic or cytostatic medicines. Use the purple-lid bin.","Needles and needle-attached sharps. Use the yellow-lid sharps bin.","IV bags with medicines. Use the yellow bag."],fill:true,nosharps:true},
@@ -523,26 +531,29 @@ const N={
   ["PPE, swabs, dressings or drapes","Gloves, gowns, wipes, soft waste","soft1"],
   ["Airway or breathing equipment","LMAs, tubes, airways, masks, filters, circuits","air1"],
   ["Packaging or bottles","Wrap, cardboard, film, dispensers","pack1"],
+  ["Paper or labels","Theatre lists, chart copies, patient labels, leaflets","paper1"],
   ["Hand towels, food or drink","Staff waste that never touched a patient","gen1"],
   ["Human tissue","Recognisable tissue or body parts","=red"]]},
  sharp1:{...CYTO,yn:["=purple","sharp2"]},
  sharp2:{q:"Has it been in contact with medicines?",help:"Used to draw up or give a drug, or carrying medicine residue.",yn:["=yellowsharps","=orangesharps"],labels:["Yes, medicines","No, blood only or clean metal"]},
  med1:{...CYTO,yn:["=purple","med2"]},
  med2:{q:"Is a needle still attached?",yn:["=yellowsharps","=blue"]},
- iv1:{...CYTO,yn:["=purple","iv2"]},
+ iv1:{...CYTO,yn:["ivc","iv2"]},
+ ivc:{q:"Check the line end. Is there a needle?",help:"Always check. With a needle, the whole chemotherapy line is a cytotoxic sharp.",yn:["=purple","=purplebag"]},
  iv2:{q:"Check the line end. Is there a needle?",help:"Always check before disposing. If there is, the entire assembly goes in the sharps bin.",yn:["=yellowsharps","iv3"]},
  iv3:{q:"Were medicines added to the bag or given through the line?",yn:["=yellowbag","soft3"]},
- soft1:{...CYTO,yn:["=purple","soft2"]},
+ soft1:{...CYTO,yn:["=purplebag","soft2"]},
  soft2:{q:"Is it contaminated with medicines or chemicals?",help:"Including body fluids mixed with medicines or chemicals.",yn:["=yellowbag","soft3"]},
  soft3:{q:"Is the patient infectious or suspected infectious?",yn:["=orangebag","=tiger"]},
  pack1:{q:"Is it clean and uncontaminated?",help:"No medicine, chemical, blood or body fluid residue.",yn:["pack3","pack2"]},
- pack3:{q:"Is it a recyclable material?",help:"Cardboard, paper, plastic bottles and rigid plastics, tins and cans. Not coffee cups, foil-lined or greasy packaging, or polystyrene. Check what your local recycling takes.",yn:["=clear","=black"],labels:["Yes, recyclable","No, or not sure"]},
+ pack3:{q:"Is it a recyclable material?",help:"Cardboard, paper, plastic bottles and rigid plastics, tins and cans. Not coffee cups, foil-lined or greasy packaging, or polystyrene, and never paper with patient details. Check what your local recycling takes.",yn:["=clear","=black"],labels:["Yes, recyclable","No, or not sure"]},
  gen1:{q:"Has it been in contact with a patient, body fluids or medicines?",yn:["start","gen2"],labels:["Yes","No"]},
  gen2:{q:"What is it?",opts:[["Paper hand towels","","=black"],["Food scraps, coffee cups or greasy wrappers","","=black"],["Drink cans, plastic bottles, clean paper or card","Empty and rinsed","=clear"]]},
  pack2:{q:"What is it contaminated with?",opts:[["Medicine or chemical residue","Including un-rinsed gel and scrub solution","=yellowbag"],["Blood or body fluids only","","soft3"]]},
  air1:{q:"Is it single-use metal?",help:"Metal laryngoscope blades and handles, metal stylets.",yn:["=orangesharps","air2"],labels:["Yes, metal","No, plastic or rubber"]},
  air2:{q:"Has a medicine been given through it or onto it?",help:"For example drugs instilled down the tube or a nebuliser run through the circuit. Saliva, secretions and water-based lubricant do not count.",yn:["=yellowbag","air3"]},
  air3:{q:"Is the patient infectious or suspected infectious?",help:"Include suspected or confirmed respiratory infection such as TB, influenza or COVID-19, and any patient on transmission-based precautions.",yn:["=orangebag","=tiger"]},
+ paper1:{q:"Does it show patient or staff details?",help:"Names, hospital or NHS numbers, dates of birth, patient labels, theatre lists. If in doubt, treat it as confidential.",yn:["=confidential","pack1"]},
  gel:{q:"Has it been rinsed thoroughly with water and left to dry?",yn:["=clear","=yellowbag"]}
 };
 const ITEMS=[
@@ -592,20 +603,34 @@ const ITEMS=[
  ["Plastic film or wrappers","packaging","pack1"],
  ["Alcohol gel dispenser","hand gel bottle","gel"],
  ["Scrub solution bottle","chlorhexidine betadine","=yellowbag"],
- ["Chemotherapy drug or kit","cytotoxic cytostatic","=purple"],
+ ["Chemotherapy vial or ampoule","cytotoxic cytostatic methotrexate","=purple"],
+ ["Gloves or apron used for chemotherapy","cytotoxic cytostatic ppe gown","=purplebag"],
+ ["Chemotherapy IV bag or line","cytotoxic cytostatic infusion giving set","ivc"],
+ ["Catheter used for bladder chemotherapy","mitomycin intravesical cytotoxic","=purplebag"],
+ ["Printed theatre list","paper confidential patient names","=confidential","Patient details must never go in recycling. Confidential waste is shredded, then recycled."],
+ ["Spare patient ID labels","stickers sticker sheet confidential","=confidential"],
+ ["Copy of an anaesthetic chart or care plan","paper record confidential","=confidential"],
  ["Human tissue or body part","anatomical specimen","=red"]
 ];
 let trail=[],cur="start",itemNote="";
 const $=s=>document.querySelector(s);
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-function bagSVG(fill,stroke,tiger,clear){
+function bagSVG(fill,stroke,tiger,clear,stripe){
   const id="t"+Math.random().toString(36).slice(2,7);
   const f=tiger?`url(#${id})`:fill;
-  return `<svg viewBox="0 0 80 96" role="img" aria-hidden="true">${tiger?`<defs><pattern id="${id}" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(0)"><rect width="14" height="14" fill="#ffd400"/><rect width="14" height="6" y="4" fill="#141414"/></pattern></defs>`:""}
+  return `<svg viewBox="0 0 80 96" role="img" aria-hidden="true">${tiger?`<defs><pattern id="${id}" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(0)"><rect width="14" height="14" fill="${fill}"/><rect width="14" height="6" y="4" fill="${stripe||"#141414"}"/></pattern></defs>`:""}
   <path d="M30 14 L26 6 L36 10 L40 4 L44 10 L54 6 L50 14 Z" fill="${f}" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round" ${clear?'fill-opacity=".35"':""}/>
   <path d="M33 14 Q40 18 47 14 L49 22 Q66 30 70 56 Q74 86 56 90 Q40 94 24 90 Q6 86 10 56 Q14 30 31 22 Z" fill="${f}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round" ${clear?'fill-opacity=".35"':""}/>
   <rect x="32" y="15" width="16" height="5" rx="2" fill="${stroke}" opacity=".7"/></svg>`;
+}
+function confSVG(){
+  return `<svg viewBox="0 0 80 96" role="img" aria-hidden="true">
+  <rect x="14" y="14" width="52" height="78" rx="5" fill="#3a9ad9" stroke="#1c5f8f" stroke-width="1.5"/>
+  <rect x="24" y="24" width="32" height="5" rx="2" fill="#123f60"/>
+  <rect x="31" y="50" width="18" height="15" rx="2" fill="#fff" stroke="#123f60" stroke-width="1.4"/>
+  <path d="M34 50 v-5 a6 6 0 0 1 12 0 v5" fill="none" stroke="#fff" stroke-width="3"/>
+  <circle cx="40" cy="57" r="2.2" fill="#123f60"/></svg>`;
 }
 function binSVG(body,lid,label,tall){
   const h=tall?78:62, y=92-h;
@@ -625,10 +650,13 @@ const ART={
   yellowsharps:()=>binSVG("#ffd83b","#ffd83b","6"),
   purple:()=>binSVG("#ffd83b","#7b2d8e","6"),
   blue:()=>binSVG("#ffffff","#1f3fd6","",true),
+  purplebag:()=>bagSVG("#ffd83b","#5b1a6b",true,false,"#7b2d8e"),
+  confidential:()=>confSVG(),
+
   red:()=>binSVG("#b8bec2","#c40000","6",true)
 };
 const art=k=>ART[k]();
-function head(k,big){const s=S[k];return `<div class="rhead${s.tiger?" tiger":""}" style="--sc:${s.c};--st:${s.t}"><div class="ph" aria-label="${esc(s.name)}">${art(k)}</div><div>${big?`<div class="lab">Put it in the</div>`:""}<h3>${esc(s.name)}</h3><div class="sub">${esc(s.sub)}</div></div></div>`}
+function head(k,big){const s=S[k];return `<div class="rhead${s.tiger?" tiger":""}${k==="purplebag"?" cyto":""}" style="--sc:${s.c};--st:${s.t}"><div class="ph" aria-label="${esc(s.name)}">${art(k)}</div><div>${big?`<div class="lab">Put it in the</div>`:""}<h3>${esc(s.name)}</h3><div class="sub">${esc(s.sub)}</div></div></div>`}
 function lists(k){const s=S[k];return `<details class="more"><summary>What else goes in this ${s.kind}?</summary><div><h4>Goes in</h4><ul>${s.yes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>Keep out</h4><ul>${s.no.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></details>`}
 function notes(k){const s=S[k];let n=[];if(s.nosharps)n.push("No sharps in this bin.");if(s.fill)n.push("Never fill past the fill line.");return n}
 function go(dest,label){
@@ -678,11 +706,13 @@ const COMMON={
  yellowbag:["IV bags and lines with a drug added (check there's no needle)","Circuits a nebuliser was run through","Scrub solution bottles","Gel dispensers that haven't been rinsed"],
  orangesharps:["Scalpel blades and suture needles","Single-use scissors and forceps","Metal laryngoscope blades and handles (batteries out)","Metal stylets"],
  yellowsharps:["Needles used to draw up or give drugs","Syringes with the needle still on","Lines with a needle on the end"],
- purple:["Chemotherapy vials, syringes and bags","Sharps used for chemotherapy","Gloves and gowns worn to give chemotherapy"],
+ purple:["Chemotherapy vials and ampoules","Needles and syringes used for chemotherapy","Chemotherapy lines with a needle still on"],
+ purplebag:["Gloves, aprons and gowns worn for chemotherapy","Chemotherapy IV bags and lines (check there's no needle)","Catheters used for bladder chemotherapy such as mitomycin","Swabs and wipes contaminated with chemotherapy"],
+ confidential:["Printed theatre lists","Copies of anaesthetic charts and care plans","Spare patient ID labels","Handover sheets"],
  blue:["Empty or part-used vials and ampoules","Syringes with drug left in, needle off","Blister packs"],
  red:["Recognisable human tissue","Body parts"]
 };
-const KEYNOTE={tiger:"Only from patients who are not infectious, and with no drugs on it.",orangebag:"Only from patients who are, or might be, infectious.",orangesharps:"Only sharps with no drugs on them.",yellowsharps:"Not for chemotherapy sharps: use the purple-lid bin."};
+const KEYNOTE={tiger:"Only from patients who are not infectious, and with no drugs on it.",orangebag:"Only from patients who are, or might be, infectious.",orangesharps:"Only sharps with no drugs on them.",yellowsharps:"Not for chemotherapy sharps: use the purple-lid bin.",purple:"Sharps and medicine containers only. Soft chemotherapy waste goes in the purple-striped bag.",purplebag:"Soft waste only. Chemotherapy sharps and vials go in the purple-lid bin.",confidential:"Shredded, then recycled. If in doubt about a piece of paper, put it here."};
 function binInfo(k){
   const d=$("#binDlg"),n=[...(KEYNOTE[k]?[KEYNOTE[k]]:[]),...notes(k)];
   d.innerHTML=`${head(k,false).replace('</div></div>','</div><button class="x" type="button" aria-label="Close">×</button></div>')}<div class="rbody">${n.map(x=>`<div class="note">${esc(x)}</div>`).join("")}<div><h4>Common things that go in</h4><ul>${COMMON[k].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><a class="btn solid" href="#waste-finder" style="align-self:flex-start">Check something else</a></div>`;
