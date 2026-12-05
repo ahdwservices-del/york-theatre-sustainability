@@ -35,7 +35,9 @@ var EVIDENCE = {
     "a01",
     "a21",
     "a02",
-    "a30"
+    "a30",
+    "a49",
+    "a53"
    ]
   },
   {
@@ -60,7 +62,8 @@ var EVIDENCE = {
     "a37",
     "a11",
     "a15",
-    "a22"
+    "a22",
+    "a54"
    ]
   },
   {
@@ -71,7 +74,8 @@ var EVIDENCE = {
     "a02",
     "a18",
     "a33",
-    "a43"
+    "a43",
+    "a49"
    ]
   },
   {
@@ -85,7 +89,12 @@ var EVIDENCE = {
     "a41",
     "a34",
     "a26",
-    "a36"
+    "a36",
+    "a56",
+    "a57",
+    "a58",
+    "a60",
+    "a50"
    ]
   }
  ],
@@ -1786,6 +1795,435 @@ var EVIDENCE = {
    "why_it_matters": "UK-specific evidence on framing suits NHS staff communications, where health and cost benefits are likely to resonate more than net zero targets.",
    "try_this": "Lead theatre sustainability updates with patient, staff and cost benefits and avoid abstract carbon targets.",
    "caveats": "A secondary guide adapting a national survey; some findings apply to local authority audiences and have not been tested with healthcare staff.",
+   "flags": []
+  },
+  {
+   "id": "a49",
+   "title": "Life cycle greenhouse gas emissions of anesthetic drugs",
+   "authors": "Sherman J, Le C, Lamers V, Eckelman M",
+   "source": "Anesth Analg",
+   "year": 2012,
+   "type": "Study",
+   "theme": "Anaesthetic gases",
+   "design": "Cradle-to-grave life cycle assessment of five anaesthetic drugs (sevoflurane, desflurane, isoflurane, nitrous oxide, propofol), expressed per MAC-hour",
+   "doi": "10.1213/ANE.0b013e31824f6940",
+   "url": null,
+   "headline": "Desflurane had by far the biggest life cycle climate impact of the inhaled agents, while propofol's was thousands of times smaller.",
+   "key_numbers": [
+    {
+     "value": "15× / 20×",
+     "label": "desflurane's impact vs isoflurane / sevoflurane per MAC-hour in oxygen/air"
+    },
+    {
+     "value": "~4 orders",
+     "label": "of magnitude lower: propofol's impact compared with desflurane or nitrous oxide"
+    }
+   ],
+   "key_learning": [
+    "For all the inhaled drugs, the impact is dominated by waste gas vented to the atmosphere, not by manufacture.",
+    "Impacts rise significantly for every agent when given with nitrous oxide.",
+    "Propofol's small impact comes mainly from the electricity used by the syringe pump.",
+    "The authors suggest restricting desflurane and nitrous oxide, avoiding unnecessarily high fresh gas flows and considering waste gas capture."
+   ],
+   "why_it_matters": "This is the classic reference behind many of the gas messages on this site. It shows why the biggest wins are removing desflurane and nitrous oxide and turning the flow down.",
+   "try_this": "Use it as the source when explaining to colleagues why gas choice and flow matter more than almost any other theatre habit.",
+   "caveats": "Published in 2012 and based on the data then available; later work refines individual figures, but the ranking of the agents has held up. Impacts are per MAC-hour, not per operation.",
+   "flags": []
+  },
+  {
+   "id": "a50",
+   "title": "The impact of surgery on global climate: a carbon footprinting study of operating theatres in three health systems",
+   "authors": "MacNeill AJ, Lillywhite R, Brown CJ",
+   "source": "Lancet Planet Health",
+   "year": 2017,
+   "type": "Study",
+   "theme": "Measuring carbon",
+   "design": "Carbon footprinting of surgical suites at three academic hospitals (Canada, USA, UK) over one year (2011), using primary activity data",
+   "doi": "10.1016/S2542-5196(17)30162-6",
+   "url": null,
+   "headline": "Anaesthetic gases and energy were the largest sources of theatre emissions, and theatres used three to six times more energy per area than the hospital as a whole.",
+   "key_numbers": [
+    {
+     "value": "146–232 kg",
+     "label": "CO₂e per operation across the three hospitals"
+    },
+    {
+     "value": "3–6×",
+     "label": "theatre energy intensity compared with the whole hospital"
+    },
+    {
+     "value": "10-fold",
+     "label": "difference in anaesthetic gas emissions between hospitals, linked to desflurane use"
+    }
+   ],
+   "key_learning": [
+    "Annual footprints of the surgical suites ranged from about 3.2 to 5.2 million kg CO₂e.",
+    "Heating, ventilation and air conditioning drove the high energy intensity.",
+    "The authors estimate the carbon footprint of surgery across the three countries at 9.7 million tonnes CO₂e a year.",
+    "Avoiding desflurane and using occupancy-based ventilation were suggested as ways to cut emissions without compromising safety."
+   ],
+   "why_it_matters": "One of the most cited papers on theatre carbon. It supports both the gas message and the \"switch it off when not in use\" message for ventilation.",
+   "try_this": "Ask estates whether theatre ventilation can be set back when theatres are unoccupied.",
+   "caveats": "Data are from 2011 at three large academic hospitals, so current figures will differ. The 3–6× figure refers to energy per unit area, not carbon.",
+   "flags": []
+  },
+  {
+   "id": "a51",
+   "title": "Health care's response to climate change: a carbon footprint assessment of the NHS in England",
+   "authors": "Tennison I, Roschnik S, Ashby B, et al.",
+   "source": "Lancet Planet Health",
+   "year": 2021,
+   "type": "Study",
+   "theme": "Measuring carbon",
+   "design": "Hybrid top-down and bottom-up emissions model for NHS England, Scopes 1, 2 and 3 plus patient and visitor travel, 1990–2019",
+   "doi": "10.1016/S2542-5196(20)30271-0",
+   "url": null,
+   "headline": "The NHS in England emitted about 25 megatonnes of CO₂e in 2019, and most of it came from the supply chain rather than from the care itself.",
+   "key_numbers": [
+    {
+     "value": "25 Mt",
+     "label": "CO₂e from the NHS in England in 2019"
+    },
+    {
+     "value": "62%",
+     "label": "of the footprint came from the supply chain"
+    },
+    {
+     "value": "24%",
+     "label": "from the direct delivery of care"
+    },
+    {
+     "value": "-64%",
+     "label": "fall in emissions per inpatient admission since 1990"
+    }
+   ],
+   "key_learning": [
+    "Total emissions fell 26% between 1990 and 2019.",
+    "Staff commuting plus patient and visitor travel made up about 10%, and commissioned private services about 4%.",
+    "The size of the supply chain share is why what we buy and throw away matters."
+   ],
+   "why_it_matters": "It explains why theatre sustainability is about consumables, drugs and procurement as well as gases and energy.",
+   "try_this": "Use the 62% figure to open a conversation about single-use items and what is really needed in each pack.",
+   "caveats": "Covers NHS England for 2019, before later changes; the hybrid model combines estimates with measured data, and the authors note it is a national picture rather than a guide to one theatre.",
+   "flags": []
+  },
+  {
+   "id": "a52",
+   "title": "The 2025 report of the Lancet Countdown on health and climate change: climate change action offers a lifeline",
+   "authors": "Romanello M, Walawender M, Hsu S-C, et al.",
+   "source": "Lancet",
+   "year": 2025,
+   "type": "Report",
+   "theme": "Climate, health & communication",
+   "design": "Annual global indicator report, tracking 20 indicators of health threats and responses. Figures here are taken from the WHO summary of the report, as no abstract is available in PubMed",
+   "doi": "10.1016/S0140-6736(25)01919-1",
+   "url": "https://www.who.int/news/item/29-10-2025-climate-inaction-is-claiming-millions-of-lives-every-year--warns-new-lancet-countdown-report",
+   "headline": "The annual global health and climate report concludes that climate inaction is already costing lives, and that climate action offers major health benefits.",
+   "key_numbers": [
+    {
+     "value": "546,000",
+     "label": "heat-related deaths a year on average (WHO summary)"
+    },
+    {
+     "value": "+23%",
+     "label": "rise in heat-related mortality since the 1990s"
+    },
+    {
+     "value": "12 of 20",
+     "label": "key indicators of health threats at record levels"
+    }
+   ],
+   "key_learning": [
+    "Governments spent US$956 billion on net fossil fuel subsidies in 2023.",
+    "About 160,000 premature deaths a year were avoided from 2010 to 2022 through reduced coal-derived outdoor air pollution.",
+    "The central message is that the climate crisis is a health crisis, and that acting on it improves health."
+   ],
+   "why_it_matters": "The most authoritative yearly summary to quote when asked why healthcare staff should care, and a good match for the Why bother page.",
+   "try_this": "Check the full report before quoting any figure on the Why bother page, and refresh the numbers each year.",
+   "caveats": "Numbers above are from the WHO summary rather than the full report, and the report is global, not UK-specific.",
+   "flags": []
+  },
+  {
+   "id": "a53",
+   "title": "Minimising the usage of desflurane only by education and removal of the vaporisers: a before-and-after trial",
+   "authors": "Lehmann F, Mader J, Koch C, et al.",
+   "source": "BMC Anesthesiol",
+   "year": 2025,
+   "type": "Study",
+   "theme": "Anaesthetic gases",
+   "design": "Prospective before-and-after trial in a German university hospital of about 1,250 beds, 12 months (2021–22) compared with earlier years",
+   "doi": "10.1186/s12871-025-02982-7",
+   "url": null,
+   "headline": "Taking desflurane vaporisers off machines and teaching staff cut volatile anaesthetic emissions per procedure by 86% in a year, without banning the drug.",
+   "key_numbers": [
+    {
+     "value": "-86%",
+     "label": "CO₂e per procedure from volatile anaesthetics, compared with the year before"
+    },
+    {
+     "value": "-52.1%",
+     "label": "fall already seen in the year before the intervention"
+    },
+    {
+     "value": "€14,549",
+     "label": "fall in hypnotic drug costs"
+    }
+   ],
+   "key_learning": [
+    "The two steps were removing the desflurane vaporisers and educating staff about the climate impact of volatile anaesthetics.",
+    "Use was not formally restricted.",
+    "There was no significant change in sevoflurane or propofol use.",
+    "Extubation time did not change significantly."
+   ],
+   "why_it_matters": "Shows that education plus making the high-impact option harder to reach can work fast and cheaply, a useful model for nitrous oxide or high-flow habits.",
+   "try_this": "Ask whether a default or a removal, rather than a rule, could shift one habit in your theatres.",
+   "caveats": "Single hospital, before-and-after design with no control group, and part of the fall was already under way before the intervention.",
+   "flags": []
+  },
+  {
+   "id": "a54",
+   "title": "Leading anaesthetic organisations call for the removal of pipeline nitrous oxide in the UK and Ireland",
+   "authors": "Royal College of Anaesthetists, Association of Anaesthetists, College of Anaesthesiologists of Ireland, OAA and APAGBI",
+   "source": "Joint consensus statement (RCoA)",
+   "year": null,
+   "type": "Guideline / toolkit",
+   "theme": "Nitrous oxide",
+   "design": "Joint consensus statement from five UK and Irish anaesthetic bodies. The page does not give a date",
+   "doi": null,
+   "url": "https://rcoa.ac.uk/news/leading-anaesthetic-organisations-call-removal-pipeline-nitrous-oxide-uk-ireland",
+   "headline": "UK and Irish anaesthetic bodies recommend decommissioning pipeline nitrous oxide manifolds, finishing by the end of the 2026/27 financial year.",
+   "key_numbers": [
+    {
+     "value": "80–100%",
+     "label": "of nitrous oxide leaks out of most manifolds before reaching the point of delivery"
+    },
+    {
+     "value": "2026/27",
+     "label": "end of the financial year by which the transition should be complete"
+    },
+    {
+     "value": "100+ years",
+     "label": "atmospheric lifetime of nitrous oxide"
+    }
+   ],
+   "key_learning": [
+    "The recommendation covers pipeline pure nitrous oxide only.",
+    "Entonox (the 50:50 nitrous oxide and oxygen mix) is not affected and stays in use, including for labour.",
+    "Point-of-use cylinders remain available where they help patient care."
+   ],
+   "why_it_matters": "This is the national position behind our nitrous oxide roadmap actions, and it explains why Entonox is treated as a separate question.",
+   "try_this": "Check your manifold status against the 2026/27 timeline and keep Entonox out of the same conversation.",
+   "caveats": "A consensus statement, not a trial. The page gives no date, so check the current wording at the link.",
+   "flags": []
+  },
+  {
+   "id": "a55",
+   "title": "Volatile anaesthetic gas capture technologies: recommendation",
+   "authors": "Scottish Health Technologies Group",
+   "source": "Healthcare Improvement Scotland (SHTG)",
+   "year": 2024,
+   "type": "Report",
+   "theme": "Anaesthetic gases",
+   "design": "Health technology assessment advice requested by the Scottish Government, reviewing four small studies, unpublished life cycle data and a staff survey",
+   "doi": null,
+   "url": "https://shtg.scot/media/2470/20240529-vct-recommendation-v10.pdf",
+   "headline": "Scotland's HTA body found insufficient evidence to buy or install volatile gas capture technology, mainly because real-world capture rates look low.",
+   "key_numbers": [
+    {
+     "value": "25%",
+     "label": "capture in a German patient study with desflurane (n=80)"
+    },
+    {
+     "value": "51%",
+     "label": "capture in a UK patient study (n=50)"
+    },
+    {
+     "value": "~94–95%",
+     "label": "in bench studies, which measure lab conditions not clinical use"
+    }
+   ],
+   "key_learning": [
+    "The four studies were small, preliminary and published as letters that were not peer reviewed.",
+    "The authors note no established UK route exists for recycling captured gases.",
+    "Emissions have already fallen with desflurane withdrawal, which reduces the extra benefit capture could add.",
+    "No economic evaluations were found and cost-effectiveness could not be assessed."
+   ],
+   "why_it_matters": "A reminder to be cautious before investing in capture kit. Reducing gas use at source is better evidenced than capturing it afterwards.",
+   "try_this": "Put flow reduction and agent choice ahead of capture technology in any business case.",
+   "caveats": "May 2024 advice; new evidence may have emerged since. It is a Scottish recommendation, not UK-wide policy.",
+   "flags": []
+  },
+  {
+   "id": "a56",
+   "title": "Environmental impact of single-use, reusable, and mixed trocar systems used for laparoscopic cholecystectomies",
+   "authors": "Boberg L, Singh J, Montgomery A, Bentzer P",
+   "source": "PLOS One",
+   "year": 2022,
+   "type": "Study",
+   "theme": "Theatre practice & waste",
+   "design": "Life cycle assessment and life cycle costing at three hospitals in southern Sweden; functional unit 500 procedures, with Monte Carlo simulation",
+   "doi": "10.1371/journal.pone.0271601",
+   "url": null,
+   "headline": "For laparoscopic cholecystectomy, single-use trocars had a far larger climate impact than reusable ones and cost more than twice as much.",
+   "key_numbers": [
+    {
+     "value": "+379%",
+     "label": "climate change impact of single-use compared with reusable trocars"
+    },
+    {
+     "value": "446 kg",
+     "label": "CO₂e difference per 500 procedures"
+    },
+    {
+     "value": "€37,600 vs €17,360",
+     "label": "life cycle cost of single-use vs reusable systems"
+    }
+   ],
+   "key_learning": [
+    "The mixed system had a similar impact to single-use.",
+    "Climate and human health results held up in sensitivity analyses.",
+    "Resource use and ecosystem results were sensitive to how full the sterilisation machines were and to the number of reuses."
+   ],
+   "why_it_matters": "A strong, peer-reviewed example that reusable theatre kit can be better for both climate and cost, as long as sterilisation is used efficiently.",
+   "try_this": "Ask central sterile services what machine fill and reuse numbers would make a reusable option pay off for your commonest single-use item.",
+   "caveats": "Swedish electricity and hospital set-up; a different energy mix or low reuse numbers could change the ecosystem results.",
+   "flags": []
+  },
+  {
+   "id": "a57",
+   "title": "Surgical tray leaning: carbon, efficiency and cost-savings in MAKO robotic-assisted total knee arthroplasty",
+   "authors": "Al-Abbasi G, Brennan C, Ohly N, Gee C",
+   "source": "Ann R Coll Surg Engl",
+   "year": 2025,
+   "type": "QI project",
+   "theme": "Theatre practice & waste",
+   "design": "Quality improvement project: surgeon consensus on redundant instruments, new lean trays, carbon and cost savings calculated over five months",
+   "doi": "10.1308/rcsann.2024.0114",
+   "url": null,
+   "headline": "Removing instruments that were never needed cut one tray per case, saving carbon and money and making counting easier.",
+   "key_numbers": [
+    {
+     "value": "36 of 152",
+     "label": "instruments removed per case"
+    },
+    {
+     "value": "220.85 kg",
+     "label": "CO₂e saved in five months (115 fewer trays reprocessed)"
+    },
+    {
+     "value": "~£5,750",
+     "label": "saved in five months"
+    }
+   ],
+   "key_learning": [
+    "Savings came from less sterilisation (176 kg CO₂e) and fewer tray wraps (44.85 kg CO₂e).",
+    "Staff reported quicker counts, more space and an easier learning curve for new staff.",
+    "Surgeons agreed by consensus which instruments were redundant."
+   ],
+   "why_it_matters": "A clear model for our lean pack work: ask the team what is never used, remove it, and measure what you save.",
+   "try_this": "Run the anonymous pack-item form for one specialty and bring the results to the surgical team.",
+   "caveats": "A single-site QI project in robotic knee surgery, with savings calculated rather than measured and only five months of data.",
+   "flags": []
+  },
+  {
+   "id": "a58",
+   "title": "Optimising paracetamol prescribing for safer, greener, and cost-effective care: lessons from an ongoing emergency department quality improvement project",
+   "authors": "Lakshmanan V, Rosser M",
+   "source": "Cureus",
+   "year": 2025,
+   "type": "QI project",
+   "theme": "Theatre practice & waste",
+   "design": "Ongoing multi-cycle QI project in an emergency department (Royal Preston Hospital), audits from December 2022 to March 2025",
+   "doi": "10.7759/cureus.92108",
+   "url": null,
+   "headline": "Teaching alone did not reduce IV paracetamol prescribing, so the project moved to prompts and feedback.",
+   "key_numbers": [
+    {
+     "value": "~38%",
+     "label": "of 1 g paracetamol doses were IV at baseline"
+    },
+    {
+     "value": "35–40%",
+     "label": "IV share still seen after teaching, through to 2025"
+    }
+   ],
+   "key_learning": [
+    "IV and oral paracetamol give similar pain relief, but IV costs more and has a carbon footprint several times higher.",
+    "Informal teaching sessions did not produce a significant reduction.",
+    "A structured approach with formal teaching, visual prompts and regular feedback was then adopted."
+   ],
+   "why_it_matters": "The lesson for theatres: education on its own does not change habits, so build the change into defaults, order sets and feedback.",
+   "try_this": "Where IV paracetamol is used, check whether the order set or pathway defaults to oral for patients who can swallow.",
+   "caveats": "An ongoing emergency department project, not theatre, and it reports process rather than final outcomes.",
+   "flags": [
+    "pain"
+   ]
+  },
+  {
+   "id": "a59",
+   "title": "Environmental effect of air versus gas tamponade in the management of rhegmatogenous retinal detachment VR surgery: a multicentre study of 3,239 patients",
+   "authors": "Moussa G, Andreatta W, Ch'ng SW, et al.",
+   "source": "PLOS One",
+   "year": 2022,
+   "type": "Study",
+   "theme": "Theatre practice & waste",
+   "design": "Retrospective multicentre comparison of three UK eye centres, 3,239 procedures using intraocular gases",
+   "doi": "10.1371/journal.pone.0263009",
+   "url": null,
+   "headline": "Using air instead of fluorinated gas when clinically suitable, and single-use small canisters, sharply reduced the carbon emissions of retinal surgery.",
+   "key_numbers": [
+    {
+     "value": "-47.0% / -41.1%",
+     "label": "emissions at the centre using air tamponade vs the two others"
+    },
+    {
+     "value": "1.9 kg",
+     "label": "mean CO₂e per patient at that centre, vs 115.9 kg and 7.9 kg elsewhere"
+    }
+   ],
+   "key_learning": [
+    "The centre that used air in 70% of repairs avoided the most damaging gas, SF6.",
+    "Much of the difference between centres came from large multi-use cylinders versus small single-use canisters.",
+    "The authors call for further work on the best option without compromising patient outcomes."
+   ],
+   "why_it_matters": "A reminder that theatre gases include more than anaesthetic gases, and that a gas many specialties use may have a lower-carbon alternative.",
+   "try_this": "Ask any specialty using fluorinated gases whether a lower-impact option or smaller cylinder size is possible.",
+   "caveats": "Retrospective and eye-surgery specific; clinical choice always comes first.",
+   "flags": []
+  },
+  {
+   "id": "a60",
+   "title": "Association between eliminating water from surgical hand antisepsis at a large ophthalmic surgical hospital and cost",
+   "authors": "Javitt MJ, Grossman A, Grajewski A, Javitt JC",
+   "source": "JAMA Ophthalmol",
+   "year": 2020,
+   "type": "Study",
+   "theme": "Theatre practice & waste",
+   "design": "Cost analysis from accounting records and measured sink flow rates at one large US eye hospital, January to March 2019",
+   "doi": "10.1001/jamaophthalmol.2020.0048",
+   "url": null,
+   "headline": "Switching to waterless alcohol-based surgical hand preparation could save tens of thousands of litres of water per theatre each year.",
+   "key_numbers": [
+    {
+     "value": "15.9 L",
+     "label": "water used by a scrub sink in a 2-minute period"
+    },
+    {
+     "value": "61,631 L",
+     "label": "water saved per operating room per year, plus $277 in water and sewer cost"
+    },
+    {
+     "value": "$1,083",
+     "label": "lower supply cost per theatre per year than aqueous soap"
+    }
+   ],
+   "key_learning": [
+    "Alcohol-based scrub is recommended by leading health organisations, yet water-based scrubbing remains common.",
+    "The authors also project large staff-time savings, which depend on local scrub times."
+   ],
+   "why_it_matters": "Supports the \"rub, don't scrub\" action on the roadmap on water and cost grounds.",
+   "try_this": "Check how your teams scrub between cases and talk to infection control about the first-scrub-of-the-list rule.",
+   "caveats": "A financial and water analysis, not a carbon study, from a single US eye hospital. The staff-time savings are projections.",
    "flags": []
   }
  ]
