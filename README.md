@@ -8,7 +8,7 @@ Static site of operating theatre sustainability resources.
 - `sixrs.html` – the 6 Rs wheel, quiz and printable action list
 - `quiz.html` – Which bin? quiz
 - `propofol.html` – Plan Your Propofol poster
-- `evidence.html` – Evidence library: one interactive card per article, guideline or report we have read (headline, key numbers, key learning, why it matters, link to the original), filterable by theme, type and regional/airway/pain. Data lives in `evidence-data.js`; add a new article by copying an item there. In the Learn menu
+- `evidence.html` – Evidence library: one interactive card per article, guideline or report we have read (headline, key numbers, key learning, why it matters, link to the original), filterable by theme, type and regional/airway/pain. Three views: Bookshelf (default; one shelf per theme, tap a spine to open the summary), Cards and Timeline (by year). Linked from the home page "Pick one" cards. Data lives in `evidence-data.js`; add a new article by copying an item there. In the Learn menu
 - `reading.html` – Additional reading: detail, evidence and sources kept off the main pages
 - `projects.html` – Projects hub: one card per project, filterable by role (`?role=anaes` etc.)
 - `gases.html` – Anaesthetic gases project: scoreboard, three habits, low flow progress, what's next with volunteer status, posters, change log
