@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIVA tutorial companion · York Theatre Sustainability</title>
+<meta name="description" content="Interactive TIVA teaching aid: a three-compartment TCI simulator, a context-sensitive half-time explorer and an exam-style quiz. Teaching simulation only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css">
+<style>
+/* VOICE clinical, calm, peer-level teaching aid for anaesthetists
+   IDEA behaves like a TCI syringe-driver screen beside a theatre monitor
+   Site chrome, fonts and colours match the rest of York Theatre Sustainability; propofol-label yellow is the one accent inside the pump screen. */
+:root{
+  --bg:#f1f5f4; --panel:#ffffff; --ink:#10302f; --mute:#51696a; --line:#d3dedc;
+  --accent:#0b6e69; --hero:#0c3f3d; --hero-ink:#eef7f5;
+  --prop:#8a6a00; --propbg:#ffd23f; --opi:#1f6fa8; --warn:#b3261e;
+  --screen:#0e1a12; --screenink:#d8f5dd;
+  --display:"Bricolage Grotesque","Public Sans",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1a1a; --panel:#132524; --ink:#e6f1ef; --mute:#9db5b3; --line:#27403e;
+    --accent:#5fd0c5; --hero:#0a2e2c; --prop:#ffd23f; --opi:#6fb7e8; --warn:#ff8a80; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1a1a; --panel:#132524; --ink:#e6f1ef; --mute:#9db5b3; --line:#27403e;
+  --accent:#5fd0c5; --hero:#0a2e2c; --prop:#ffd23f; --opi:#6fb7e8; --warn:#ff8a80; color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:700}h3{font-size:1.2rem;font-weight:700}
+a{color:var(--accent)}
+.band{padding:clamp(28px,4vw,56px) 0}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.lede{color:var(--mute);max-width:68ch;margin:.6em 0 0;font-size:17px}
+.fig{position:relative;min-height:340px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* site masthead */
+header.top{background:var(--hero);color:var(--hero-ink);position:sticky;top:0;z-index:5}
+.topbar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px 20px;max-width:1120px;margin:0 auto}
+.brand{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--hero-ink);text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
+.brand i{width:14px;height:14px;border-radius:50%;background:#5fd0c5;display:inline-block}
+
+/* page head */
+.hero{border-bottom:1px solid var(--line)}
+.back{display:inline-block;margin-bottom:14px;font-weight:600;text-decoration:none}
+.back:hover{text-decoration:underline}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;background:var(--panel)}
+.label{display:inline-block;background:var(--propbg);color:#15191e;font-family:var(--display);font-weight:700;padding:2px 10px;border-radius:4px;margin-bottom:10px}
+.disc{margin-top:16px;padding:12px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--warn);max-width:68ch;font-size:.95rem}
+
+/* simulator */
+.sim{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}.sim .pump{order:-1}}
+.ctl{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.ctl label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.ctl select,.ctl input[type=number]{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pre{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{min-height:44px;border:0;background:var(--bg);cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.pump{background:#20262d;border-radius:22px;padding:16px;box-shadow:0 18px 40px -24px #000}
+.screen{background:var(--screen);color:var(--screenink);border-radius:12px;padding:16px;font-family:var(--display)}
+.reads{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.reads{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rd small{display:block;font-size:14px;color:#8fb79a;letter-spacing:.02em;font-family:var(--body)}
+.rd b{font-size:clamp(24px,4vw,38px);font-weight:700;white-space:nowrap}
+.rd.t b{color:#ffd23f}
+.screen .fig{min-height:300px;margin-top:10px}
+.scrub{display:flex;gap:12px;align-items:center;margin-top:10px;color:#8fb79a;font-size:16px}
+.scrub input{flex:1;accent-color:#ffd23f;min-height:44px}
+.note{font-size:15px;color:#c9d6cc;margin:8px 2px 0;font-family:var(--body)}.warn{color:#ffb4a9}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:6px;color:#c9d6cc;font-family:var(--body)}
+.key i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px}
+.tasks{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.task{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.task p{margin:.3em 0 0;color:var(--mute)}
+
+/* half-time */
+.cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:28px;align-items:center;margin-top:22px}
+@media(max-width:800px){.cs{grid-template-columns:minmax(0,1fr)}}
+.cs .fig{background:var(--bg);border:1px solid var(--line);border-radius:14px;min-height:320px}
+.bars{display:grid;gap:14px}
+.bar{display:grid;gap:4px}.bar>span{display:flex;justify-content:space-between;font-weight:600}
+.bar div{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.bar div i{display:block;height:100%;border-radius:7px}
+
+/* quiz */
+.qz{display:grid;gap:18px;margin-top:22px}
+.qq{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.qq .k{font-size:13px;font-weight:600;color:var(--accent)}
+.qq p.s{margin:.4em 0 .8em;font-weight:500;font-size:17px}
+.op{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+.op.ok{border-color:#2e7d32;background:light-dark(#e8f5e9,#16301b)}.op.no{border-color:var(--warn);background:light-dark(#fdecea,#3a1a18)}
+.ex{display:none;margin-top:10px;color:var(--mute)}.qq.done .ex{display:block}
+.score{position:sticky;top:64px;z-index:2;background:var(--bg);padding:10px 0;font-weight:600;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.score button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer}
+
+/* teach */
+.tc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.tc div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tc p{margin:.4em 0 0;color:var(--mute)}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:.85rem}
+footer p{margin:.4em 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topbar">
+    <a class="brand" href="index.html#home"><i></i>York Theatre Sustainability</a>
+    <nav aria-label="Main" class="gnav">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navlist"><i aria-hidden="true"></i> Menu</button>
+      <ul class="nav-list" id="navlist">
+        <li><a href="index.html#home">Home</a></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Projects</button><ul class="sub">
+          <li><a href="projects.html">All projects</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="index.html#low-flow">Low flow results</a></li>
+        </ul></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Tools</button><ul class="sub">
+          <li><a href="index.html#waste-finder">Which bin?</a></li>
+          <li><a href="drug-waste.html">Drug waste audit</a></li>
+          <li><a href="quiz.html">Bin quiz</a></li>
+        </ul></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Learn</button><ul class="sub">
+          <li><a href="why-bother.html">Why bother?</a></li>
+          <li><a href="boundaries.html">Planet health check</a></li>
+          <li><a href="sixrs.html">The 6 Rs</a></li>
+          <li><a href="propofol.html">Plan your propofol</a></li>
+          <li><a href="evidence.html">Evidence library</a></li>
+          <li><a href="reading.html">Additional reading</a></li>
+        </ul></li>
+        <li><a href="feedback.html">Tell us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero"><div class="wrap">
+<a class="back" href="index.html#home">&larr; Back to the site</a><br>
+<span class="label">PROPOFOL · TCI</span>
+<h1>TIVA tutorial companion</h1>
+<p class="lede">A live three-compartment simulator, a context-sensitive half-time explorer and a scored exam quiz, to use on your phone during the tutorial.</p>
+<p class="disc"><strong>Teaching simulation only.</strong> Never use these numbers to dose a patient. This page is a learning aid, not a clinical protocol or guideline.</p>
+<nav class="nav" aria-label="On this page"><a href="#sim">Simulator</a><a href="#csht">Half-time explorer</a><a href="#quiz">Exam quiz</a><a href="#teach">Explain it simply</a></nav>
+</div></section>
+
+<section class="band" id="sim"><div class="wrap">
+<h2>See what the pump is thinking</h2>
+<p class="lede">Choose a model and a patient. The trace shows what the model predicts for plasma (Cp) and effect site (Ce). Add a fault to see what actually reaches the brain while the pump keeps predicting.</p>
+<div class="sim" style="margin-top:22px">
+<form class="ctl" id="f" onsubmit="return false">
+<label>Model<select id="model"><option value="schnider">Schnider (propofol)</option><option value="marsh">Marsh, ke0 1.21 (propofol)</option><option value="marsh26">Marsh, ke0 0.26 (Diprifusor)</option></select></label>
+<div><span style="font-size:14px;color:var(--mute)">Target mode</span><div class="seg" role="group" aria-label="Target mode"><button type="button" id="mCe" aria-pressed="true">Effect site</button><button type="button" id="mCp" aria-pressed="false">Plasma</button></div></div>
+<div class="two"><label>Age (y)<input type="number" id="age" value="40" min="16" max="100"></label><label>Sex<select id="sex"><option value="m">Male</option><option value="f">Female</option></select></label></div>
+<div class="two"><label>Weight (kg)<input type="number" id="wt" value="70" min="30" max="250"></label><label>Height (cm)<input type="number" id="ht" value="170" min="120" max="220"></label></div>
+<div class="two"><label>Target (µg/ml)<input type="number" id="tg" value="4" step="0.5" min="0.5" max="12"></label><label>Syringe<select id="conc"><option value="10">1% (10 mg/ml)</option><option value="20">2% (20 mg/ml)</option></select></label></div>
+<div class="two"><label>New target at 15 min<input type="number" id="tg2" value="3" step="0.5" min="0" max="12"></label><label>Fault from minute<select id="fault"><option value="">No fault</option><option value="8">8 (cannula tissued)</option><option value="12">12 (line disconnected)</option><option value="20">20 (syringe empty)</option></select></label></div>
+<div><span style="font-size:14px;color:var(--mute)">Presets</span><div class="two" style="margin-top:4px">
+<button type="button" class="pre" data-p="40,m,70,170">Fit adult</button><button type="button" class="pre" data-p="84,f,52,155">Frail 84 y</button>
+<button type="button" class="pre" data-p="45,f,140,160">BMI 55 woman</button><button type="button" class="pre" data-p="45,m,150,178">BMI 47 man</button></div></div>
+</form>
+<div class="pump" aria-live="polite">
+<div class="screen">
+<div class="reads">
+<div class="rd t"><small>Target</small><b id="rT">4.0</b></div>
+<div class="rd"><small>Cp µg/ml</small><b id="rCp">0</b></div>
+<div class="rd"><small>Ce µg/ml</small><b id="rCe">0</b></div>
+<div class="rd"><small>Rate ml/h</small><b id="rR">0</b></div>
+<div class="rd"><small>Total mg</small><b id="rM">0</b></div>
+</div>
+<div class="fig"><canvas id="cv" role="img" aria-label="Predicted plasma and effect-site propofol concentration over 30 minutes"></canvas></div>
+<div class="key"><span><i style="background:#ffd23f"></i>Cp predicted</span><span><i style="background:#7fd6ff"></i>Ce predicted</span><span><i style="background:#ff6b5e"></i>Ce actually reaching brain</span><span><i style="background:#8fb79a"></i>Target</span></div>
+<label class="scrub">Time <input type="range" id="tm" min="0" max="30" step="0.25" value="2"><span id="tmv" style="min-width:56px;color:#d8f5dd">2.0 min</span></label>
+<p class="note" id="info"></p>
+</div></div>
+</div>
+<div class="tasks">
+<div class="task"><h3>Try 1 · Cp vs Ce</h3><p>Fit adult, Schnider. Switch Effect site to Plasma. Scrub to 2 min: how far is Ce from target in each?</p></div>
+<div class="task"><h3>Try 2 · Marsh vs Schnider</h3><p>Compare the mg given in the first minute. Which model gives the bigger bolus, and why (V1)?</p></div>
+<div class="task"><h3>Try 3 · Frail patient</h3><p>Frail 84 y, effect-site target 4. Look at peak Cp. What would you set instead?</p></div>
+<div class="task"><h3>Try 4 · NAP5 fault</h3><p>Pick a disconnection at 12 min. The pump still shows Ce at target. What would warn you in theatre?</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="csht"><div class="wrap">
+<h2>Context-sensitive half-time explorer</h2>
+<p class="lede">Time for plasma concentration to halve after stopping an infusion that held it constant. Drag the infusion duration. Values come from the published models and differ between models.</p>
+<div class="cs">
+<div class="fig"><svg id="csv" role="img" aria-label="Context-sensitive half-time against infusion duration for fentanyl, propofol and remifentanil"></svg></div>
+<div>
+<label style="display:grid;gap:6px;font-weight:600">Infusion duration: <span id="dv">4 h</span><input type="range" id="dur" min="15" max="480" step="15" value="240" style="min-height:44px;accent-color:var(--accent)"></label>
+<div class="bars" id="bars" style="margin-top:16px"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+<h2>Exam quiz</h2>
+<p class="lede">Primary and Final FRCA style. Answer, then read the explanation. Your score stays on this device only.</p>
+<div class="score"><span id="sc">Score 0 / 0</span><button type="button" id="rs">Start again</button></div>
+<div class="qz" id="qz"></div>
+</div></section>
+
+<section class="band alt" id="teach"><div class="wrap">
+<h2>Explain it simply</h2>
+<p class="lede">One line each, so you can teach the next person.</p>
+<div class="tc">
+<div><h3>Compartments</h3><p>The pump pours into a bath (V1). Sponges (V2, V3) soak drug up early and squeeze it back late. The plughole (k10) is elimination.</p></div>
+<div><h3>Effect site</h3><p>Plasma is the radiator; the brain is the room. The room warms after the radiator, and ke0 is how fast.</p></div>
+<div><h3>Plasma vs effect-site mode</h3><p>Plasma mode sets the radiator and waits. Effect mode turns the radiator up high until the room is warm, then switches off.</p></div>
+<div><h3>Context-sensitive half-time</h3><p>The longer you fill the sponges, the more they give back when you pull the plug, unless the plughole is huge, as with remifentanil.</p></div>
+<div><h3>The number on the pump</h3><p>It is a forecast, not a blood test. If the drug stops reaching the vein, the forecast carries on regardless.</p></div>
+<div><h3>Synergy</h3><p>Propofol turns the lights off; remifentanil disconnects the doorbell. With both, less of each keeps the house quiet.</p></div>
+</div>
+</div></section>
+<footer><div class="wrap">
+<p>Sources: Marsh BJA 1991; Schnider Anesthesiology 1998; Minto Anesthesiology 1997; Shafer fentanyl parameters; Eleveld BJA 2018; NAP5 Chapter 18 (2014); Nimmo et al, AoA/SIVA guidelines for the safe practice of TIVA, Anaesthesia 2019; Jhanji et al, VITAL trial, JAMA 2026;336:1039–49. Simulation uses Euler integration at 1-second steps and a simplified effect-site targeting algorithm; commercial pumps differ in detail.</p>
+<p>Teaching resource, not a clinical protocol. Contains no patient or organisational data. <a href="index.html#home">Back to the site</a></p>
+</div></footer>
+<script src="nav.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const DT=1/60;
+function lbmJames(w,h,s){return s==='m'?1.1*w-128*(w/h)**2:1.07*w-148*(w/h)**2}
+function params(m,age,w,h,s){
+ if(m.startsWith('marsh')){const V1=0.228*w;return{V1,k10:0.119,k12:0.112,k13:0.0419,k21:0.055,k31:0.0033,ke0:m==='marsh'?1.21:0.26}}
+ const L=lbmJames(w,h,s),V1=4.27,V2=18.9-0.391*(age-53),V3=238;
+ const C1=1.89+0.0456*(w-77)-0.0681*(L-59)+0.0264*(h-177),C2=1.29-0.024*(age-53),C3=0.836;
+ return{V1,k10:C1/V1,k12:C2/V1,k13:C3/V1,k21:C2/V2,k31:C3/V3,ke0:0.456}}
+function st(s,r,p){const a1=s[0],a2=s[1],a3=s[2];
+ const d1=r-(p.k10+p.k12+p.k13)*a1+p.k21*a2+p.k31*a3;
+ s[0]=a1+DT*d1;s[1]=a2+DT*(p.k12*a1-p.k21*a2);s[2]=a3+DT*(p.k13*a1-p.k31*a3);
+ s[3]+=DT*p.ke0*(s[0]/p.V1-s[3])}
+function peak(s0,amt,p,iv){const s=s0.slice(),r=amt/iv;let pk=s[3];
+ for(let i=0;i<Math.round(iv/DT);i++){st(s,r,p);if(s[3]>pk)pk=s[3]}
+ for(let i=0;i<600;i++){const b=s[3];st(s,0,p);if(s[3]>pk)pk=s[3];if(s[3]<b)break}return pk}
+function run(p,mode,tg1,tg2,maxR){
+ const s=[0,0,0,0],iv=10/60,rates=[],out=[];let n=0;
+ for(let k=0;k<180;k++){const t=k*iv,tg=t>=15?tg2:tg1;let r=null;
+  if(mode==='ce'&&s[3]<tg*0.995){let lo=0,hi=maxR*iv;
+   if(peak(s,hi,p,iv)<=tg)lo=hi;else for(let j=0;j<22;j++){const m=(lo+hi)/2;if(peak(s,m,p,iv)>tg)hi=m;else lo=m}r=lo/iv}
+  for(let i=0;i<10;i++){let rr=r;if(rr===null){const pr=s[0]+DT*(-(p.k10+p.k12+p.k13)*s[0]+p.k21*s[1]+p.k31*s[2]);rr=Math.min(maxR,Math.max(0,(tg*p.V1-pr)/DT))}
+   st(s,rr,p);rates.push(rr);out.push([++n*DT,s[0]/p.V1,s[3],tg])}}
+ return{rates,out}}
+function actual(p,rates,f){const s=[0,0,0,0];return rates.map((r,i)=>{st(s,(f!==''&&i*DT>=+f)?0:r,p);return s[3]})}
+let R=null,mode='ce';
+function calc(){const m=$('model').value,age=+$('age').value,w=+$('wt').value,h=+$('ht').value,sx=$('sex').value,c=+$('conc').value;
+ let md=mode;if(m==='marsh26'&&md==='ce'){md='cp'}
+ const p=params(m,age,w,h,sx),maxR=1200*c/60,res=run(p,md,+$('tg').value,+$('tg2').value,maxR);
+ res.act=actual(p,res.rates,$('fault').value);res.p=p;res.c=c;res.md=md;
+ const L=lbmJames(w,h,sx),bmi=w/(h/100)**2,peakW=sx==='m'?1.1*h*h/256:1.07*h*h/296;
+ let msg=`V1 ${p.V1.toFixed(1)} L · t½ke0 ${(0.693/p.ke0).toFixed(1)} min · BMI ${bmi.toFixed(0)}`;
+ if(m==='schnider'){msg+=` · James lean mass ${L.toFixed(0)} kg`;if(w>peakW)msg+=` <span class="warn">· Above ${peakW.toFixed(0)} kg the James lean mass falls as weight rises: the model is outside its valid range, and pumps restrict these inputs.</span>`}
+ if(m==='marsh26'&&mode==='ce')msg+=' <span class="warn">· Diprifusor Marsh runs in plasma mode only, so plasma targeting is shown.</span>';
+ if(m.startsWith('marsh')&&bmi>35)msg+=' <span class="warn">· Marsh on total body weight overestimates dose in obesity; UK practice often uses adjusted body weight or Eleveld.</span>';
+ if(age>=80&&m.startsWith('marsh'))msg+=' <span class="warn">· Marsh ignores age.</span>';
+ $('info').innerHTML=msg;R=res;show()}
+function show(){if(!R)return;const t=+$('tm').value,i=Math.max(0,Math.min(R.out.length-1,Math.round(t/DT)-1)),o=R.out[i];
+ $('tmv').textContent=t.toFixed(1)+' min';$('rT').textContent=o[3].toFixed(1);$('rCp').textContent=o[1].toFixed(1);$('rCe').textContent=o[2].toFixed(1);
+ let a=0;for(let k=Math.max(0,i-9);k<=i;k++)a+=R.rates[k];$('rR').textContent=Math.round(a/Math.min(10,i+1)*60/R.c);
+ let tot=0;for(let k=0;k<=i;k++)tot+=R.rates[k]*DT;$('rM').textContent=Math.round(tot);draw()}
+const cv=$('cv');
+function draw(){if(!R)return;const W=cv.clientWidth,H=cv.clientHeight,d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;const g=cv.getContext('2d');g.scale(d,d);g.clearRect(0,0,W,H);
+ const L=34,B=24,mx=Math.max(6,Math.ceil(Math.max(...R.out.map(o=>o[1]))*1.05)),x=t=>L+(W-L-6)*t/30,y=v=>(H-B)-(H-B-8)*Math.min(v,mx)/mx;
+ g.font='13px "Public Sans", sans-serif';g.fillStyle='#8fb79a';g.strokeStyle='#22382a';g.lineWidth=1;
+ const step=mx>12?4:2;for(let v=0;v<=mx;v+=step){g.beginPath();g.moveTo(L,y(v));g.lineTo(W,y(v));g.stroke();g.fillText(v,6,y(v)+4)}
+ for(let t=0;t<=30;t+=W<520?10:5){g.fillText(t+(t===30?' min':''),x(t)-(t===30?30:4),H-6)}
+ const line=(f,c,w,dash)=>{g.beginPath();g.setLineDash(dash||[]);g.strokeStyle=c;g.lineWidth=w;R.out.forEach((o,i)=>{if(i%3)return;const X=x(o[0]),Y=y(f(o,i));i?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke();g.setLineDash([])};
+ line(o=>o[3],'#8fb79a',2,[6,5]);line(o=>o[1],'#ffd23f',3);line(o=>o[2],'#7fd6ff',3);
+ if($('fault').value!=='')line((o,i)=>R.act[i],'#ff6b5e',3,[8,5]);
+ const tx=x(+$('tm').value);g.strokeStyle='#d8f5dd';g.lineWidth=1;g.beginPath();g.moveTo(tx,0);g.lineTo(tx,H-B);g.stroke()}
+new ResizeObserver(draw).observe(cv);
+['model','age','sex','wt','ht','tg','tg2','conc','fault'].forEach(k=>$(k).addEventListener('change',calc));
+$('tm').addEventListener('input',show);
+$('mCe').onclick=()=>{mode='ce';$('mCe').setAttribute('aria-pressed','true');$('mCp').setAttribute('aria-pressed','false');calc()};
+$('mCp').onclick=()=>{mode='cp';$('mCp').setAttribute('aria-pressed','true');$('mCe').setAttribute('aria-pressed','false');calc()};
+document.querySelectorAll('.pre').forEach(b=>b.onclick=()=>{const[a,s,w,h]=b.dataset.p.split(',');$('age').value=a;$('sex').value=s;$('wt').value=w;$('ht').value=h;calc()});
+calc();
+
+/* CSHT */
+function pk(V1,C1,C2,C3,V2,V3){return{V1,k10:C1/V1,k12:C2/V1,k13:C3/V1,k21:C2/V2,k31:C3/V3,ke0:1}}
+const lb=lbmJames(70,170,'m');
+const drugs=[{n:'Fentanyl',c:'var(--ink)',p:{V1:6.09,k10:0.0827,k12:0.471,k13:0.225,k21:0.102,k31:0.006,ke0:1}},
+ {n:'Propofol (Marsh)',c:'var(--prop)',p:params('marsh',40,70,170,'m')},
+ {n:'Remifentanil',c:'var(--opi)',p:pk(5.1+0.072*(lb-55),2.6+0.0191*(lb-55),2.05,0.076,9.82+0.108*(lb-55),5.42)}];
+const durs=[];for(let d=15;d<=480;d+=15)durs.push(d);
+drugs.forEach(D=>{const p=D.p,s=[0,0,0,0];let t=0;D.v=[];
+ durs.forEach(d=>{while(t<d){const pr=s[0]+DT*(-(p.k10+p.k12+p.k13)*s[0]+p.k21*s[1]+p.k31*s[2]);st(s,Math.max(0,(p.V1-pr)/DT),p);t+=DT}
+  const q=s.slice();let h=0;while(q[0]/p.V1>0.5&&h<600){st(q,0,p);h+=DT}D.v.push(h)})});
+const csv=$('csv');
+function drawC(){const W=csv.clientWidth,H=csv.clientHeight,L=44,B=30,T=16,mx=270,x=d=>L+(W-L-14)*d/480,y=v=>T+(H-B-T)*(1-v/mx),du=+$('dur').value;
+ let h='';[0,60,120,180,240].forEach(v=>h+=`<line x1="${L}" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end" font-size="13" fill="var(--mute)">${v}</text>`);
+ [0,120,240,360,480].forEach(d=>h+=`<text x="${x(d)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--mute)">${d/60} h</text>`);
+ h+=`<text x="${L}" y="12" font-size="13" fill="var(--mute)">min</text>`;
+ drugs.forEach(D=>{h+=`<path fill="none" stroke="${D.c}" stroke-width="3" d="M${x(0)} ${y(0)} `+D.v.map((v,i)=>`L${x(durs[i]).toFixed(1)} ${y(v).toFixed(1)}`).join(' ')+'"/>'});
+ h+=`<line x1="${x(du)}" x2="${x(du)}" y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-dasharray="4 4"/>`;csv.innerHTML=h}
+function bars(){const du=+$('dur').value,i=durs.indexOf(du);$('dv').textContent=du<60?du+' min':(du/60)+' h';
+ $('bars').innerHTML=drugs.map(D=>{const v=D.v[i];return`<div class="bar"><span><span>${D.n}</span><span>${v.toFixed(v<10?1:0)} min</span></span><div><i style="width:${Math.max(1.5,v/270*100)}%;background:${D.c}"></i></div></div>`}).join('');drawC()}
+new ResizeObserver(drawC).observe(csv);$('dur').addEventListener('input',bars);bars();
+
+/* Quiz */
+const Q=[
+{k:'Primary · pharmacology',s:'Which statement about propofol is FALSE?',o:['Its pKa is about 11, so it is almost entirely unionised at pH 7.4','Total clearance exceeds hepatic blood flow','The emulsion contains soya bean oil and egg lecithin','After an 8-hour infusion its context-sensitive half-time exceeds that of fentanyl','It potentiates GABA-A receptor chloride currents'],a:3,e:'Fentanyl’s CSHT rises to several hours after long infusions; propofol’s stays far shorter because clearance (hepatic plus extrahepatic, mainly renal and pulmonary) outpaces return from fat.'},
+{k:'Primary · calculation',s:'A 70 kg adult, Marsh model, plasma target 4 µg/ml. Roughly what initial bolus fills V1?',o:['17 mg','28 mg','64 mg','140 mg','280 mg'],a:2,e:'Marsh V1 = 0.228 L/kg × 70 kg ≈ 16 L. Dose = Cp × V1 = 4 mg/L × 16 L ≈ 64 mg. Schnider’s fixed V1 of 4.27 L would need only about 17 mg, which is why Schnider is run in effect-site mode.'},
+{k:'Primary · effect site',s:'The Schnider ke0 is 0.456 min⁻¹. What is the effect-site equilibration half-time?',o:['0.3 min','0.7 min','1.5 min','2.6 min','4.6 min'],a:2,e:'t½ke0 = ln2 ÷ ke0 = 0.693 ÷ 0.456 ≈ 1.5 min. The original Marsh ke0 of 0.26 min⁻¹ gives about 2.6 min.'},
+{k:'Primary · definitions',s:'Context-sensitive half-time is best defined as the time taken for:',o:['Effect-site concentration to halve after a single bolus','Plasma concentration to halve after stopping an infusion that maintained a constant plasma concentration','Half the drug to be eliminated from the body','Plasma concentration to halve during the elimination phase','The patient to wake after stopping an infusion'],a:1,e:'The context is the duration of an infusion designed to keep plasma concentration constant. It is not the elimination half-life, and waking usually needs more than a 50% fall.'},
+{k:'Final · obesity',s:'A 45-year-old woman, 160 cm, 140 kg (BMI 55), needs propofol TCI. Your pump offers Marsh, Schnider and Eleveld. Which is the best choice?',o:['Schnider using total body weight','Marsh using total body weight','Eleveld using total body weight','Schnider using ideal body weight','Manual infusion of 10 mg/kg/h based on total body weight'],a:2,e:'Eleveld was built from datasets including obese adults and scales with total body weight. Schnider uses the James lean mass equation, which falls as weight rises beyond about BMI 36 in women, so pumps restrict it. Marsh on total weight overdoses; Marsh with adjusted body weight is a common alternative where Eleveld is unavailable.'},
+{k:'Final · awareness',s:'During TIVA with rocuronium, arms tucked, BIS climbs from 45 to 72 with rising heart rate. The pump shows Ce 3.5 µg/ml and no alarm. What is the most likely cause?',o:['Pump occlusion','Inadequate remifentanil','Disconnection or a tissued cannula','EMG artefact on the BIS','Model error in an obese patient'],a:2,e:'A disconnection or subcutaneous cannula need not trigger a high-pressure alarm, and the pump keeps predicting Ce regardless. NAP5: keep the cannula visible and patent; give a bolus by another route or volatile while you find the fault.'},
+{k:'Final · monitoring',s:'The 2018 AoA/SIVA TIVA guideline recommends processed EEG monitoring in particular when:',o:['A volatile agent is used','Neuromuscular blockade is used with TIVA','The patient is over 65','Remifentanil is used','Surgery lasts over 2 hours'],a:1,e:'Paralysis removes movement as a warning sign of under-dosing. NAP5 also highlights conversion from volatile to TIVA and transfer as higher-risk moments.'},
+{k:'Final · evidence',s:'In the VITAL trial (2,508 patients aged 50+, major non-cardiac surgery), what differed between TIVA and volatile?',o:['Days alive and at home at 30 days','Mortality at 90 days','Postoperative nausea and vomiting','Delirium on day 3','Major complications'],a:2,e:'Days at home at 30 days were 22.5 vs 22.4 (no difference). PONV (27% vs 36%), thirst and hoarseness were lower with TIVA. The two awareness cases were both in the TIVA arm.'},
+{k:'Final · remifentanil',s:'Why must remifentanil never be given intrathecally or epidurally?',o:['It is too lipid soluble','Its formulation contains glycine','It is metabolised by CSF esterases','It causes chest wall rigidity','It is not licensed in pregnancy'],a:1,e:'Glycine is an inhibitory neurotransmitter in the spinal cord and causes motor dysfunction when given neuraxially.'}];
+let ans={};try{ans=JSON.parse(localStorage.getItem('tivaQ')||'{}')}catch(e){}
+function rq(){$('qz').innerHTML=Q.map((q,i)=>`<div class="qq${ans[i]!=null?' done':''}"><span class="k">Q${i+1} · ${q.k}</span><p class="s">${q.s}</p>${q.o.map((o,j)=>`<button type="button" class="op${ans[i]!=null?(j===q.a?' ok':(j===ans[i]?' no':'')):''}" data-q="${i}" data-o="${j}">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<p class="ex"><b>${ans[i]===q.a?'Correct.':'Answer: '+String.fromCharCode(65+q.a)+'.'}</b> ${q.e}</p></div>`).join('');
+ const n=Object.keys(ans).length,c=Object.entries(ans).filter(([i,v])=>Q[i].a===v).length;$('sc').textContent=`Score ${c} / ${n} answered (of ${Q.length})`}
+$('qz').addEventListener('click',e=>{const b=e.target.closest('.op');if(!b)return;const i=+b.dataset.q;if(ans[i]!=null)return;ans[i]=+b.dataset.o;try{localStorage.setItem('tivaQ',JSON.stringify(ans))}catch(e){}rq()});
+$('rs').onclick=()=>{ans={};try{localStorage.removeItem('tivaQ')}catch(e){}rq()};rq();
+}
+</script>
+</body>
+</html>
