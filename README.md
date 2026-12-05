@@ -9,6 +9,7 @@ Static site of operating theatre sustainability resources.
 - `quiz.html` – Which bin? quiz
 - `propofol.html` – Plan Your Propofol poster
 - `evidence.html` – Evidence library: one interactive card per article, guideline or report we have read (headline, key numbers, key learning, why it matters, link to the original), filterable by theme, type and regional/airway/pain. Three views: Bookshelf (default; one shelf per theme, tap a spine to open the summary), Cards and Timeline (by year). Linked from the home page "Pick one" cards. Data lives in `evidence-data.js`; add a new article by copying an item there. In the Learn menu
+- `qrh.html` – standalone interactive version of the Association of Anaesthetists Quick Reference Handbook (June 2023), self-contained single file, not sustainability content; linked from the home page footer only. Adapted under CC BY-NC-SA 4.0: keep the attribution, licence and non-endorsement wording, keep it non-commercial, and check for a newer QRH edition. Not in the main menu
 - `reading.html` – Additional reading: detail, evidence and sources kept off the main pages
 - `projects.html` – Projects hub: one card per project, filterable by role (`?role=anaes` etc.)
 - `gases.html` – Anaesthetic gases project: scoreboard, three habits, low flow progress, what's next with volunteer status, posters, change log
