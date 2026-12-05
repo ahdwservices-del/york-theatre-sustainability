@@ -1,0 +1,5957 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>QRH Interactive – adapted from the Association of Anaesthetists Quick Reference Handbook (June 2023)</title>
+<!--
+  Adapted from the Quick Reference Handbook (QRH), June 2023 edition, (c) Association of Anaesthetists
+  (formerly AAGBI) 2018-2023, https://anaesthetists.org/Quick-Reference-Handbook
+  Licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0):
+  https://creativecommons.org/licenses/by-nc-sa/4.0/
+  Changes made: reformatted as an interactive single-page web app (steps are tickable, boxes open on tap,
+  search added). Clinical text was transcribed from the PDF; no doses or steps were intentionally altered.
+  This adaptation is NOT endorsed by the Association of Anaesthetists. Not for commercial use.
+  Anything derived from this file must be shared under the same licence.
+-->
+<style>
+:root{
+  --fs:1;
+  --bg:#f3f4f7; --card:#ffffff; --ink:#14171c; --muted:#4d5563; --line:#cfd4dc;
+  --accent:#0b5cd5; --accentink:#fff; --done:#e6f3ea; --curbg:#fff8e1; --cur:#e0a100;
+  --orange:#f79647; --orangeink:#000; --blue:#4f81bd; --blueink:#fff; --purple:#8064a2; --purpleink:#fff;
+  --green:#9bbb59; --greenink:#000; --lightblue:#4bacc6; --lightblueink:#000; --black:#000; --blackink:#fff;
+  --shadow:0 1px 3px rgba(0,0,0,.15);
+}
+:root[data-theme="dark"]{
+  --bg:#0d0f13; --card:#1a1e25; --ink:#eceff4; --muted:#a8b0be; --line:#343b47;
+  --accent:#6aa5ff; --accentink:#001633; --done:#16301f; --curbg:#33290a; --cur:#ffc83d;
+  --shadow:none;
+}
+@media (prefers-color-scheme: dark){
+  :root[data-theme="auto"]{
+    --bg:#0d0f13; --card:#1a1e25; --ink:#eceff4; --muted:#a8b0be; --line:#343b47;
+    --accent:#6aa5ff; --accentink:#001633; --done:#16301f; --curbg:#33290a; --cur:#ffc83d; --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:calc(17px * var(--fs));-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.4}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+.sr{position:absolute;left:-9999px}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:2px solid var(--line);padding:calc(env(safe-area-inset-top) + 6px) 10px 6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:1.05rem;margin:0 auto 0 4px;display:flex;align-items:baseline;gap:8px;min-width:0}
+.top h1 .id{color:var(--muted);font-weight:700}
+.top h1 .ver{font-size:.7rem;color:var(--muted);font-weight:400}
+.tb{min-height:44px;min-width:44px;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.tb:active{transform:scale(.97)}
+.tb.pri{background:var(--accent);color:var(--accentink);border-color:var(--accent)}
+.tb.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--card))}
+.clock{font-variant-numeric:tabular-nums}
+.clock.run{border-color:#d93025;color:#d93025}
+:root[data-theme="dark"] .clock.run{color:#ff8a80;border-color:#ff8a80}
+.wrap{max-width:1250px;margin:0 auto;padding:10px 10px calc(100px + env(safe-area-inset-bottom))}
+.banner{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--cur);border-radius:10px;padding:8px 12px;font-size:.85rem;margin:8px 0}
+/* home */
+.search{position:relative;margin:8px 0}
+.search input{width:100%;font:inherit;font-size:1.2rem;padding:14px 46px 14px 14px;border-radius:12px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+.search input:focus{outline:none;border-color:var(--accent)}
+.search .x{position:absolute;right:6px;top:6px;min-height:44px;min-width:44px;border:none;background:none;font-size:1.4rem}
+.hint{color:var(--muted);font-size:.85rem;margin:2px 4px 8px}
+.sec{margin:18px 0 6px}
+.sec h2{font-size:1.05rem;margin:0}
+.sec p{margin:0 0 6px;color:var(--muted);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.gcard{display:flex;align-items:center;gap:12px;text-align:left;min-height:72px;padding:10px 14px;background:var(--card);border:2px solid var(--line);border-radius:14px;box-shadow:var(--shadow);text-decoration:none;color:inherit}
+.gcard:active{transform:scale(.98)}
+.gcard:focus-visible,.step:focus-visible,.tb:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+.gcard .gid{font-size:1.5rem;font-weight:800;min-width:3.2rem;color:var(--accent)}
+.gcard .gt{font-weight:700;font-size:1.05rem;line-height:1.2}
+.gcard .gv{font-size:.7rem;color:var(--muted);font-weight:400}
+.gcard.big{min-height:84px;border-color:var(--accent);border-width:3px}
+.res{display:flex;flex-direction:column;gap:8px}
+.res .gcard{align-items:flex-start;flex-direction:column;gap:2px}
+.res .gcard .row{display:flex;gap:12px;align-items:center}
+.snip{font-size:.85rem;color:var(--muted)}
+mark{background:#ffe27a;color:#000;border-radius:3px;padding:0 2px}
+.empty{padding:20px;text-align:center;color:var(--muted)}
+/* guideline layout */
+.intro{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.intro p{margin:4px 0}
+.lay{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media (min-width:900px){.lay{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.aside{position:sticky;top:72px;max-height:calc(100vh - 90px);overflow:auto;padding-right:4px}.chips{display:none!important}}
+.progress{display:flex;align-items:center;gap:10px;margin:6px 0}
+.bar{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#2e9d57;width:0}
+.steps{display:flex;flex-direction:column;gap:8px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:12px;background:var(--card);border:3px solid var(--line);border-radius:14px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:var(--shadow)}
+.step .num{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--ink);color:var(--card);font-weight:800;font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+.step .st{font-size:1.18rem;font-weight:600}
+.step .subs{margin-top:6px;font-size:1.05rem;font-weight:400}
+.step.cur{border-color:var(--cur);background:var(--curbg)}
+.step.done{background:var(--done);border-color:#2e9d57}
+.step.done .st,.step.done .subs{opacity:.62}
+.step.done .num{background:#2e9d57;color:#fff}
+.step.done .num span{display:none}.step.done .num::after{content:"✓"}
+.step.trunc{border-style:dashed}
+.it{position:relative;padding-left:1.1rem;margin:3px 0}
+.it.b::before{content:"•";position:absolute;left:.2rem}
+.it.s{margin-left:1.2rem}.it.s::before{content:"◦";position:absolute;left:.2rem}
+.it.t{padding-left:0}.it.ind{margin-left:1.2rem}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px}
+.branch{border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:color-mix(in srgb,var(--card) 70%,var(--bg))}
+.branch b{display:block}
+button.xref{font:inherit;font-weight:800;padding:2px 8px;margin:0 2px;border-radius:8px;border:2px solid var(--accent);background:var(--card);color:var(--accent);min-height:32px}
+button.bpill{font:inherit;font-weight:800;padding:2px 9px;margin:0 2px;border-radius:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);min-height:32px}
+/* boxes */
+.box{border:3px solid var(--bc);border-radius:10px;margin:0 0 12px;background:var(--card);overflow:hidden;scroll-margin-top:80px}
+.box>h3{margin:0;padding:6px 10px;font-size:.95rem;letter-spacing:.02em;background:var(--bc);color:var(--bi)}
+.box .bd{padding:6px 10px 8px;font-size:1.02rem}
+.box.flash{animation:fl 1.2s}
+@keyframes fl{0%,60%{box-shadow:0 0 0 8px var(--accent)}100%{box-shadow:none}}
+.c-orange{--bc:var(--orange);--bi:var(--orangeink)}.c-blue{--bc:var(--blue);--bi:var(--blueink)}.c-purple{--bc:var(--purple);--bi:var(--purpleink)}
+.c-green{--bc:var(--green);--bi:var(--greenink)}.c-lightblue{--bc:var(--lightblue);--bi:var(--lightblueink)}.c-black{--bc:var(--black);--bi:var(--blackink)}
+:root[data-theme="dark"] .c-black,:root[data-theme="auto"] .c-black{--bc:#6b7280}
+@media (prefers-color-scheme: light){:root[data-theme="auto"] .c-black{--bc:#000}}
+.dl .row{padding:5px 0;border-top:1px solid var(--line)}.dl .row:first-child{border-top:none}
+.dl .row b{display:block}
+table.cyl{border-collapse:collapse;width:100%;font-size:.95rem}
+table.cyl th,table.cyl td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+.note{font-size:.85rem;color:var(--muted);font-style:italic;margin-top:4px}
+.loc input{font:inherit;width:100%;padding:8px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin:2px 0 6px}
+.chips{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--card);border-top:2px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto}
+.chip{flex:none;min-height:52px;min-width:52px;padding:6px 12px;border-radius:12px;border:3px solid var(--bc);background:var(--bc);color:var(--bi);font-weight:800;font-size:.95rem;text-align:left;line-height:1.1}
+.chip small{display:block;font-weight:600;font-size:.68rem;max-width:11rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* modal */
+.modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:min(720px,100%);max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:12px 12px calc(16px + env(safe-area-inset-bottom))}
+@media (min-width:900px){.modal{align-items:center}.sheet{border-radius:18px}}
+.sheet .hd{display:flex;gap:8px;margin-bottom:8px;overflow-x:auto}
+.sheet .close{margin-left:auto}
+/* focus */
+.focus{background:var(--card);border:4px solid var(--cur);border-radius:18px;padding:16px;margin:8px 0}
+.focus .fn{font-size:.95rem;color:var(--muted);font-weight:700}
+.focus .ft{font-size:1.8rem;font-weight:800;line-height:1.2;margin:6px 0 10px}
+.focus .subs{font-size:1.35rem}
+.focus .nav{display:flex;gap:10px;margin-top:14px}
+.focus .nav .tb{flex:1;min-height:68px;font-size:1.2rem}
+.next{color:var(--muted);margin-top:12px;font-size:1rem}
+/* footer */
+.foot{margin:24px 0 0;font-size:.8rem;color:var(--muted);border-top:2px solid var(--line);padding-top:10px}
+.foot p{margin:4px 0}
+.info h2{margin-top:22px}
+.info li{margin:4px 0}
+.leg{display:flex;flex-wrap:wrap;gap:6px}.leg span{padding:4px 10px;border-radius:8px;font-weight:700;background:var(--bc);color:var(--bi)}
+@media (max-width:600px){.grid{grid-template-columns:1fr 1fr}.gcard{flex-direction:column;align-items:flex-start;gap:2px;padding:10px}.gcard.big{grid-column:1/-1;flex-direction:row;align-items:center}.top .tb{min-height:42px;padding:4px 10px}.top h1{flex-basis:100%;order:5;margin:0 4px}}
+@media print{.top,.chips,.tb,.progress{display:none!important}body{background:#fff;color:#000}.step{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="qrh-data" type="application/json">[
+ {
+  "id": "1-1",
+  "title": "Key basic plan",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "This Key Basic Plan will detect and identify almost all initial problems, allowing you to fix or temporise. There are specific drills for specific problems later on in the QRH."
+   },
+   {
+    "k": "t",
+    "t": "Using the same systematic approach:"
+   },
+   {
+    "k": "b",
+    "t": "Increases the chance of identifying the problem."
+   },
+   {
+    "k": "b",
+    "t": "Reduces the risk of missing the problem."
+   },
+   {
+    "k": "b",
+    "t": "Limits fixing attention inappropriately."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "CRITICAL CHANGES",
+    "items": [
+     {
+      "k": "t",
+      "t": "If problem worsens significantly or a new problem arises, call for help and go back to START of key basic plan."
+     }
+    ],
+    "c": "orange"
+   },
+   {
+    "key": "B",
+    "title": "ADEQUATE OXYGEN DELIVERY",
+    "items": [
+     {
+      "k": "t",
+      "t": "Altering fresh gas flow may require change of vaporiser setting."
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "C",
+    "title": "AIRWAY",
+    "items": [
+     {
+      "k": "t",
+      "t": "Noise: Listen over the larynx with a stethoscope to get more information (e.g. leak / obstruction)."
+     },
+     {
+      "k": "t",
+      "t": "Tracheal tube: You can pass a suction catheter to check patency."
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "D",
+    "title": "ISOLATE EQUIPMENT",
+    "items": [
+     {
+      "k": "t",
+      "t": "Ventilate lungs using self-inflating bag connected DIRECTLY to tracheal tube connector."
+     },
+     {
+      "k": "t",
+      "t": "DO NOT use the HME filter, angle piece or catheter mount."
+     },
+     {
+      "k": "b",
+      "t": "If increased pressure manually confirmed, re-connect machine."
+     },
+     {
+      "k": "b",
+      "t": "If increased pressure NOT manually confirmed, assume problem with machine/circuit/HME/filter/angle piece/catheter mount: check and replace as indicated."
+     }
+    ],
+    "c": "black"
+   },
+   {
+    "key": "E",
+    "title": "BREATHING",
+    "items": [
+     {
+      "k": "t",
+      "t": "Remember that airway ‘feel’ depends on your APL valve setting and fresh gas flow."
+     },
+     {
+      "k": "t",
+      "t": "You can only “feel” a maximum of what the APL valve is set to."
+     },
+     {
+      "k": "t",
+      "t": "Measured expired tidal volume gives additional information."
+     }
+    ],
+    "c": "purple"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Adequate oxygen delivery (Note Box B)",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Pause surgery if possible."
+     },
+     {
+      "k": "b",
+      "t": "Check fresh gas flow for circuit in use AND check measured FiO2."
+     },
+     {
+      "k": "b",
+      "t": "Visual inspection of entire breathing system including valves and connections."
+     },
+     {
+      "k": "b",
+      "t": "Rapidly confirm reservoir bag moving OR ventilator bellows moving."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "t": "Airway (Box C)",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check position of airway device and listen for noise (including larynx and stomach)."
+     },
+     {
+      "k": "b",
+      "t": "Check capnogram shape compatible with patent airway."
+     },
+     {
+      "k": "b",
+      "t": "Confirm airway device is patent (consider passing suction catheter)."
+     },
+     {
+      "k": "b",
+      "t": "Consider whether you need to isolate equipment (Box D)."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "t": "Breathing",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check chest symmetry, rate, breath sounds, SpO2, measured VTexp, EtCO2."
+     },
+     {
+      "k": "b",
+      "t": "Feel the airway pressure using reservoir bag and APL valve (Box E) <3 breaths."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "t": "Circulation",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check rate, rhythm, perfusion, re-check BP."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "Depth",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Ensure appropriate depth of anaesthesia, analgesia and neuromuscular blockade."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "t": "Consider surgical problem.",
+    "subs": []
+   },
+   {
+    "n": 7,
+    "t": "Call for help if problem not resolving quickly.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "2-1",
+  "title": "Cardiac arrest",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "The probable cause is one or more of: something related to surgery or anaesthesia; the patient’s underlying medical condition; the reason for surgery; equipment failure."
+   },
+   {
+    "k": "t",
+    "t": "The first priority is to start chest compressions, then get help, then find and treat the cause using the guideline."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "POTENTIAL CAUSES",
+    "items": [
+     {
+      "k": "t",
+      "t": "4 H’s, 4 T’s:"
+     },
+     {
+      "k": "t",
+      "t": "Hypoxia (→ 2-2)"
+     },
+     {
+      "k": "t",
+      "t": "Hypovolaemia"
+     },
+     {
+      "k": "t",
+      "t": "Hypo/hyperkalaemia"
+     },
+     {
+      "k": "t",
+      "t": "Hypothermia"
+     },
+     {
+      "k": "t",
+      "t": "Tamponade (→ 3-9)"
+     },
+     {
+      "k": "t",
+      "t": "Thrombosis (→3-5)"
+     },
+     {
+      "k": "t",
+      "t": "Toxins"
+     },
+     {
+      "k": "t",
+      "t": "Tension pneumothorax"
+     },
+     {
+      "k": "t",
+      "t": "Specific peri-operative problems:"
+     },
+     {
+      "k": "t",
+      "t": "Vagal tone"
+     },
+     {
+      "k": "t",
+      "t": "Drug error"
+     },
+     {
+      "k": "t",
+      "t": "Local anaesthetic toxicity (→ 3-10)"
+     },
+     {
+      "k": "t",
+      "t": "Acidosis"
+     },
+     {
+      "k": "t",
+      "t": "Anaphylaxis (→ 3-1)"
+     },
+     {
+      "k": "t",
+      "t": "Embolism, gas/fat/amniotic (→ 3-5)"
+     },
+     {
+      "k": "t",
+      "t": "Massive blood loss (→ 3-2)"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "B",
+    "title": "DRUGS FOR PERI-OPERATIVE CARDIAC ARREST",
+    "items": [
+     {
+      "k": "t",
+      "t": "Fluid bolus 20 ml.kg-1 (adult 500 ml)."
+     },
+     {
+      "k": "t",
+      "t": "Adrenaline 10 µg.kg-1 (adult 1000 µg – may be given in increments)."
+     },
+     {
+      "k": "t",
+      "t": "Atropine 10 µg.kg-1 (adult 0.5-1 mg) if vagal tone likely cause."
+     },
+     {
+      "k": "t",
+      "t": "Amiodarone 5 mg.kg-1 (adult 300 mg) after 3rd shock."
+     },
+     {
+      "k": "t",
+      "t": "Magnesium 50 mg.kg-1 (adult 2 g) for polymorphic VT/hypomagnesaemia."
+     },
+     {
+      "k": "t",
+      "t": "Calcium chloride 10% 0.2 ml.kg-1 (adult 10 ml) for magnesium overdose, hypocalcaemia or hyperkalaemia."
+     },
+     {
+      "k": "t",
+      "t": "Thrombolysis for suspected massive pulmonary embolus."
+     }
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "C",
+    "title": "DEFIBRILLATION",
+    "items": [
+     {
+      "k": "t",
+      "t": "Continue compressions while charging: Biphasic 4 J.kg-1 (adult 150-200 J)"
+     },
+     {
+      "k": "t",
+      "t": "DO NOT check pulse after defibrillation."
+     },
+     {
+      "k": "t",
+      "t": "Use 3 stacked shocks in cardiac catheterisation lab."
+     }
+    ],
+    "c": "green"
+   },
+   {
+    "key": "D",
+    "title": "DON’T FORGET!",
+    "items": [
+     {
+      "k": "b",
+      "t": "Use waveform capnography. No expired CO2 = lungs not being ventilated (assume and exclude oesophageal intubation). Very rarely, absent/minimal expired CO2 = CPR not occurring OR pulmonary circulation disconnected from systemic (e.g. in major trauma). Sudden increase in ETCO2 usually signals return of spontaneous circulation."
+     },
+     {
+      "k": "b",
+      "t": "Optimise position for chest compressions (use overhead for bariatric patients)."
+     },
+     {
+      "k": "b",
+      "t": "Uterine displacement in pregnant patients."
+     },
+     {
+      "k": "b",
+      "t": "Ventilator can free up hands but remember to set to volume control. Minimise intrathoracic pressure: avoid excessive tidal volume and hyperventilation."
+     }
+    ],
+    "c": "purple"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "IMMEDIATE ACTION",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Declare “cardiac arrest” to the theatre team AND note time."
+     },
+     {
+      "k": "b",
+      "t": "Delegate one person (minimum) to chest compressions 100 min-1, depth 5 cm."
+     },
+     {
+      "k": "b",
+      "t": "Call for help: nearby theatres / emergency bell / senior on-call / dial emergency number."
+     },
+     {
+      "k": "b",
+      "t": "Call for cardiac arrest trolley."
+     },
+     {
+      "k": "b",
+      "t": "As soon as possible, delegate task of evaluating potential causes (Box A)."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "t": "Adequate oxygen delivery",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Increase fresh gas flow, give 100% oxygen AND check measured FiO2."
+     },
+     {
+      "k": "b",
+      "t": "Turn off anaesthetic (inhalational or intravenous)."
+     },
+     {
+      "k": "b",
+      "t": "Check breathing system valves working and system connections intact."
+     },
+     {
+      "k": "b",
+      "t": "Rapidly confirm ventilator bellows moving or provide manual ventilation."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "t": "Airway",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check position of airway device and listen for noise (including larynx and stomach)."
+     },
+     {
+      "k": "b",
+      "t": "Confirm airway device is patent (consider passing suction catheter)."
+     },
+     {
+      "k": "b",
+      "t": "If expired CO2 is absent, presume oesophageal intubation until absolutely excluded."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "t": "Breathing",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check chest symmetry, rate, breath sounds, SpO2, measured expired volume, ETCO2."
+     },
+     {
+      "k": "b",
+      "t": "Evaluate the airway pressure using reservoir bag and APL valve."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "Circulation",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check rate and adequacy of chest compressions (visual and ETCO2)."
+     },
+     {
+      "k": "b",
+      "t": "Encourage rotation of personnel performing compressions."
+     },
+     {
+      "k": "b",
+      "t": "If i.v. access fails or impossible use intraosseous (IO) route."
+     },
+     {
+      "k": "b",
+      "t": "Check ECG rhythm for no more than 5 seconds."
+     },
+     {
+      "k": "b",
+      "t": "Follow Resuscitation Council (UK) and ERC Guidelines."
+     },
+     {
+      "k": "b",
+      "t": "See Boxes B and C for reminders about drugs and defibrillation."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "t": "Systematically evaluate potential underlying problems and act accordingly (Box A).",
+    "subs": []
+   },
+   {
+    "n": 7,
+    "t": "If there is return of spontaneous circulation, re-establish anaesthesia.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "2-2",
+  "title": "Hypoxia / desaturation / cyanosis",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Using these steps from start to end should identify any cause of unexpected hypoxia in theatre."
+   },
+   {
+    "k": "t",
+    "t": "Avoid spending excessive time and attention on one aspect until you have run through the whole drill."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "CRITICAL CHANGES",
+    "items": [
+     {
+      "k": "t",
+      "t": "If problem worsens significantly or a new problem arises, call for help and go to START of GUIDELINE 1-1 Key basic plan."
+     }
+    ],
+    "c": "orange"
+   },
+   {
+    "key": "B",
+    "title": "ISOLATE EQUIPMENT",
+    "items": [
+     {
+      "k": "t",
+      "t": "Ventilate using self-inflating bag connected DIRECTLY to tracheal tube connector. DO NOT use HME filter, angle piece or catheter mount:"
+     },
+     {
+      "k": "b",
+      "t": "If problem resolves: assume problem with machine, circuit, HME, filter, angle piece or catheter mount: check and replace."
+     },
+     {
+      "k": "b",
+      "t": "If increased pressure manually confirmed: re-connect machine."
+     }
+    ],
+    "c": "black"
+   },
+   {
+    "key": "C",
+    "title": "AIRWAY PRESSURE",
+    "items": [
+     {
+      "k": "t",
+      "t": "Remember that airway “feel” depends on your APL valve setting. You can only “feel” a maximum of what the APL valve is set to. Measured expired tidal volume gives additional information."
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "D",
+    "title": "POTENTIAL CAUSES AND ACTIONS",
+    "items": [
+     {
+      "k": "b",
+      "t": "Hypoxia with increased airway pressure → 2-3"
+     },
+     {
+      "k": "b",
+      "t": "Inadequate movement or expired volume: assist/increase ventilation."
+     },
+     {
+      "k": "b",
+      "t": "Asymmetrical chest expansion: exclude bronchial intubation/foreign body/pneumothorax."
+     },
+     {
+      "k": "b",
+      "t": "Consider potential actions: tracheal/bronchial suction; bronchodilator; PEEP; diuretic; bronchoscopy."
+     },
+     {
+      "k": "b",
+      "t": "Consider potential causes:"
+     },
+     {
+      "k": "s",
+      "t": "Laryngospasm and stridor → 3-6"
+     },
+     {
+      "k": "s",
+      "t": "Bronchospasm → 3-4"
+     },
+     {
+      "k": "s",
+      "t": "Anaphylaxis → 3-1"
+     },
+     {
+      "k": "s",
+      "t": "Circulatory embolism → 3-5"
+     },
+     {
+      "k": "s",
+      "t": "Cardiac ischaemia (or infarction) → 3-12"
+     },
+     {
+      "k": "s",
+      "t": "Cardiac tamponade → 3-9"
+     },
+     {
+      "k": "s",
+      "t": "Sepsis → 3-14"
+     },
+     {
+      "k": "s",
+      "t": "Malignant hyperthermia crisis → 3-8"
+     },
+     {
+      "k": "s",
+      "t": "Aspiration, pulmonary oedema, congenital heart disease"
+     }
+    ],
+    "c": "purple"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Adequate oxygen delivery",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Pause surgery if possible."
+     },
+     {
+      "k": "b",
+      "t": "Increase fresh gas flow AND give 100% oxygen AND check measured FiO2."
+     },
+     {
+      "k": "b",
+      "t": "Visual inspection of entire breathing system including valves and connections."
+     },
+     {
+      "k": "b",
+      "t": "Rapidly confirm reservoir bag moving OR ventilator bellows moving."
+     },
+     {
+      "k": "b",
+      "t": "If SpO2 low, is it accurate? Consider whether poor perfusion could be the problem."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "t": "Airway",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check position of airway device and listen for noise (including over larynx and stomach)."
+     },
+     {
+      "k": "b",
+      "t": "Check capnogram shape compatible with patent airway."
+     },
+     {
+      "k": "b",
+      "t": "Confirm airway device is patent (consider passing suction catheter)."
+     },
+     {
+      "k": "b",
+      "t": "Isolate patient from anaesthetic machine and breathing system (Box B)."
+     },
+     {
+      "k": "b",
+      "t": "Once machine/breathing system problem excluded, consider whether airway device should be replaced or its type changed."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "t": "Breathing",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check chest symmetry, rate, breath sounds, SpO2, measured VTexp, ETCO2."
+     },
+     {
+      "k": "b",
+      "t": "Feel the airway pressure using reservoir bag and APL valve (Box C) <3 breaths."
+     },
+     {
+      "k": "b",
+      "t": "Consider potential causes and actions (Box D)."
+     },
+     {
+      "k": "b",
+      "t": "Consider muscle relaxation to optimise ventilation."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "t": "Circulation",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check heart rate, rhythm, perfusion, recheck blood pressure."
+     },
+     {
+      "k": "b",
+      "t": "If circulation unstable, consider if this is secondary to hypoxia."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "Depth",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Ensure adequate depth of anaesthesia and analgesia."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "t": "If not resolving call for help AND check arterial blood gas, 12-lead ECG, chest X-ray.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "2-3",
+  "title": "Increased airway pressure",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Using these steps from start to end should identify any cause of increased airway pressure in theatre."
+   },
+   {
+    "k": "t",
+    "t": "Avoid spending excessive time and attention on one aspect until you have run through the whole guideline."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "CRITICAL CHANGES",
+    "items": [
+     {
+      "k": "t",
+      "t": "If problem worsens significantly or a new problem arises, call for help and go back to START of 1-1 Key basic plan"
+     }
+    ],
+    "c": "orange"
+   },
+   {
+    "key": "B",
+    "title": "FEEL THE AIRWAY PRESSURE",
+    "items": [
+     {
+      "k": "t",
+      "t": "Remember that airway “feel” depends on your APL valve setting."
+     },
+     {
+      "k": "t",
+      "t": "You can only “feel” a maximum of what the APL valve is set to."
+     },
+     {
+      "k": "t",
+      "t": "Measured expired tidal volume gives additional information."
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "C",
+    "title": "EXCLUDE ANAESTHETIC MACHINE/BREATHING SYSTEM PROBLEM",
+    "items": [
+     {
+      "k": "t",
+      "t": "Ventilate lungs using self-inflating bag connected DIRECTLY to tracheal tube connector."
+     },
+     {
+      "k": "t",
+      "t": "DO NOT use HME filter, angle piece or catheter mount."
+     },
+     {
+      "k": "b",
+      "t": "If increased pressure manually confirmed, re-connect machine"
+     },
+     {
+      "k": "b",
+      "t": "If problem resolved, assume problem with machine, circuit, HME, filter, angle piece or catheter mount: check and replace."
+     }
+    ],
+    "c": "black"
+   },
+   {
+    "key": "D",
+    "title": "POTENTIAL CAUSES AND ACTIONS",
+    "items": [
+     {
+      "k": "b",
+      "t": "Inadequate neuromuscular blockade."
+     },
+     {
+      "k": "b",
+      "t": "If laparoscopic surgery, consider releasing pneumoperitoneum and levelling patient position."
+     },
+     {
+      "k": "b",
+      "t": "Consider potential causes:"
+     },
+     {
+      "k": "s",
+      "t": "Laryngospasm and stridor → 3-6"
+     },
+     {
+      "k": "s",
+      "t": "Bronchospasm → 3-4"
+     },
+     {
+      "k": "s",
+      "t": "Anaphylaxis → 3-1"
+     },
+     {
+      "k": "s",
+      "t": "Circulatory embolus → 3-5"
+     },
+     {
+      "k": "s",
+      "t": "Aspiration, pulmonary oedema; bronchial intubation; foreign body; pneumothorax."
+     },
+     {
+      "k": "b",
+      "t": "Consider potential actions: tracheal/bronchial suction; bronchodilator; PEEP; diuretic; bronchoscopy."
+     }
+    ],
+    "c": "purple"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Adequate oxygen delivery",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Pause surgery if possible."
+     },
+     {
+      "k": "b",
+      "t": "Consider surgery related cause."
+     },
+     {
+      "k": "b",
+      "t": "Increase fresh gas flow AND give 100% oxygen AND check measured FiO2."
+     },
+     {
+      "k": "b",
+      "t": "Visual inspection of entire breathing system including valves and connections."
+     },
+     {
+      "k": "b",
+      "t": "Rapidly confirm reservoir bag moving OR ventilator bellows moving."
+     },
+     {
+      "k": "b",
+      "t": "Confirm increased airway pressure by switching to hand ventilation (<3 breaths) (Box B)."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "t": "Airway",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check position of airway device and listen for noise (including larynx and stomach)."
+     },
+     {
+      "k": "b",
+      "t": "Check capnogram shape compatible with patent airway."
+     },
+     {
+      "k": "b",
+      "t": "Confirm airway device is patent (consider passing suction catheter)."
+     },
+     {
+      "k": "b",
+      "t": "Isolate patient from anaesthetic machine and breathing system (Box C)."
+     },
+     {
+      "k": "b",
+      "t": "If machine/breathing system problem excluded, consider whether airway device should be replaced or its type changed."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "t": "Breathing",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check chest symmetry, rate, breath sounds, SpO2, measured VTexp, ETCO2."
+     },
+     {
+      "k": "b",
+      "t": "Feel the airway pressure using reservoir bag and APL valve (Box B)."
+     },
+     {
+      "k": "b",
+      "t": "Consider potential causes and actions (Box D)."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "t": "Circulation",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check heart rate, rhythm, perfusion, recheck blood pressure."
+     },
+     {
+      "k": "b",
+      "t": "If circulation unstable, consider if it is due to high airway pressure gas trapping."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "Depth: Ensure adequate depth of anaesthesia and analgesia.",
+    "subs": []
+   },
+   {
+    "n": 6,
+    "t": "If not resolving, call for help AND check arterial blood gas, 12-lead ECG, chest X-ray.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "2-4",
+  "title": "Hypotension",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Hypotension is commonly due to unnecessarily deep anaesthesia, the autonomic effects of neuraxial block, hypovolaemia or combined causes."
+   },
+   {
+    "k": "t",
+    "t": "You should rapidly exclude a problem in adequate oxygen delivery, airway and breathing first."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "CRITICAL CHANGES",
+    "items": [
+     {
+      "k": "t",
+      "t": "If problem worsens significantly or a new problem arises, call for help and go back to START of 1-1 Key basic plan."
+     }
+    ],
+    "c": "orange"
+   },
+   {
+    "key": "B",
+    "title": "ANTICHOLINERGIC DRUGS",
+    "items": [
+     {
+      "k": "b",
+      "t": "Glycopyrrolate 5 μg.kg-1 (adult 200-400 μg)"
+     },
+     {
+      "k": "b",
+      "t": "Atropine 5 μg.kg-1 (adult 300-600 μg)"
+     }
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "C",
+    "title": "VASOPRESSOR DRUGS",
+    "items": [
+     {
+      "k": "b",
+      "t": "Ephedrine 100 μg.kg-1 (adult 3-12 mg)"
+     },
+     {
+      "k": "b",
+      "t": "Phenylephrine 5 μg.kg-1 (adult 100 μg)"
+     },
+     {
+      "k": "b",
+      "t": "Metaraminol 5 μg.kg-1 (adult 500 μg)"
+     },
+     {
+      "k": "b",
+      "t": "Adrenaline 1 μg.kg-1 (adult 10-100 μg) in emergency only"
+     }
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "D",
+    "title": "SURGICAL CAUSES",
+    "items": [
+     {
+      "k": "b",
+      "t": "Decreased venous return (e.g. vena cava compression / pneumoperitoneum)"
+     },
+     {
+      "k": "b",
+      "t": "Blood loss (unrecognised / undeclared / occult)"
+     },
+     {
+      "k": "b",
+      "t": "Vagal reaction to surgical stimulation"
+     },
+     {
+      "k": "b",
+      "t": "Embolism (gas / fat / blood / cement reaction)"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "E",
+    "title": "DON’T FORGET!",
+    "items": [
+     {
+      "k": "b",
+      "t": "Consider whether you could have made a drug error."
+     },
+     {
+      "k": "b",
+      "t": "Pneumothorax and/or high intrathoracic pressure can cause hypotension."
+     },
+     {
+      "k": "b",
+      "t": "Also consider:"
+     },
+     {
+      "k": "s",
+      "t": "Cardiac ischaemia → 3-12"
+     },
+     {
+      "k": "s",
+      "t": "Anaphylaxis → 3-1"
+     },
+     {
+      "k": "s",
+      "t": "Cardiac tamponade → 3-9"
+     },
+     {
+      "k": "s",
+      "t": "Local anaesthetic toxicity → 3-10"
+     },
+     {
+      "k": "s",
+      "t": "Sepsis → 3-14"
+     },
+     {
+      "k": "s",
+      "t": "Cardiac valvular problem"
+     },
+     {
+      "k": "s",
+      "t": "Endocrine cause (eg steroid dependency)"
+     }
+    ],
+    "c": "purple"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Adequate oxygen delivery",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Pause surgery if possible."
+     },
+     {
+      "k": "b",
+      "t": "Increase fresh gas flow AND give 100% oxygen AND check measured FiO2."
+     },
+     {
+      "k": "b",
+      "t": "Visual inspection of entire breathing system including valves and connections."
+     },
+     {
+      "k": "b",
+      "t": "Rapidly confirm reservoir bag moving OR ventilator bellows moving."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "t": "Airway",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check position of airway device and listen for noise (including larynx and stomach)."
+     },
+     {
+      "k": "b",
+      "t": "Check capnogram shape compatible with patent airway."
+     },
+     {
+      "k": "b",
+      "t": "Check airway AND airway device are patent (consider passing suction catheter)."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "t": "Breathing",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check chest symmetry, rate, breath sounds, SpO2, measured VTexp, ETCO2."
+     },
+     {
+      "k": "b",
+      "t": "Feel the airway pressure using reservoir bag and APL valve <3 breaths."
+     },
+     {
+      "k": "b",
+      "t": "Exclude high intrathoracic pressure as a cause."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "t": "Circulation",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check heart rate, rhythm, perfusion, recheck blood pressure."
+     },
+     {
+      "k": "b",
+      "t": "If heart rate <60 bpm consider giving anticholinergic drug (Box B)."
+     },
+     {
+      "k": "b",
+      "t": "Consider giving vasopressor (Box C) and positioning (e.g. move head down)."
+     },
+     {
+      "k": "b",
+      "t": "Consider fluid boluses (250 ml adult, 10 ml.kg-1 paediatric)."
+     },
+     {
+      "k": "b",
+      "t": "If heart rate >100 bpm sinus rhythm, treat as hypovolaemia: give i.v fluid bolus."
+     },
+     {
+      "k": "b",
+      "t": "If heart rate >100 bpm and non-sinus → 2-7 Tachycardia."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "Depth",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Ensure correct depth of anaesthesia AND analgesia (consider risk of awareness)."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "t": "Exclude potential surgical causes (Box D) – discuss with surgical team.",
+    "subs": []
+   },
+   {
+    "n": 7,
+    "t": "Consider causes in Box E and call for help if problem not resolving quickly.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "2-5",
+  "title": "Hypertension",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Hypertension is most commonly due to inappropriate depth of anaesthesia or inadequate analgesia."
+   },
+   {
+    "k": "t",
+    "t": "You should rapidly exclude a problem in adequate oxygen delivery, airway and breathing first."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "CRITICAL CHANGES",
+    "items": [
+     {
+      "k": "t",
+      "t": "If problem worsens significantly or a new problem arises, call for help and go back to START of 1-1 Key Basic Plan."
+     }
+    ],
+    "c": "orange"
+   },
+   {
+    "key": "B",
+    "title": "POTENTIAL UNDERLYING PROBLEMS",
+    "items": [
+     {
+      "k": "b",
+      "t": "Inadequate anaesthesia / analgesia (alfentanil can be diagnostic – see Box C for dose)"
+     },
+     {
+      "k": "b",
+      "t": "Inadequate neuromuscular blockade"
+     },
+     {
+      "k": "b",
+      "t": "Consider whether you could have made a drug error"
+     },
+     {
+      "k": "b",
+      "t": "Omission of usual antihypertensives"
+     },
+     {
+      "k": "b",
+      "t": "Distended bladder"
+     },
+     {
+      "k": "b",
+      "t": "Vasopressor administered by surgeon"
+     },
+     {
+      "k": "b",
+      "t": "Surgical tourniquet"
+     },
+     {
+      "k": "b",
+      "t": "Excess fluid (over-administration / overload / TURP syndrome)"
+     },
+     {
+      "k": "b",
+      "t": "Medical causes: drug interaction, renal failure, raised intracranial pressure, seizure, thyrotoxicosis, phaeochromocytoma"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "C",
+    "title": "TEMPORISING DRUGS FOR HYPERTENSION",
+    "items": [
+     {
+      "k": "b",
+      "t": "Alfentanil 10 µg.kg-1 (adult 0.5-1 mg)"
+     },
+     {
+      "k": "b",
+      "t": "Propofol 1 mg.kg-1 (adult 50-100 mg)"
+     },
+     {
+      "k": "b",
+      "t": "Labetolol 0.5 mg.kg-1 (adult 25-50mg). Repeat when necessary."
+     },
+     {
+      "k": "b",
+      "t": "Esmolol 0.5 mg.kg-1 (adult 25-50mg) Follow with infusion."
+     },
+     {
+      "k": "b",
+      "t": "Hydralazine 0.1 mg.kg-1 (adult 5-10mg)"
+     },
+     {
+      "k": "b",
+      "t": "Glyceryl trinitrate 0.5-5 µg.kg.min-1 infusion (adult 2-20 ml.hr-1 of 1 mg.ml-1 solution)"
+     }
+    ],
+    "c": "blue"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Immediate actions",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Recheck blood pressure AND increase anaesthesia AND reduce stimulus."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "t": "Adequate oxygen delivery",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check fresh gas flow for circuit in use AND check measured FiO2."
+     },
+     {
+      "k": "b",
+      "t": "Visual inspection of entire breathing system including valves and connections."
+     },
+     {
+      "k": "b",
+      "t": "Rapidly confirm reservoir bag moving OR ventilator bellows moving."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "t": "Airway",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check position of airway device and listen for noise (including larynx and stomach)."
+     },
+     {
+      "k": "b",
+      "t": "Check capnogram shape compatible with patent airway."
+     },
+     {
+      "k": "b",
+      "t": "Confirm airway device is patent (consider passing suction catheter)."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "t": "Breathing - exclude hypoxia and hypercarbia as causes:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check chest symmetry, rate, breath sounds, SpO2, measured VTexp, ETCO2."
+     },
+     {
+      "k": "b",
+      "t": "Feel the airway pressure using reservoir bag and APL valve <3 breaths."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "Circulation",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check rate, rhythm, perfusion; increase frequency of BP check."
+     },
+     {
+      "k": "b",
+      "t": "Check cuff size and location, consider intra-arterial monitoring."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "t": "Depth",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Ensure adequate depth of anaesthesia and analgesia."
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "t": "Consider underlying problem (Box B).",
+    "subs": []
+   },
+   {
+    "n": 8,
+    "t": "Call for help and consider temporising drug (Box C) if problem not resolving.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "2-6",
+  "title": "Bradycardia",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Bradycardia in theatre should not be treated as an isolated variable: remember to tailor treatment to the patient and the situation."
+   },
+   {
+    "k": "t",
+    "t": "Follow the full steps to exclude a serious underlying problem."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "CRITICAL BRADYCARDIA",
+    "items": [
+     {
+      "k": "t",
+      "t": "Give atropine 20 µg.kg-1 (adult 0.5-1 mg) with fluid flush."
+     },
+     {
+      "k": "t",
+      "t": "If no pulse: (or heart rate <60 bpm infant or neonate):"
+     },
+     {
+      "k": "b",
+      "t": "Delegate (minimum) 1 person to chest compressions"
+     },
+     {
+      "k": "b",
+      "t": "→ 2-1 Cardiac arrest"
+     }
+    ],
+    "c": "orange"
+   },
+   {
+    "key": "B",
+    "title": "DRUGS FOR BRADYCARDIA",
+    "items": [
+     {
+      "k": "b",
+      "t": "Glycopyrrolate 5 µg.kg-1 (adult 200-400 µg)"
+     },
+     {
+      "k": "b",
+      "t": "Ephedrine 100 µg.kg-1 (adult 3-12 mg)"
+     },
+     {
+      "k": "b",
+      "t": "Atropine 10 µg.kg-1 (adult 300-600 µg)"
+     },
+     {
+      "k": "b",
+      "t": "Isoprenaline 0.5 µg.kg.min-1 (adult 5 µg.min-1)"
+     },
+     {
+      "k": "b",
+      "t": "Adrenaline 1 µg.kg-1 (adult 10-100 µg) in emergency only"
+     }
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "C",
+    "title": "POTENTIAL UNDERLYING PROBLEMS",
+    "items": [
+     {
+      "k": "b",
+      "t": "Consider whether you could have made a drug error."
+     },
+     {
+      "k": "b",
+      "t": "Consider known drug causes (eg. remifentanil, digoxin etc)."
+     },
+     {
+      "k": "b",
+      "t": "Surgical stimulation with inadequate depth."
+     },
+     {
+      "k": "b",
+      "t": "Also consider: high intrathoracic pressure; pneumoperitoneum; local anaesthetic toxicity (→ 3-10); beta-blocker; digoxin; calcium channel blocker; myocardial infarction, hyperkalaemia, hypothermia, raised intra-cranial pressure."
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "D",
+    "title": "TRANSCUTANEOUS PACING",
+    "items": [
+     {
+      "k": "b",
+      "t": "Attach pads and ECG leads from pacing defibrillator."
+     },
+     {
+      "k": "b",
+      "t": "Set to PACING MODE."
+     },
+     {
+      "k": "b",
+      "t": "Set PACER RATE."
+     },
+     {
+      "k": "b",
+      "t": "Increase PACER OUTPUT from 60 mA until capture (spikes align QRS)."
+     },
+     {
+      "k": "b",
+      "t": "Confirm capture: electrical AND mechanical (femoral pulse)."
+     },
+     {
+      "k": "b",
+      "t": "Set PACER OUTPUT 10 mA above capture."
+     }
+    ],
+    "c": "green"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Immediate action: Stop any stimulus, check pulse, rhythm and blood pressure:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "If no pulse OR not sinus bradycardia OR severe hypotension: use Box A."
+     },
+     {
+      "k": "b",
+      "t": "If pulse present AND sinus bradycardia: use Box B."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "t": "Adequate oxygen delivery",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check fresh gas flow for circuit in use AND check measured FiO2."
+     },
+     {
+      "k": "b",
+      "t": "Visual inspection of entire breathing system including valves and connections."
+     },
+     {
+      "k": "b",
+      "t": "Rapidly confirm reservoir bag moving OR ventilator bellows moving."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "t": "Airway",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check position of airway device and listen for noise (including larynx and stomach)."
+     },
+     {
+      "k": "b",
+      "t": "Check capnogram shape compatible with patent airway."
+     },
+     {
+      "k": "b",
+      "t": "Confirm airway device is patent (consider passing suction catheter)."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "t": "Breathing",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check chest symmetry, rate, breath sounds, SpO2, measured VTexp, ETCO2."
+     },
+     {
+      "k": "b",
+      "t": "Feel the airway pressure using reservoir bag and APL valve <3 breaths."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "Circulation",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check rate, rhythm, perfusion, recheck blood pressure."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "t": "Depth",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Consider current depth of anaesthesia AND adequacy of analgesia."
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "t": "Consider underlying problem (Box C).",
+    "subs": []
+   },
+   {
+    "n": 8,
+    "t": "Call for help if problem not resolving quickly.",
+    "subs": []
+   },
+   {
+    "n": 9,
+    "t": "Consider transcutaneous pacing (Box D).",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "2-7",
+  "title": "Tachycardia",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Tachycardia in theatre is often due to inadequate depth of anaesthesia / analgesia or alternatively a reflex to hypotension."
+   },
+   {
+    "k": "t",
+    "t": "Tachycardia should not be treated as an isolated variable: remember to tailor treatment to the patient and the situation."
+   },
+   {
+    "k": "t",
+    "t": "Follow the full steps to exclude a serious underlying problem."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "CRITICAL TACHYCARDIA",
+    "items": [
+     {
+      "k": "t",
+      "t": "If no pulse, delegate one person (minimum) to chest compressions and → 2-1 Cardiac arrest."
+     },
+     {
+      "k": "t",
+      "t": "If hypotension worsening or impending arrest, consider electrical cardioversion (Box D)."
+     }
+    ],
+    "c": "orange"
+   },
+   {
+    "key": "B",
+    "title": "POTENTIAL UNDERLYING PROBLEMS",
+    "items": [
+     {
+      "k": "b",
+      "t": "Stimulation with inadequate depth."
+     },
+     {
+      "k": "b",
+      "t": "Consider drug error."
+     },
+     {
+      "k": "b",
+      "t": "Also consider: central line/wire; hypovolaemia; primary cardiac arrhythmia; myocardial infarction; electrolyte disturbance; local anaesthetic toxicity (→ 3-10); sepsis (→ 3-14); circulatory embolus, gas/fat/amniotic (→ 3-5); anaphylaxis (→ 3-1); malignant hyperthermia crisis (→ 3-8)"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "C",
+    "title": "DRUGS FOR TACHYCARDIA",
+    "items": [
+     {
+      "k": "b",
+      "t": "Fluid bolus 10 ml.kg-1 (adult 250 ml)"
+     },
+     {
+      "k": "b",
+      "t": "Magnesium 50 mg.kg-1 (adult 2 g) over >10 min, max conc. 200 mg.ml-1"
+     },
+     {
+      "k": "b",
+      "t": "Amiodarone 5 mg.kg-1 (adult 300 mg) over >3 min, NOT in polymorphic VT"
+     },
+     {
+      "k": "b",
+      "t": "Labetalol 0.5 mg.kg-1 (adult 25-50 mg), repeat when necessary"
+     },
+     {
+      "k": "b",
+      "t": "Esmolol 0.5 mg.kg-1 (adult 25-50 mg)"
+     },
+     {
+      "k": "b",
+      "t": "Adenosine 0.1 to 0.5 mg.kg-1 (Adult 3 to 18 mg) – for SVT"
+     }
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "D",
+    "title": "ELECTRICAL CARDIOVERSION",
+    "items": [
+     {
+      "k": "b",
+      "t": "Attach pads and ECG from defibrillator."
+     },
+     {
+      "k": "b",
+      "t": "Ensure adequate depth / sedation / analgesia for cardioversion."
+     },
+     {
+      "k": "b",
+      "t": "Engage synchronisation and check for sync spikes on R-waves."
+     },
+     {
+      "k": "b",
+      "t": "Start with 1 Jkg-1 (adult 50-100 J) biphasic."
+     },
+     {
+      "k": "b",
+      "t": "Remember to hold shock button until sync shock delivered."
+     }
+    ],
+    "c": "green"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Immediate action: Stop any stimulus, Check pulse, rhythm and blood pressure:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "If no pulse or impending arrest: use Box A."
+     },
+     {
+      "k": "b",
+      "t": "If narrow complex AND not hypotensive first increase depth of anaesthesia/analgesia."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "t": "Adequate oxygen delivery",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check fresh gas flow for circuit in use AND check measured FiO2."
+     },
+     {
+      "k": "b",
+      "t": "Visual inspection of entire breathing system including valves and connections."
+     },
+     {
+      "k": "b",
+      "t": "Rapidly confirm reservoir bag moving OR ventilator bellows moving."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "t": "Airway",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check position of airway device and listen for noise (including larynx and stomach)."
+     },
+     {
+      "k": "b",
+      "t": "Check capnogram shape compatible with patent airway."
+     },
+     {
+      "k": "b",
+      "t": "Confirm airway device is patent (consider passing suction catheter)."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "t": "Breathing",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check chest symmetry, rate, breath sounds, SpO2, measured VTexp, ETCO2."
+     },
+     {
+      "k": "b",
+      "t": "Feel the airway pressure using reservoir bag and APL valve <3 breaths."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "Circulation",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Check rate, rhythm, perfusion, recheck blood pressure, obtain 12-lead ECG if possible."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "t": "Consider underlying problems (Box B).",
+    "subs": []
+   },
+   {
+    "n": 7,
+    "t": "Consider rate control (Box C).",
+    "subs": []
+   },
+   {
+    "n": 8,
+    "t": "Call for help; consider electrical cardioversion (Box D) if problem not resolving quickly.",
+    "subs": []
+   },
+   {
+    "n": 9,
+    "t": "Depth: Consider current depth of anaesthesia AND adequacy of analgesia.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "2-8",
+  "title": "Peri-operative hyperthermia",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "If prolonged or ≥ 39°C this is a clinical emergency: permanent organ dysfunction and death can result."
+   },
+   {
+    "k": "t",
+    "t": "Treatment depends on the aetiology. Distinguish early between:"
+   },
+   {
+    "k": "b",
+    "t": "Excessive heating (most common)"
+   },
+   {
+    "k": "b",
+    "t": "Inadequate dissipation of metabolic heat"
+   },
+   {
+    "k": "b",
+    "t": "Excessive heat production"
+   },
+   {
+    "k": "b",
+    "t": "Actively maintained fever"
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "CAUSES OF HYPERTHERMIA",
+    "items": [
+     {
+      "k": "t",
+      "t": "COMMON"
+     },
+     {
+      "k": "b",
+      "t": "Excessive insulation, high ambient temperature, external warming devices, especially infants and children (most common)"
+     },
+     {
+      "k": "b",
+      "t": "Surgical devices, e.g. HIFU, diathermy, radiotherapy"
+     },
+     {
+      "k": "b",
+      "t": "Prolonged epidural anaesthesia"
+     },
+     {
+      "k": "b",
+      "t": "Sepsis (→ 3-14) e.g. during manipulation of a urological device"
+     },
+     {
+      "k": "b",
+      "t": "Blood transfusion"
+     },
+     {
+      "k": "b",
+      "t": "Allergic reaction / anaphylaxis (→ 3-1)"
+     },
+     {
+      "k": "t",
+      "t": "Drug induced:"
+     },
+     {
+      "k": "b",
+      "t": "Neuroleptic malignant syndrome (e.g. haloperidol and other antipsychotics)"
+     },
+     {
+      "k": "b",
+      "t": "Malignant hyperthermia crisis (late sign) (→ 3-8)"
+     },
+     {
+      "k": "b",
+      "t": "Serotonin syndrome (cocaine, amphetamine, phencyclidine, MDMA)"
+     },
+     {
+      "k": "b",
+      "t": "Anticholinergic syndrome (tricyclic antidepressants, antipsychotics, antihistamines)"
+     },
+     {
+      "k": "b",
+      "t": "Sympathomimetic syndrome (cocaine, MDMA, amphetamines)"
+     },
+     {
+      "k": "t",
+      "t": "Toxic:"
+     },
+     {
+      "k": "b",
+      "t": "Radiologic contrast neurotoxicity"
+     },
+     {
+      "k": "b",
+      "t": "Alcohol withdrawal"
+     },
+     {
+      "k": "t",
+      "t": "Endocrine:"
+     },
+     {
+      "k": "b",
+      "t": "Thyrotoxicosis"
+     },
+     {
+      "k": "b",
+      "t": "Phaeochromocytoma"
+     },
+     {
+      "k": "t",
+      "t": "Neurologic:"
+     },
+     {
+      "k": "b",
+      "t": "Meningitis"
+     },
+     {
+      "k": "b",
+      "t": "Intracranial blood"
+     },
+     {
+      "k": "b",
+      "t": "Hypoxic encephalopathy"
+     },
+     {
+      "k": "b",
+      "t": "Traumatic brain injury"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "B",
+    "title": "CHLORPROMAZINE DOSE",
+    "items": [
+     {
+      "k": "t",
+      "t": "Chlorpromazine (Largactil) 25-50 mg i.m. 6-8 hourly. Caution in elderly."
+     }
+    ],
+    "c": "blue"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Call for help. Inform theatre team of problem. Measure and record core temperature.",
+    "subs": []
+   },
+   {
+    "n": 2,
+    "t": "Remove cause of hyperthermia including any insulation and heating devices.",
+    "subs": []
+   },
+   {
+    "n": 3,
+    "t": "Make an initial diagnosis of the cause as this affects further management (Box A):",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Actively maintained fever (typically cold peripheries, vasoconstricted) OR"
+     },
+     {
+      "k": "b",
+      "t": "Non-febrile hyperthermia (typically warm peripheries, vasodilated)"
+     },
+     {
+      "k": "b",
+      "t": "Suspect malignant hyperthermia crisis or neuroleptic malignant syndrome? (→ 3-8)"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "t": "Start active cooling WITH CAUTION if core temp ≥ 39°C (stop once below):",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Reduce the operating room ambient temperature."
+     },
+     {
+      "k": "b",
+      "t": "Cooling jackets or blankets."
+     },
+     {
+      "k": "b",
+      "t": "Ice packing in groin, axillae and anterior neck."
+     },
+     {
+      "k": "b",
+      "t": "Bladder, gastric or peritoneal lavage with boluses 10 ml.kg-1 iced water."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "Give benzodiazepines to treat shivering and consider tracheal intubation and muscle paralysis if core temperature ≥ 40°C",
+    "subs": []
+   },
+   {
+    "n": 6,
+    "t": "If fever, give antipyretics such as paracetamol and treat underlying cause if known.",
+    "subs": []
+   },
+   {
+    "n": 7,
+    "t": "Give chlorpromazine if serotonin syndrome is suspected (Box B)",
+    "subs": []
+   },
+   {
+    "n": 8,
+    "t": "Monitor and manage life-threatening complications especially:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Hyperkalaemia, hypoglycaemia, acidosis"
+     },
+     {
+      "k": "b",
+      "t": "Hypotension (→ 2-4), malignant hypertension"
+     },
+     {
+      "k": "b",
+      "t": "Altered conscious level, convulsions"
+     },
+     {
+      "k": "b",
+      "t": "Coagulopathy and disseminated intravascular coagulation"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3-1",
+  "title": "Anaphylaxis",
+  "ver": "v.5",
+  "intro": [
+   {
+    "k": "b",
+    "t": "Unexplained hypotension"
+   },
+   {
+    "k": "b",
+    "t": "Unexplained bronchospasm (wheeze may be absent if severe)"
+   },
+   {
+    "k": "b",
+    "t": "Unexplained tachycardia or bradycardia"
+   },
+   {
+    "k": "b",
+    "t": "Angioedema (often absent in severe cases)"
+   },
+   {
+    "k": "b",
+    "t": "Unexpected cardiac arrest where other causes are excluded"
+   },
+   {
+    "k": "b",
+    "t": "Cutaneous flushing in association with one of more of the signs above (often absent in severe cases)"
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "DRUGS TO TREAT HYPOTENSION IF CARDIAC ARREST → 2-1",
+    "items": [
+     {
+      "k": "b",
+      "t": "Adult adrenaline: i.v. 50 μg (= 0.5 ml of 1:10 000)"
+     },
+     {
+      "k": "t",
+      "t": "i.m. 0.5 mg (= 0.5 ml of 1:1000) if i.v. not possible"
+     },
+     {
+      "k": "b",
+      "t": "Paediatric adrenaline: i.v. 1.0 μg.kg-1 (0.1 ml.kg-1 of 1:100 000)"
+     },
+     {
+      "k": "t",
+      "t": "[1:100 000 solution made by diluting 1 ml of 1:10 000 up to 10 ml]"
+     },
+     {
+      "k": "b",
+      "t": "If no i.v. access, intraosseous adrenaline dose same as i.v."
+     },
+     {
+      "k": "b",
+      "t": "Suggested adrenaline infusion regimes (adult):"
+     },
+     {
+      "k": "t",
+      "t": "5 mg in 500 mL dextrose = 1:100 000, titrate to effect"
+     },
+     {
+      "k": "t",
+      "t": "3 mg in 50 mL saline. Start at 3 ml.h-1 (= 3 μg.min-1), titrate to maximum 40 ml.h-1 (= 40 μg.min-1)"
+     },
+     {
+      "k": "b",
+      "t": "Glucagon (adult): 1 mg, repeat as necessary"
+     },
+     {
+      "k": "b",
+      "t": "Vasopressin (adult): 2 units, repeat as necessary (consider infusion)"
+     }
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "B",
+    "title": "CRITICAL CHANGES",
+    "items": [
+     {
+      "k": "t",
+      "t": "CARDIAC ARREST → QRH SECTION 2-1"
+     }
+    ],
+    "c": "orange"
+   },
+   {
+    "key": "C",
+    "title": "HYDROCORTISONE and CHLORPHENAMINE CHANGES",
+    "items": [
+     {
+      "k": "t",
+      "t": "AFTER initial resuscitation:"
+     },
+     {
+      "k": "b",
+      "t": "Consider steroids for refractory reactions or ongoing asthma/shock."
+     },
+     {
+      "k": "b",
+      "t": "Antihistamines (preferably oral, non-sedating) can be given for skin symptoms."
+     }
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "D",
+    "title": "DON’T FORGET",
+    "items": [
+     {
+      "k": "b",
+      "t": "Repeat testing for serum tryptase at 1-2 hours and >24 hours."
+     },
+     {
+      "k": "b",
+      "t": "Liaise with hospital laboratory about analysis of samples."
+     },
+     {
+      "k": "b",
+      "t": "Liaise with department anaphylaxis lead regarding referral to a specialist allergy or immunology centre to identify the causative agent (see www.bsaci.org for details)."
+     },
+     {
+      "k": "b",
+      "t": "Inform the patient, surgeon and general practitioner."
+     },
+     {
+      "k": "b",
+      "t": "Report to MHRA (https://yellowcard.mhra.gov.uk)."
+     },
+     {
+      "k": "b",
+      "t": "NAP6 online resource including anaphylaxis follow-up packs: http://www.nationalauditprojects.org.uk/NAP6-Resources#pt"
+     }
+    ],
+    "c": "purple"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Call for help. Note the time. Stop or do not start non-essential surgery.",
+    "subs": []
+   },
+   {
+    "n": 2,
+    "t": "Call for cardiac arrest trolley, anaphylaxis treatment pack and investigation pack.",
+    "subs": []
+   },
+   {
+    "n": 3,
+    "t": "Remove all potential causative agents and maintain anaesthesia.",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Important culprits: antibiotics, neuromuscular blocking agents, patent blue."
+     },
+     {
+      "k": "b",
+      "t": "Consider chlorhexidine as cause (impregnated catheters, lubricants, cleansing agents)."
+     },
+     {
+      "k": "b",
+      "t": "Consider i.v. colloids as a possible cause."
+     },
+     {
+      "k": "b",
+      "t": "Change to inhalational anaesthetic agent (if not already)."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "t": "Give 100% oxygen and ensure adequate ventilation:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Maintain the airway and, if necessary, secure it with tracheal tube."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "Elevate patient’s legs if there is hypotension.",
+    "subs": []
+   },
+   {
+    "n": 6,
+    "t": "If systolic blood pressure < 50 mmHg or cardiac arrest, start CPR immediately.",
+    "subs": []
+   },
+   {
+    "n": 7,
+    "t": "Give drugs to treat hypotension (Box A):",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Hypotension may be resistant and may require prolonged treatment."
+     },
+     {
+      "k": "b",
+      "t": "Give adrenaline bolus and repeat as necessary."
+     },
+     {
+      "k": "b",
+      "t": "Consider starting an adrenaline infusion after three boluses."
+     },
+     {
+      "k": "b",
+      "t": "If hypotension resistant, give alternate vasopressor (e.g. metaraminol, noradrenaline infusion +/- vasopressin)"
+     },
+     {
+      "k": "b",
+      "t": "Give glucagon in ß-blocked patient unresponsive to adrenaline."
+     },
+     {
+      "k": "b",
+      "t": "Hydrocortisone and chlorphenamine are no longer part of acute treatment (Box C)"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "t": "Give rapid i.v. crystalloid:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "20 ml.kg-1 initial bolus, repeated until hypotension resolved."
+     },
+     {
+      "k": "b",
+      "t": "Fluid requirements may be significant"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "t": "If bronchospasm is persistent, consider → 3-4",
+    "subs": []
+   },
+   {
+    "n": 10,
+    "t": "Take 5-10 ml clotted blood sample for serum tryptase as soon as patient is stable.",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Plan for repeat sample at 1-2 hours and >24 hours."
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "t": "Plan transfer of the patient to an appropriate critical care area. Note tasks in Box D.",
+    "subs": []
+   },
+   {
+    "n": 12,
+    "t": "Prevent re-administration of possible trigger agents (allergy band, annotate notes/drug chart)",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "3-2",
+  "title": "Massive blood loss",
+  "ver": "v.2",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Expected or unexpected major haemorrhage."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "SPECIAL CASES",
+    "items": [
+     {
+      "k": "t",
+      "t": "Seek advice from haematologist if:"
+     },
+     {
+      "k": "b",
+      "t": "Non-surgical uncontrolled bleeding despite PRBCs/FFP/platelets"
+     },
+     {
+      "k": "b",
+      "t": "Warfarin overdose"
+     },
+     {
+      "k": "b",
+      "t": "Newer oral anticoagulants (eg dabigatran/rivaroxaban)"
+     },
+     {
+      "k": "b",
+      "t": "Inherited bleeding disorder (eg haemophilia, von Willebrand disease)"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "B",
+    "title": "TRANSFUSION GOALS",
+    "items": [
+     {
+      "k": "b",
+      "t": "Maintain Hb > 80 g.l-1"
+     },
+     {
+      "k": "b",
+      "t": "Maintain platelet count > 75x10⁹ l-1"
+     },
+     {
+      "k": "b",
+      "t": "Maintain PT and APTT <1.5 x mean control (FFP)"
+     },
+     {
+      "k": "b",
+      "t": "Maintain fibrinogen >1.0 g.l-1 (cryoprecipitate)"
+     },
+     {
+      "k": "b",
+      "t": "Avoid DIC (maintain blood pressure, treat/prevent acidosis, avoid hypothermia, treat hypocalcaemia and hyperkalaemia)"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "C",
+    "title": "DRUG DOSES",
+    "items": [
+     {
+      "k": "t",
+      "t": "CALCIUM: (use either the chloride or gluconate)"
+     },
+     {
+      "k": "b",
+      "t": "Adult: 10 ml of 10% calcium chloride i.v."
+     },
+     {
+      "k": "b",
+      "t": "Adult: 20 ml of 10% calcium gluconate i.v."
+     },
+     {
+      "k": "b",
+      "t": "Child: 0.2 ml.kg-1 of 10% calcium chloride i.v."
+     },
+     {
+      "k": "b",
+      "t": "Child: 0.5 ml.kg-1 of 10% calcium gluconate i.v."
+     },
+     {
+      "k": "t",
+      "t": "TRANEXAMIC ACID:"
+     },
+     {
+      "k": "b",
+      "t": "Child: 15 mg.kg-1 i.v. bolus then 2 mg.kg-1.h-1 until bleeding stops"
+     },
+     {
+      "k": "b",
+      "t": "Adult: 1 g i.v. bolus, then:"
+     },
+     {
+      "k": "s",
+      "t": "Obstetric haemorrhage, repeat dose 30 mins later"
+     },
+     {
+      "k": "s",
+      "t": "Non-obstetric haemorrhage, 1 g i.v. infusion over next 8 h"
+     }
+    ],
+    "c": "blue"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Call for help, inform theatre team of problem and note the time.",
+    "subs": []
+   },
+   {
+    "n": 2,
+    "t": "Increase FiO2 and consider cautiously reducing inhalational/intravenous anaesthetics.",
+    "subs": []
+   },
+   {
+    "n": 3,
+    "t": "Check and expose intravenous access.",
+    "subs": []
+   },
+   {
+    "n": 4,
+    "t": "Control any obvious bleeding (pressure, uterotonics, tourniquet, haemostatic dressings).",
+    "subs": []
+   },
+   {
+    "n": 5,
+    "t": "Call blood bank (and assign one person in theatre to liase with them):",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Activate major haemorrhage protocol."
+     },
+     {
+      "k": "b",
+      "t": "Communicate how quickly blood is required."
+     },
+     {
+      "k": "b",
+      "t": "Communicate how much blood and blood product is required."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "t": "Begin active patient warming.",
+    "subs": []
+   },
+   {
+    "n": 7,
+    "t": "Use rapid infusion and fluid warming equipment.",
+    "subs": []
+   },
+   {
+    "n": 8,
+    "t": "Discuss management plan between surgical, anaesthetic and nursing teams:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Liaise with haematologist if necessary (Box A)."
+     },
+     {
+      "k": "b",
+      "t": "Consider interventional radiology."
+     },
+     {
+      "k": "b",
+      "t": "Consider use of cell salvage equipment."
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "t": "Monitor progress:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Use point of care testing: Hb, lactate, coagulation, etc."
+     },
+     {
+      "k": "b",
+      "t": "Use lab testing: including calcium and fibrinogen."
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "t": "Replace calcium and consider giving tranexamic acid (Box C).",
+    "subs": []
+   },
+   {
+    "n": 11,
+    "t": "If bleeding continues consider giving recombinant factor VIIa: liase with haematologist.",
+    "subs": []
+   },
+   {
+    "n": 12,
+    "t": "Plan ongoing care in an appropriate clinical area.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "3-3",
+  "title": "Can’t intubate, can’t oxygenate (CICO)",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "This is the last resort when all other attempts to oxygenate have failed."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "CRITICAL CHANGES",
+    "items": [
+     {
+      "k": "t",
+      "t": "Cardiac arrest → 2-1"
+     }
+    ],
+    "c": "orange"
+   },
+   {
+    "key": "B",
+    "title": "EQUIPMENT INSTRUCTIONS",
+    "items": [
+     {
+      "k": "t",
+      "t": "Airway rescue trolley, FoNA drawer:"
+     },
+     {
+      "k": "b",
+      "t": "Scalpel with number 10 blade"
+     },
+     {
+      "k": "b",
+      "t": "Bougie with coudé (angled) tip"
+     },
+     {
+      "k": "b",
+      "t": "Tracheal tube, cuffed, 6 mm"
+     }
+    ],
+    "c": "black"
+   },
+   {
+    "key": "C",
+    "title": "(STAB, TWIST, BOUGIE, TUBE TECHNIQUE)",
+    "items": [
+     {
+      "k": "b",
+      "t": "Identify the cricothyroid membrane (If unable, go to Box D)"
+     },
+     {
+      "k": "b",
+      "t": "Single transverse incision through skin and membrane"
+     },
+     {
+      "k": "b",
+      "t": "Rotate scalpel 90° with sharp edge facing caudally"
+     },
+     {
+      "k": "b",
+      "t": "Slide angled tip of bougie past the scalpel into the trachea"
+     },
+     {
+      "k": "b",
+      "t": "Railroad tube over bougie"
+     }
+    ],
+    "c": "black"
+   },
+   {
+    "key": "D",
+    "title": "IF BOX C FAILS (SCALPEL, FINGER, BOUGIE TECHNIQUE)",
+    "items": [
+     {
+      "k": "b",
+      "t": "Make an 8-10 cm vertical incision head to toe orientation"
+     },
+     {
+      "k": "b",
+      "t": "Use blunt dissection to retract tissue to identify trachea"
+     },
+     {
+      "k": "b",
+      "t": "Stabilise the trachea and proceed as in Box C through the cricothyroid membrane"
+     }
+    ],
+    "c": "black"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Check optimal airway management is in place and maintain anaesthesia: supply 100% oxygen either by tightly fitting facemask, supraglottic airway device or nasal high flow.",
+    "subs": []
+   },
+   {
+    "n": 2,
+    "t": "Consider ONE final attempt at rescue oxygenation via upper airway if not already done.",
+    "subs": []
+   },
+   {
+    "n": 3,
+    "t": "Declare CICO and call for help (additional staff and surgical airway expertise e.g. ENT, ICU).",
+    "subs": []
+   },
+   {
+    "n": 4,
+    "t": "Call for airway rescue trolley and then cardiac arrest trolley.",
+    "subs": []
+   },
+   {
+    "n": 5,
+    "t": "Give neuromuscular blocking drug now.",
+    "subs": []
+   },
+   {
+    "n": 6,
+    "t": "Prepare for Front of Neck Access – FoNA (see Box B).",
+    "subs": []
+   },
+   {
+    "n": 7,
+    "t": "Check that the patient is positioned with full neck extension.",
+    "subs": []
+   },
+   {
+    "n": 8,
+    "t": "Operator position:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Right-handed operator stands on patient’s left hand side."
+     },
+     {
+      "k": "b",
+      "t": "Left-handed operator stands on patient’s right hand side."
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "t": "Perform a ‘laryngeal handshake’ to identify the laryngeal anatomy.",
+    "subs": []
+   },
+   {
+    "n": 10,
+    "t": "Perform FoNA using technique in Box C to intubate trachea via cricothyroid membrane. (If cricothyroid membrane cannot be identified, use technique in Box D).",
+    "subs": []
+   },
+   {
+    "n": 11,
+    "t": "Secure tube, continue to oxygenate patient and ensure adequate depth of anaesthesia.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "3-4",
+  "title": "Bronchospasm",
+  "ver": "v.3",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Signs and symptoms include: expiratory wheeze, prolonged expiration, increased inflation pressures, desaturation, hypercapnia, upsloping capnograph trace, silent chest."
+   },
+   {
+    "k": "t",
+    "t": "Can occur alone or as part of another problem."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "ALTERNATES and MIMICS",
+    "items": [
+     {
+      "k": "t",
+      "t": "Wheeze: pulmonary oedema; ARDS; laryngospasm"
+     },
+     {
+      "k": "t",
+      "t": "Raised airway pressure: obstruction of larynx, trachea or bronchi; decreased lung compliance; pneumothorax"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "B",
+    "title": "DRUG DOSES",
+    "items": [],
+    "table": [
+     [
+      "Salbutamol",
+      [
+       "Nebuliser: Child <5 yr, 2.5 mg; Adult and >5 yr 5 mg",
+       "(Remove HME filter OR nebulise downstream)",
+       "i.v. bolus: Adult 250 µg diluted, slowly; Child 1-23 months 5 µg.kg-1 once over 5 mins; Child 2-17 years 15 µg.kg-1 once over 5 mins (max. 250 µg)",
+       "Adult i.v. infusion: 5-20 µg.min-1",
+       "Child i.v. infusion: 0.5-1 µg.kg-1.min-1 (max. 20 µg.min-1)"
+      ]
+     ],
+     [
+      "Ipratropium",
+      [
+       "Neb: 2-12 yr 0.25 mg; Adult 0.5 mg"
+      ]
+     ],
+     [
+      "Adrenaline",
+      [
+       "Neb: Child 0.5 ml of 1:1000",
+       "Neb: Adult 5 ml of 1:1000",
+       "i.m.: <6 mo 50 µg; <6 yr 120 µg; <12 yr 250 µg; Adult 500 µg",
+       "Slow i.v. bolus: 0.1 - 1 µg.kg-1 (Adult 10-100 µg)"
+      ]
+     ],
+     [
+      "Magnesium",
+      [
+       "i.v. over 20 min: 50 mg.kg-1 (Adult 2 g)"
+      ]
+     ],
+     [
+      "Ketamine",
+      [
+       "Bolus: Adult 20 mg",
+       "i.v. Infusion: 1-3 mg.kg-1.hr-1"
+      ]
+     ],
+     [
+      "Aminophylline",
+      [
+       "i.v. over 20 min: 5 mg.kg-1 (omit if already on theophylline)",
+       "i.v. infusion:",
+       "<9 yr 1 mg.kg-1.hr-1; <16 yr 0.8 mg.kg-1.h-1; Adult 0.5 mg.kg-1.h-1"
+      ]
+     ],
+     [
+      "Hydrocortisone",
+      [
+       "4 mg.kg-1 (Adult 200 mg)"
+      ]
+     ]
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "C",
+    "title": "ACTIONS IF AIRWAY SOILING/ASPIRATION",
+    "items": [
+     {
+      "k": "t",
+      "t": "Consider tracheal intubation and tracheal toilet"
+     },
+     {
+      "k": "t",
+      "t": "Use nasogastric tube to aspirate gastric contents"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "D",
+    "title": "VENTILATION STRATEGIES",
+    "items": [
+     {
+      "k": "t",
+      "t": "Increase expiratory time to allow complete expiration"
+     },
+     {
+      "k": "t",
+      "t": "Pressure control ventilation may be better"
+     },
+     {
+      "k": "t",
+      "t": "Be alert to ‘breath stacking’"
+     },
+     {
+      "k": "t",
+      "t": "Permissive hypercapnia may be appropriate"
+     }
+    ],
+    "c": "black"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Call for help and inform theatre team of problem.",
+    "subs": []
+   },
+   {
+    "n": 2,
+    "t": "Give 100% oxygen.",
+    "subs": []
+   },
+   {
+    "n": 3,
+    "t": "Stop surgery / other stimulation.",
+    "subs": []
+   },
+   {
+    "n": 4,
+    "t": "Fully expose the chest and perform a rapid systematic examination:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Inspect, percuss, palpate, auscultate."
+     },
+     {
+      "k": "b",
+      "t": "Absence of wheeze may indicate severe bronchospasm with no air movement."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "Deepen anaesthesia:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Inhalational anaesthetic agents are bronchodilators AND bronchospasm may be a consequence of light anaesthesia."
+     },
+     {
+      "k": "b",
+      "t": "Avoid isoflurane or desflurane if possible – airway irritant if increased rapidly."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "t": "Exclude conditions that may be misinterpreted as bronchospasm:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Mispositioned or occluded airway device"
+     },
+     {
+      "k": "b",
+      "t": "Endobronchial or oesophageal intubation"
+     },
+     {
+      "k": "b",
+      "t": "Occlusion of breathing system – check all hoses"
+     },
+     {
+      "k": "b",
+      "t": "Consider other conditions mimicking bronchospasm (Box A)."
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "t": "Consider anaphylaxis; if suspected → 3-1",
+    "subs": []
+   },
+   {
+    "n": 8,
+    "t": "Treat bronchospasm (Box B). First line is salbutamol by metered dose inhaler or by nebuliser (remove HME filter or nebulise downstream); i.v. route is second line. Other drugs at clinician discretion.",
+    "subs": []
+   },
+   {
+    "n": 9,
+    "t": "If airway soiling/aspiration suspected airway, see Box C.",
+    "subs": []
+   },
+   {
+    "n": 10,
+    "t": "Use appropriate ventilation strategy (Box D).",
+    "subs": []
+   },
+   {
+    "n": 11,
+    "t": "If raised airway pressure and/or desaturation persists, consider → 2-2 Hypoxia/ desaturation/cyanosis.",
+    "subs": []
+   },
+   {
+    "n": 12,
+    "t": "Obtain a chest X-ray as soon as clinically safe to do so.",
+    "subs": []
+   },
+   {
+    "n": 13,
+    "t": "Plan appropriate placement for post-procedure care.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "3-5",
+  "title": "Circulatory embolus",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Causes: thrombus, fat, amniotic fluid, air/gas."
+   },
+   {
+    "k": "t",
+    "t": "Signs: hypotension, tachycardia, hypoxemia, decreased ETCO2 Symptoms: dyspnoea, anxiety, tachypnoea. Also consider if sudden unexplained loss of cardiac output."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "THROMBOEMBOLISM",
+    "items": [
+     {
+      "k": "t",
+      "t": "Consider thrombolysis e.g. alteplase 10 mg i.v. then 90 mg over 2 h (>65 kg)"
+     },
+     {
+      "k": "t",
+      "t": "Consider surgical removal – consult vascular surgeon"
+     },
+     {
+      "k": "t",
+      "t": "Consider percutaneous removal – consult radiologist"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "B",
+    "title": "FAT EMBOLISM",
+    "items": [
+     {
+      "k": "b",
+      "t": "Petechial rash, desaturation, confusion/irritability if patient conscious"
+     },
+     {
+      "k": "b",
+      "t": "Supportive measures are mainstay of initial management"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "C",
+    "title": "AMNIOTIC FLUID EMBOLISM",
+    "items": [
+     {
+      "k": "b",
+      "t": "Supportive measures are mainstay of initial management"
+     },
+     {
+      "k": "b",
+      "t": "Monitor the fetus, if undelivered"
+     },
+     {
+      "k": "b",
+      "t": "Treat coagulopathy (fresh frozen plasma, cryoprecipitate and/or platelets)"
+     },
+     {
+      "k": "b",
+      "t": "Consider plasmaphoresis"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "D",
+    "title": "AIR/GAS EMBOLISM",
+    "items": [
+     {
+      "k": "b",
+      "t": "“Mill wheel” murmur may be present"
+     },
+     {
+      "k": "b",
+      "t": "Discontinue source of air/gas if applicable and discontinue N2O"
+     },
+     {
+      "k": "b",
+      "t": "Tell surgeon to flood wound with saline and cover with wet packs"
+     },
+     {
+      "k": "b",
+      "t": "Lower surgical field to below level of heart if possible"
+     },
+     {
+      "k": "b",
+      "t": "Place patient in left lateral position if possible"
+     },
+     {
+      "k": "b",
+      "t": "If central venous catheter in situ, attempt to aspirate air"
+     },
+     {
+      "k": "b",
+      "t": "Volume loading and Valsalva manoeuvre may help"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "E",
+    "title": "ALTERNATIVE DIAGNOSES",
+    "items": [
+     {
+      "k": "t",
+      "t": "Pneumothorax (+/- tension)"
+     },
+     {
+      "k": "t",
+      "t": "Bronchospasm (→ 3-4)"
+     },
+     {
+      "k": "t",
+      "t": "Pulmonary oedema"
+     },
+     {
+      "k": "t",
+      "t": "Cardiogenic shock"
+     },
+     {
+      "k": "t",
+      "t": "Hypovolaemia"
+     },
+     {
+      "k": "t",
+      "t": "Myocardial failure"
+     },
+     {
+      "k": "t",
+      "t": "Sepsis(→ 3-14)"
+     },
+     {
+      "k": "t",
+      "t": "Bone cement implantation syndrome"
+     },
+     {
+      "k": "t",
+      "t": "Anaphylaxis (→ 3-1)"
+     }
+    ],
+    "c": "purple"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Call for help and inform theatre team of problem. Note the time.",
+    "subs": []
+   },
+   {
+    "n": 2,
+    "t": "Call for cardiac arrest trolley.",
+    "subs": []
+   },
+   {
+    "n": 3,
+    "t": "Stop all potential triggers. Stop surgery.",
+    "subs": []
+   },
+   {
+    "n": 4,
+    "t": "Give 100% oxygen and ensure adequate ventilation:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Maintain the airway and, if necessary, secure it with tracheal tube."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "If indicated start CPR immediately (CPR can help disperse air emboli and large thrombi).",
+    "subs": []
+   },
+   {
+    "n": 6,
+    "t": "Give i.v. crystalloid at a high infusion rate. (Adult: 500-1000 ml, Child: 20 ml.kg-1)",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Inotropes may be required to support circulation."
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "t": "Treat according to suspected embolus type (see Boxes A-D) whilst considering alternative diagnoses (Box E).",
+    "subs": []
+   },
+   {
+    "n": 8,
+    "t": "Consider investigations to help confirm diagnosis:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Arterial blood gases (increased PaCO2-ETCO2 gradient)."
+     },
+     {
+      "k": "b",
+      "t": "Transoesophageal echocardiography (right heart strain, pulmonary arterial emboli)."
+     },
+     {
+      "k": "b",
+      "t": "Computerised tomography."
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "t": "If cardiovascular collapse refractory to treatment, consider extra-corporeal membrane oxygenation (ECMO) or intra-aortic balloon counter-pulsation.",
+    "subs": []
+   },
+   {
+    "n": 10,
+    "t": "Plan transfer of the patient to an appropriate critical care area.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "3-6",
+  "title": "Laryngospasm and stridor",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "b",
+    "t": "Laryngospasm usually occurs when a patient is in a light plane of anaesthesia and their airway is stimulated in some way."
+   },
+   {
+    "k": "b",
+    "t": "Stridor is a sign and associated with laryngospasm (although it can have other causes)."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "DRUG DOSES FOR TREATMENT OF LARYNGOSPASM",
+    "items": [
+     {
+      "k": "t",
+      "t": "0.25-0.5 mg.kg-1"
+     },
+     {
+      "k": "t",
+      "t": "i.v.:"
+     },
+     {
+      "k": "b",
+      "t": "Propofol"
+     },
+     {
+      "k": "b",
+      "t": "Rocuronium"
+     },
+     {
+      "k": "b",
+      "t": "Atracurium"
+     },
+     {
+      "k": "b",
+      "t": "Suxamethonium (also i.m. including tongue 4.0 mg.kg-1)"
+     }
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "B",
+    "title": "ALTERNATIVES and MIMICS",
+    "items": [
+     {
+      "k": "t",
+      "t": "Foreign body"
+     },
+     {
+      "k": "t",
+      "t": "Infection of larynx/upper respiratory tract"
+     },
+     {
+      "k": "t",
+      "t": "Anaphylaxis"
+     },
+     {
+      "k": "t",
+      "t": "Airway tumour"
+     },
+     {
+      "k": "t",
+      "t": "Vocal cord paralysis"
+     },
+     {
+      "k": "t",
+      "t": "Intrinsic laryngeal or tracheal obstruction"
+     },
+     {
+      "k": "t",
+      "t": "Extrinsic laryngeal or tracheal compression"
+     },
+     {
+      "k": "t",
+      "t": "Sub-glottic stenosis"
+     },
+     {
+      "k": "t",
+      "t": "Laryngo/tracheomalacia"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "C",
+    "title": "CRITICAL CHANGES",
+    "items": [
+     {
+      "k": "b",
+      "t": "Cardiac arrest → 2-1"
+     },
+     {
+      "k": "b",
+      "t": "Hypoxia/desaturation/cyanosis → 2-2"
+     },
+     {
+      "k": "b",
+      "t": "Increased airway pressure → 2-3"
+     },
+     {
+      "k": "b",
+      "t": "Hypotension → 2-4"
+     },
+     {
+      "k": "b",
+      "t": "Bradycardia → 2-6"
+     }
+    ],
+    "c": "orange"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Call for help and inform theatre team of problem.",
+    "subs": []
+   },
+   {
+    "n": 2,
+    "t": "Perform jaw thrust and stop any other stimulation.",
+    "subs": []
+   },
+   {
+    "n": 3,
+    "t": "Remove airway devices and anything else that may be stimulating or obstructing the airway, e.g. suction catheters, blood or vomit (direct visualisation and suction if in doubt).",
+    "subs": [
+     {
+      "k": "b",
+      "t": "A correctly positioned tracheal tube rules out laryngospasm."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "t": "Give CPAP with 100% oxygen and face mask:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Avoid over-vigorous attempts at lung inflation, as this may inflate the stomach."
+     },
+     {
+      "k": "b",
+      "t": "Insert an oro-pharyngeal and/or nasal airway if you are not sure that the airway is clear above the larynx."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "If problem persists:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Continue CPAP."
+     },
+     {
+      "k": "b",
+      "t": "Deepen anaesthesia."
+     },
+     {
+      "k": "b",
+      "t": "Give a neuromuscular blocker (See Box A)."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "t": "Consider tracheal intubation particularly if likely to recur.",
+    "subs": []
+   },
+   {
+    "n": 7,
+    "t": "Use nasogastric tube to decompress the stomach.",
+    "subs": []
+   },
+   {
+    "n": 8,
+    "t": "Consider other causes (Box B).",
+    "subs": []
+   },
+   {
+    "n": 9,
+    "t": "Consider whether guideline 2-3 Increased airway pressure may help.",
+    "subs": []
+   },
+   {
+    "n": 10,
+    "t": "Consider the appropriate strategy, location and support needed for waking the patient.",
+    "subs": []
+   },
+   {
+    "n": 11,
+    "t": "Continued airway and ventilation support may be necessary if aspiration has occurred or if the patient has developed negative-pressure pulmonary oedema.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "3-7",
+  "title": "Patient fire",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Evidence of fire (smoke, heat, odour, flash, flame) on patient or drapes, or in patient’s airway"
+   }
+  ],
+  "boxes": [
+   {
+    "key": "",
+    "title": "EQUIPMENT LOCATIONS",
+    "items": [
+     {
+      "k": "t",
+      "t": "Fire alarm:"
+     },
+     {
+      "k": "t",
+      "t": "Fire extinguisher:"
+     }
+    ],
+    "local": true,
+    "c": "black"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Call for help and inform theatre team:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Activate fire alarm"
+     },
+     {
+      "k": "b",
+      "t": "Dial hospital fire emergency number and report location and nature of fire"
+     },
+     {
+      "k": "b",
+      "t": "Bring CO2 fire extinguisher into theatre"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "t": "Extinguish fire:",
+    "branches": [
+     {
+      "label": "If AIRWAY fire",
+      "subs": [
+       {
+        "k": "b",
+        "t": "Stop laser or diathermy"
+       },
+       {
+        "k": "b",
+        "t": "Discontinue ventilation AND fresh gas flow"
+       },
+       {
+        "k": "b",
+        "t": "Remove tracheal tube if on fire"
+       },
+       {
+        "k": "b",
+        "t": "Remove flammable material from airway"
+       },
+       {
+        "k": "b",
+        "t": "Flood airway with 0.9% saline"
+       }
+      ]
+     },
+     {
+      "label": "If NON-AIRWAY fire",
+      "subs": [
+       {
+        "k": "b",
+        "t": "Stop laser or diathermy"
+       },
+       {
+        "k": "b",
+        "t": "Remove all drapes and burning material"
+       },
+       {
+        "k": "b",
+        "t": "Flood fire with 0.9% saline or saline soaked gauze"
+       },
+       {
+        "k": "b",
+        "t": "Use CO2 extinguisher"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "t": "After fire extinguished:",
+    "branches": [
+     {
+      "label": "If AIRWAY fire",
+      "subs": [
+       {
+        "k": "b",
+        "t": "Re-establish ventilation"
+       },
+       {
+        "k": "b",
+        "t": "Minimise O2, avoid N2O"
+       },
+       {
+        "k": "b",
+        "t": "Check airway for damage and debris"
+       },
+       {
+        "k": "b",
+        "t": "Consider bronchoscopy"
+       },
+       {
+        "k": "b",
+        "t": "Re-intubate"
+       }
+      ]
+     },
+     {
+      "label": "If NON-AIRWAY fire",
+      "subs": [
+       {
+        "k": "b",
+        "t": "Re-establish ventilation"
+       },
+       {
+        "k": "b",
+        "t": "Minimise O2, avoid N2O"
+       },
+       {
+        "k": "b",
+        "t": "Assess damage"
+       },
+       {
+        "k": "b",
+        "t": "Consider inhalational injury if not intubated"
+       },
+       {
+        "k": "b",
+        "t": "Consider intubation depending on degree of injury"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "t": "Assess patient and devise ongoing management plan",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Confirm no secondary fire, assess smoke risk to patient, consider intensive care."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "Keep involved materials or devices for inspection and report to the MHRA.",
+    "subs": []
+   },
+   {
+    "n": 6,
+    "t": "If secondary non-patient fire occurs, or concerned about smoke/fire risk to staff, follow local fire procedures.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "3-8",
+  "title": "Malignant hyperthermia crisis",
+  "ver": "v.2",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Unexplained increase in ETCO2 AND tachycardia AND increased oxygen consumption. Temperature rise is a late sign."
+   },
+   {
+    "k": "t",
+    "t": "MH is rare. Always consider other, more common causes of hyperthermia (see 2-8 Peri-operative hyperthermia)."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "ELIMINATE TRIGGER DRUG",
+    "items": [
+     {
+      "k": "b",
+      "t": "Turn off vaporisers and remove from anaesthesia workstation"
+     },
+     {
+      "k": "b",
+      "t": "Set fresh gas flow to 100% oxygen, maximum flow"
+     },
+     {
+      "k": "b",
+      "t": "Hyperventilate (2-3 x normal minute ventilation)"
+     },
+     {
+      "k": "b",
+      "t": "Place activated charcoal filters on both limbs of the breathing circuit"
+     },
+     {
+      "k": "b",
+      "t": "Change soda lime and breathing circuit if/when feasible (not a priority)"
+     }
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "B",
+    "title": "DANTROLENE",
+    "items": [
+     {
+      "k": "b",
+      "t": "Delegate mixing – it is time and labour intensive"
+     },
+     {
+      "k": "b",
+      "t": "2-3 mg.kg-1 immediate i.v. bolus (Adult approx. 200 mg)"
+     },
+     {
+      "k": "b",
+      "t": "Repeat 1 mg.kg-1 every 5 mins, until ETCO2 <6 kPa and temp <38.5C"
+     },
+     {
+      "k": "b",
+      "t": "Pause and observe"
+     },
+     {
+      "k": "b",
+      "t": "Repeat 1 mg.kg-1 to maintain ETCO2 <6 kPa and temp <38.5C, even if exceeds"
+     },
+     {
+      "k": "t",
+      "t": "‘maximum’ dose 10 mg.kg-1"
+     }
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "C",
+    "title": "ACTIVE COOLING",
+    "items": [
+     {
+      "k": "b",
+      "t": "Turn off active warming"
+     },
+     {
+      "k": "b",
+      "t": "Apply ice to axillae and groins"
+     },
+     {
+      "k": "b",
+      "t": "Use cold i.v. fluids"
+     },
+     {
+      "k": "b",
+      "t": "Consider cold peritoneal lavage"
+     },
+     {
+      "k": "b",
+      "t": "Other cooling methods according to need and availability: surface cooling devices, intravascular devices, extracorporeal heat exchange"
+     }
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "D",
+    "title": "COMPLICATIONS AND OUTLINE TREATMENTS",
+    "items": [
+     {
+      "k": "t",
+      "t": "Metabolic acidosis: Sodium bicarbonate 50 mmol (50 mL of 8.4% solution) if pH"
+     },
+     {
+      "k": "t",
+      "t": "<7.2 despite hyperventilation"
+     },
+     {
+      "k": "t",
+      "t": "Hyperkalaemia: Sodium bicarbonate 50 mmol (50 mL of 8.4% solution); Glucose (50 mL of 50%) with insulin 10 IU; Calcium 0.1 mmol.kg-1 (in extremis)"
+     },
+     {
+      "k": "t",
+      "t": "Myoglobinuria: Forced alkaline diuresis (aim UOP >2mL.kg-1; urine pH >7)"
+     },
+     {
+      "k": "t",
+      "t": "DIC: FFP, cryoprecipitate, platelets"
+     },
+     {
+      "k": "t",
+      "t": "Tachyarrhythmias: Amiodarone, β-blockers"
+     },
+     {
+      "k": "t",
+      "t": "Compartment syndrome: surgical decompression"
+     },
+     {
+      "k": "t",
+      "t": "AVOID Calcium channel blockers (interaction with dantrolene)"
+     }
+    ],
+    "c": "green"
+   },
+   {
+    "key": "",
+    "title": "EMERGENCY HELP",
+    "items": [
+     {
+      "k": "t",
+      "t": "Emergency hotline 07947 609601 or 0113 243 3144"
+     },
+     {
+      "k": "t",
+      "t": "UK MH Registry website: www.ukmhr.ac.uk"
+     }
+    ],
+    "c": "purple"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Call for help and inform theatre team of problem, note the time.",
+    "subs": []
+   },
+   {
+    "n": 2,
+    "t": "Aim to abandon or finish surgery as soon as possible.",
+    "subs": []
+   },
+   {
+    "n": 3,
+    "t": "Call for MH treatment pack/dantrolene and cardiac arrest trolley.",
+    "subs": []
+   },
+   {
+    "n": 4,
+    "t": "Maintain anaesthesia with TIVA, neuromuscular block with non-depolarising drug.",
+    "subs": []
+   },
+   {
+    "n": 5,
+    "t": "Allocate enough team members to perform ❻, ❼ and ❽ simultaneously:",
+    "subs": []
+   },
+   {
+    "n": 6,
+    "t": "Eliminate trigger drug (Box A).",
+    "subs": []
+   },
+   {
+    "n": 7,
+    "t": "Give dantrolene (Box B).",
+    "subs": []
+   },
+   {
+    "n": 8,
+    "t": "Begin active body cooling (Box C)",
+    "subs": []
+   },
+   {
+    "n": 9,
+    "t": "Additional monitoring: invasive BP, CVP, core and peripheral temp, urine output",
+    "subs": []
+   },
+   {
+    "n": 10,
+    "t": "Send urgent samples for arterial blood gases, U&E, glucose, FBC, coagulation, urinary pH, creatine kinase (peak 12-24h) and repeat as indicated.",
+    "subs": []
+   },
+   {
+    "n": 11,
+    "t": "Seek and treat complications (Box D).",
+    "subs": []
+   },
+   {
+    "n": 12,
+    "t": "Continue ventilation and plan admission to critical care. Further dantrolene may be needed. (Ensure plan exists to counsel patient and family and refer Leeds MH Unit)",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "3-9",
+  "title": "Cardiac tamponade",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Caused by an accumulation of blood, pus, effusion fluid or air."
+   },
+   {
+    "k": "t",
+    "t": "Most commonly seen in context of cardiothoracic surgery, trauma or iatrogenic causes, e.g. central line placement."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "DIAGNOSTIC FEATURES",
+    "items": [
+     {
+      "k": "b",
+      "t": "ULTRASOUND DIAGNOSIS IS THE PREFERRED TECHNIQUE"
+     },
+     {
+      "k": "b",
+      "t": "Unexplained dyspnoea/tachypnoea and agitation if conscious"
+     },
+     {
+      "k": "b",
+      "t": "At least one of ‘Beck’s Triad’:"
+     },
+     {
+      "k": "s",
+      "t": "Jugular venous distension"
+     },
+     {
+      "k": "s",
+      "t": "Muffled heart sounds"
+     },
+     {
+      "k": "s",
+      "t": "Hypotension"
+     },
+     {
+      "k": "b",
+      "t": "Other signs: Pulsus paradoxus; ECG → low voltage QRS / electrical alternans / pulseless electrical activity; chest X-ray → enlarged cardiac silhouette"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "B",
+    "title": "EMERGENCY PERICARDIOCENTESIS (sub-xiphoid approach)",
+    "items": [
+     {
+      "k": "t",
+      "t": "ULTRASOUND GUIDANCE IS THE PREFERRED TECHNIQUE"
+     },
+     {
+      "k": "t",
+      "t": "WARNING: Myocardial rupture, aortic dissection and severe bleeding disorder are relative contraindications."
+     },
+     {
+      "k": "b",
+      "t": "Identify tip of xiphoid"
+     },
+     {
+      "k": "b",
+      "t": "Prep and drape overlying skin"
+     },
+     {
+      "k": "b",
+      "t": "Infiltrate local anaesthetic (if necessary and if time)"
+     },
+     {
+      "k": "b",
+      "t": "Ideally use ultrasound to identify pericardial fluid"
+     },
+     {
+      "k": "b",
+      "t": "Insert pericardiocentesis needle immediately to left of tip of xiphoid"
+     },
+     {
+      "k": "b",
+      "t": "Attach 3-way tap and 20 ml syringe"
+     },
+     {
+      "k": "b",
+      "t": "Direct needle generally toward left shoulder but using ultrasound to direct needle toward the largest pericardial collection"
+     },
+     {
+      "k": "b",
+      "t": "Aspirate and drain – aspiration of a small volume may cause a dramatic clinical improvement"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "C",
+    "title": "CRITICAL CHANGES",
+    "items": [
+     {
+      "k": "t",
+      "t": "Cardiac arrest → 1-A"
+     }
+    ],
+    "note": "The source prints “→ 1-A” here; the cardiac arrest guideline is 2-1.",
+    "c": "orange"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Call for help and inform clinical team of problem. Note the time.",
+    "subs": []
+   },
+   {
+    "n": 2,
+    "t": "If indicated, start CPR immediately.",
+    "subs": []
+   },
+   {
+    "n": 3,
+    "t": "Give 100% oxygen, ventilate and exclude tension pneumothorax:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Maintain the airway and, if necessary, secure it with tracheal tube"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "t": "Rapid diagnosis and rapid drainage are vital, so:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Call for ultrasound machine."
+     },
+     {
+      "k": "b",
+      "t": "Call for pericardiocentesis kit (eg 18G Luer spinal needle + 3-way tap + 20 ml syringe or a purpose made kit)."
+     },
+     {
+      "k": "b",
+      "t": "Call for cardiac arrest trolley."
+     },
+     {
+      "k": "b",
+      "t": "Diagnostic features are shown in Box A."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "Consider whether there is time to wait for someone with expertise in pericaridiocentesis, or whether thoracotomy is a better treatment option.",
+    "subs": []
+   },
+   {
+    "n": 6,
+    "t": "Consider the following temporising measures:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Fluid bolus (Adult: 500 - 1000 ml, Child: 20 ml.kg-1) ."
+     },
+     {
+      "k": "b",
+      "t": "Inotropic drugs."
+     },
+     {
+      "k": "b",
+      "t": "Low tidal volume, low/no PEEP ventilation strategy."
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "t": "If clinically indicated, perform pericardiocentesis (Box B).",
+    "subs": []
+   },
+   {
+    "n": 8,
+    "t": "After pericardiocentesis, re-assess using ultrasound examination and vital signs.",
+    "subs": []
+   },
+   {
+    "n": 9,
+    "t": "Reassess continually in case tamponade recurs.",
+    "subs": []
+   },
+   {
+    "n": 10,
+    "t": "Plan definitive management of underlying cause, including specialist referral.",
+    "subs": []
+   },
+   {
+    "n": 11,
+    "t": "Plan transfer of the patient to an appropriate critical care area.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "3-10",
+  "title": "Local anaesthetic toxicity",
+  "ver": "v.2",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Signs of severe toxicity:"
+   },
+   {
+    "k": "b",
+    "t": "Sudden alteration in mental status, severe agitation or loss of consciousness, with or without tonic-clonic convulsions."
+   },
+   {
+    "k": "b",
+    "t": "Cardiovascular collapse: sinus bradycardia, conduction blocks, asystole and ventricular tachyarrhythmias may all occur."
+   },
+   {
+    "k": "b",
+    "t": "Local anaesthetic toxicity may occur some time after an initial injection."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "LIPID EMULSION REGIME",
+    "items": [
+     {
+      "k": "t",
+      "t": "USE 20% Intralipid® (propofol is not a suitable substitute)"
+     },
+     {
+      "k": "t",
+      "t": "Immediately"
+     },
+     {
+      "k": "b",
+      "t": "Give an initial i.v. bolus of lipid emulsion 1.5 ml.kg–1 over 2-3 min (~100 ml for a 70 kg adult)"
+     },
+     {
+      "k": "b",
+      "t": "Start an i.v. infusion of lipid emulsion at 15 ml.kg–1.h–1 (17.5 ml.min-1 for a 70 kg adult)"
+     },
+     {
+      "k": "t",
+      "t": "At 5 and 10 minutes:"
+     },
+     {
+      "k": "b",
+      "t": "Give a repeat bolus (same dose) if:"
+     },
+     {
+      "k": "s",
+      "t": "cardiovascular stability has not been restored or"
+     },
+     {
+      "k": "s",
+      "t": "an adequate circulation deteriorates"
+     },
+     {
+      "k": "t",
+      "t": "At any time after 5 minutes:"
+     },
+     {
+      "k": "b",
+      "t": "Double the rate to 30 ml.kg–1.h–1 if:"
+     },
+     {
+      "k": "s",
+      "t": "cardiovascular stability has not been restored or"
+     },
+     {
+      "k": "s",
+      "t": "an adequate circulation deteriorates"
+     },
+     {
+      "k": "t",
+      "t": "Do not exceed maximum cumulative dose 12 ml.kg–1 (70 kg: 840 ml)"
+     }
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "B",
+    "title": "CRITICAL CHANGES",
+    "items": [
+     {
+      "k": "t",
+      "t": "Cardiac arrest → Check already done ❶ to ❺, then → ❻"
+     }
+    ],
+    "c": "orange"
+   },
+   {
+    "key": "C",
+    "title": "AFTER THE EVENT",
+    "items": [
+     {
+      "k": "t",
+      "t": "Arrange safe transfer to appropriate clinical area"
+     },
+     {
+      "k": "t",
+      "t": "Exclude pancreatitis: regular clinical review, daily amylase or lipase"
+     },
+     {
+      "k": "t",
+      "t": "Report case on your local critical incident system and to the relevant national system (these vary between each devolved nation and in Ireland)"
+     }
+    ],
+    "c": "purple"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Stop injecting the local anaesthetic (remember infusion pumps).",
+    "subs": []
+   },
+   {
+    "n": 2,
+    "t": "Call for help and inform immediate clinical team of problem.",
+    "subs": []
+   },
+   {
+    "n": 3,
+    "t": "Call for cardiac arrest trolley and lipid rescue pack.",
+    "subs": []
+   },
+   {
+    "n": 4,
+    "t": "Give 100% oxygen and ensure adequate lung ventilation:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Maintain the airway and if necessary secure it with a tracheal tube."
+     },
+     {
+      "k": "b",
+      "t": "Avoid hypercarbia – consider mild hyperventilation."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "Confirm or establish intravenous access.",
+    "subs": []
+   },
+   {
+    "n": 6,
+    "t": "If circulatory arrest:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Start continuous CPR using standard protocols (→ 2-1) but:"
+     },
+     {
+      "k": "b",
+      "t": "Give intravenous lipid emulsion (Box A)."
+     },
+     {
+      "k": "b",
+      "t": "Use smaller adrenaline dose (≤ 1µg.kg-1 instead of 1 mg)"
+     },
+     {
+      "k": "b",
+      "t": "Avoid vasopressin."
+     },
+     {
+      "k": "b",
+      "t": "Recovery may take >1 hour."
+     },
+     {
+      "k": "b",
+      "t": "Consider the use of cardiopulmonary bypass if available. If no circulatory arrest:"
+     },
+     {
+      "k": "b",
+      "t": "Conventional therapies to treat hypotension, brady- and tachyarrhythmia."
+     },
+     {
+      "k": "b",
+      "t": "Consider intravenous lipid emulsion (Box A)."
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "t": "Control seizures:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Small incremental dose of benzodiazepine is drug of choice."
+     },
+     {
+      "k": "b",
+      "t": "Thiopental or propofol can be used, but beware negative inotropic effect."
+     },
+     {
+      "k": "b",
+      "t": "Consider neuromuscular blockade if seizures cannot be controlled."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "3-11",
+  "title": "High central neuraxial block",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "b",
+    "t": "Can occur with deliberate or accidental injection of local anaesthetic drugs into the subarachnoid space."
+   },
+   {
+    "k": "b",
+    "t": "Symptoms are – in sequence – hypotension and bradycardia – difficulty breathing – paralysis of the arms – impaired consciousness – apnoea and unconsciousness."
+   },
+   {
+    "k": "b",
+    "t": "Progression through this sequence can be slow or fast."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "INDUCING ANAESTHESIA",
+    "items": [
+     {
+      "k": "b",
+      "t": "Consider reduced dose of hypnotic drug to avoid further hypotension. A full induction dose will not be necessary if the patient’s consciousness is already impaired."
+     },
+     {
+      "k": "b",
+      "t": "Neuromuscular blockade may not be necessary for tracheal intubation if the patient is unconscious, paralysed and apnoeic."
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "B",
+    "title": "DRUG DOSES",
+    "items": [
+     {
+      "k": "t",
+      "t": "Bradycardia:"
+     },
+     {
+      "k": "b",
+      "t": "Atropine: 0.6-1.2 mg"
+     },
+     {
+      "k": "b",
+      "t": "Glycopyrrolate: 0.2-0.4 mg"
+     },
+     {
+      "k": "t",
+      "t": "Hypotension:"
+     },
+     {
+      "k": "b",
+      "t": "Metaraminol: 1-2 mg boluses repeated"
+     },
+     {
+      "k": "b",
+      "t": "Phenylephrine: 50-100 μg boluses repeated or by infusion"
+     },
+     {
+      "k": "b",
+      "t": "Ephedrine: 6-12 mg boluses repeated up to max 30 mg (tachyphylaxis limits further usefulness)"
+     }
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "C",
+    "title": "CRITICAL CHANGES",
+    "items": [
+     {
+      "k": "b",
+      "t": "Cardiac arrest → 2-1"
+     },
+     {
+      "k": "b",
+      "t": "Hypotension → 2-4"
+     },
+     {
+      "k": "b",
+      "t": "Bradycardia → 2-6"
+     },
+     {
+      "k": "b",
+      "t": "Local anaesthetic toxicity → 3-10"
+     }
+    ],
+    "c": "orange"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Reassure the patient – remember that they may be fully aware.",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Plan to ensure hypnosis as soon as clinical situation permits."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "t": "Call for help and inform theatre team of the problem.",
+    "subs": []
+   },
+   {
+    "n": 3,
+    "t": "Treat airway and breathing:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Give 100% oxygen."
+     },
+     {
+      "k": "b",
+      "t": "Chin lift / jaw thrust may suffice."
+     },
+     {
+      "k": "b",
+      "t": "Consider supraglottic airway or tracheal intubation (Box A)."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "t": "Treat circulatory insufficiency:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Give i.v. fluid by rapid infusion."
+     },
+     {
+      "k": "b",
+      "t": "Elevate the legs. Do not use head-down tilt."
+     },
+     {
+      "k": "b",
+      "t": "In obstetrics, relieve aorto-caval compression."
+     },
+     {
+      "k": "b",
+      "t": "Bradycardia: give atropine or glycopyrrolate (Box B)."
+     },
+     {
+      "k": "b",
+      "t": "Hypotension: give metaraminol, phenylephrine or ephedrine (Box B)."
+     },
+     {
+      "k": "b",
+      "t": "CPR may be necessary to circulate drugs."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "If the case is obstetric, consider expedited delivery of the baby to manage:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Risk to mother of unrelieved aorto-caval compression"
+     },
+     {
+      "k": "b",
+      "t": "Risk to fetus of impaired feto-placental oxygen delivery"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "t": "Consider other causes that may mimic signs and symptoms, including (Box C):",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Obstetric aorto-caval compression."
+     },
+     {
+      "k": "b",
+      "t": "Local anaesthetic toxicity."
+     },
+     {
+      "k": "b",
+      "t": "Embolism."
+     },
+     {
+      "k": "b",
+      "t": "Vasovagal event."
+     },
+     {
+      "k": "b",
+      "t": "Haemorrhage."
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "t": "Plan ongoing care in a suitable location.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "3-12",
+  "title": "Cardiac ischaemia",
+  "ver": "v.2",
+  "intro": [
+   {
+    "k": "t",
+    "t": "If the patient is unconscious, signs of cardiac ischaemia primarily include:"
+   },
+   {
+    "k": "b",
+    "t": "ST elevation or depression"
+   },
+   {
+    "k": "b",
+    "t": "T wave flattening or inversion"
+   },
+   {
+    "k": "b",
+    "t": "Arrhythmias, particularly ventricular"
+   },
+   {
+    "k": "b",
+    "t": "Other haemodynamic abnormalities (hypo- or hypertension, tachy- or bradycardia)"
+   },
+   {
+    "k": "b",
+    "t": "New or evolving regional wall motion abnormalities if echocardiography is used"
+   },
+   {
+    "k": "t",
+    "t": "If the patient is conscious, symptoms may include chest pain, breathlessness, dizziness, nausea and vomiting."
+   },
+   {
+    "k": "t",
+    "t": "Have a high index of suspicion in patients with a pre-existing history or risk factors for cardiac ischaemia"
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "HAEMODYNAMIC INSTABILITY",
+    "items": [
+     {
+      "k": "b",
+      "t": "Cardiac arrest → 2-1"
+     },
+     {
+      "k": "b",
+      "t": "Hypotension → 2-4"
+     },
+     {
+      "k": "b",
+      "t": "Hypertension → 2-5"
+     },
+     {
+      "k": "b",
+      "t": "Bradycardia → 2-6"
+     },
+     {
+      "k": "b",
+      "t": "Tachycardia → 2-7"
+     }
+    ],
+    "c": "orange"
+   },
+   {
+    "key": "B",
+    "title": "CM5 ECG CONFIGURATION",
+    "items": [
+     {
+      "k": "b",
+      "t": "Right arm (red) lead over upper right sternum."
+     },
+     {
+      "k": "b",
+      "t": "Left arm (yellow) lead 5th intercostal space under left nipple."
+     },
+     {
+      "k": "b",
+      "t": "Indifferent (green or black) lead on left shoulder."
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "C",
+    "title": "GLYCERYL TRINITRATE (GTN) DOSE",
+    "items": [
+     {
+      "k": "b",
+      "t": "Consider sublingual administration."
+     },
+     {
+      "k": "b",
+      "t": "i.v.: 1 mg.ml-1 solution – start at 0.1ml.kg-1.hr-1, titrate against response."
+     },
+     {
+      "k": "b",
+      "t": "NOT RECOMMENDED IN CHILDREN."
+     }
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "D",
+    "title": "AFTER THE EVENT",
+    "items": [
+     {
+      "k": "t",
+      "t": "Admit to critical care environment and consult cardiology"
+     },
+     {
+      "k": "t",
+      "t": "Maintain head up position if practicable"
+     },
+     {
+      "k": "t",
+      "t": "Obtain serial 12-lead ECGs and cardiac enzymes"
+     }
+    ],
+    "c": "purple"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Call for cardiac arrest trolley and 12-lead ECG machine.",
+    "subs": []
+   },
+   {
+    "n": 2,
+    "t": "Ensure adequate oxygenation and anaesthesia/analgesia.",
+    "subs": []
+   },
+   {
+    "n": 3,
+    "t": "Treat haemodynamic instability (Box A).",
+    "subs": []
+   },
+   {
+    "n": 4,
+    "t": "Apply CM5 continuous ECG monitoring (Box B). Obtain a 12-lead ECG as soon as possible.",
+    "subs": []
+   },
+   {
+    "n": 5,
+    "t": "If ischaemia does not resolve:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Call for help. Inform theatre team of problem. Stop or rapidly complete the surgery."
+     },
+     {
+      "k": "b",
+      "t": "Start glyceryl trinitrate (GTN) (Box C)."
+     },
+     {
+      "k": "b",
+      "t": "EXTREME CAUTION with GTN if the patient is hypotensive."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "t": "Consider invasive arterial blood pressure monitoring.",
+    "subs": []
+   },
+   {
+    "n": 7,
+    "t": "Treat electrolyte abnormalities particularly potassium, magnesium and calcium.",
+    "subs": []
+   },
+   {
+    "n": 8,
+    "t": "Treat anaemia aiming for haematocrit >30%.",
+    "subs": [
+     {
+      "k": "b",
+      "t": "CAUTION – beware volume overload especially in heart failure."
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "t": "If persistent ST elevation is present, consider need for anticoagulation, anti-platelet therapy and revascularisation in consultation with cardiology and surgical teams. original version or adapt for yourself and distribute with acknowledgement of source. You may not use for commercial purposes. Visit website for details. The guidelines in this handbook are not",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "3-13",
+  "title": "Neuroprotection following cardiac arrest",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Outcome from cardiac arrest is determined by the severity of any supervening neurological or cardiac dysfunction / instability which results from poor vital organ perfusion."
+   },
+   {
+    "k": "t",
+    "t": "Following return of spontaneous circulation (ROSC), inability of the patient to obey commands indicates that neuroprotection techniques should be considered."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "COOLING STRATEGIES",
+    "items": [
+     {
+      "k": "t",
+      "t": "Intravenous fluid bolus: if not contraindicated give 30 ml.kg-1 of cold (4°C) non glucose-containing solutions"
+     },
+     {
+      "k": "t",
+      "t": "External: simple ice packs and/or wet towels; cooling blankets or pads; water or air circulating blankets; water circulating gel-coated pads"
+     },
+     {
+      "k": "t",
+      "t": "Internal: intravascular heat exchanger; cardiopulmonary bypass"
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "B",
+    "title": "DRUGS TO CONTROL/PREVENT SEIZURES",
+    "items": [
+     {
+      "k": "b",
+      "t": "Benzodiazepines or propofol are likely to be closest to hand in the operating theatre."
+     },
+     {
+      "k": "b",
+      "t": "Sodium valproate, levetiracetam, phenytoin or a barbiturate can also be used."
+     }
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "C",
+    "title": "CRITICAL CHANGES",
+    "items": [
+     {
+      "k": "t",
+      "t": "Cardiac arrest → 2-1"
+     }
+    ],
+    "c": "orange"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Prepare the cardiac arrest trolley for any further events.",
+    "subs": []
+   },
+   {
+    "n": 2,
+    "t": "Use positive pressure ventilation, aiming for:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "SpO2 > 94% and < 98%."
+     },
+     {
+      "k": "b",
+      "t": "PCO2 > 4.5 kPa and < 5.5 kPa."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "t": "Give sedation and neuromuscular blocking drugs to reduce thermogenesis from shivering.",
+    "subs": []
+   },
+   {
+    "n": 4,
+    "t": "Insert intra-arterial blood pressure monitoring. Consider vasopressor/inotrope to maintain systolic blood pressure, target SBP > 100 mmHg.",
+    "subs": []
+   },
+   {
+    "n": 5,
+    "t": "Obtain 12-lead ECG and discuss with cardiology if percutaneous coronary intervention is possible or appropriate.",
+    "subs": []
+   },
+   {
+    "n": 6,
+    "t": "Check blood glucose. Start glycaemic control therapies if above 10 mmol.l-1.",
+    "subs": []
+   },
+   {
+    "n": 7,
+    "t": "Check core temperature. Target temperature is a constant temperature in the range of 32 – 36°C (precise target determined by local policy):",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Temperature usually decreases without intervention in the immediate post- arrest period."
+     },
+     {
+      "k": "b",
+      "t": "Start cooling strategies if indicated (Box A)."
+     },
+     {
+      "k": "b",
+      "t": "Avoid hyperthermia > 37.5°C."
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "t": "Give antiepileptic drugs if seizures develop (Box B).",
+    "subs": []
+   },
+   {
+    "n": 9,
+    "t": "Plan further management in critical care area. Call for extra help as necessary.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "3-14",
+  "title": "Sepsis",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Severe sepsis (hypotension persisting after initial fluid challenge of 30ml.kg-1 or blood lactate concentration ≥ 4mmol.l-1 if infection most likely underlying cause) or septic shock (sepsis with end organ dysfunction)."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "FLUID THERAPY",
+    "items": [
+     {
+      "k": "b",
+      "t": "Crystalloids initial fluid of choice in severe sepsis and septic shock."
+     },
+     {
+      "k": "b",
+      "t": "Greater than 30 ml.kg-1 of crystalloid may be required in some patients."
+     },
+     {
+      "k": "b",
+      "t": "Continue fluid challenge if haemodynamic improvement."
+     },
+     {
+      "k": "b",
+      "t": "Hydroxyethyl starches should not be used."
+     }
+    ],
+    "c": "lightblue"
+   },
+   {
+    "key": "B",
+    "title": "SET PHYSIOLOGICAL GOALS",
+    "items": [
+     {
+      "k": "b",
+      "t": "Central venous pressure."
+     },
+     {
+      "k": "b",
+      "t": "Mean arterial pressure."
+     },
+     {
+      "k": "b",
+      "t": "Urine output."
+     },
+     {
+      "k": "b",
+      "t": "Central venous (superior vena cava) or mixed venous saturation."
+     }
+    ],
+    "c": "green"
+   },
+   {
+    "key": "C",
+    "title": "PAEDIATRIC CONSIDERATIONS",
+    "items": [
+     {
+      "k": "b",
+      "t": "Goals: capillary refill time (CRT) ≤ 2 secs, normal BP for age, normal peripheral pulses, warm extremities, urine >1 ml.kg-1.hr-1, SCVO2 >70%."
+     },
+     {
+      "k": "b",
+      "t": "Give 20 ml.kg-1 initially up to or over 60 ml.kg-1 fluid until goals or unless rales or hepatomegaly develops."
+     },
+     {
+      "k": "b",
+      "t": "Begin peripheral inotropic support pending central/intraosseous access."
+     },
+     {
+      "k": "b",
+      "t": "If warm shock (↑HR, ↓BP) start noradrenaline."
+     },
+     {
+      "k": "b",
+      "t": "If cold shock (↑HR, ↓CRT) start dopamine and, if resistant,adrenaline."
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "D",
+    "title": "DRUG THERAPY",
+    "items": [
+     {
+      "k": "b",
+      "t": "Noradrenaline (NA) as first choice vasopressor."
+     },
+     {
+      "k": "b",
+      "t": "Adrenaline added to noradrenaline when additional agent needed."
+     },
+     {
+      "k": "b",
+      "t": "Vasopressin 0.03 units.min-1 added to ↑MAP or ↓noradrenaline need."
+     },
+     {
+      "k": "b",
+      "t": "Dobutamine up to 20 µg.kg-1.min-1 if evidence of myocardial dysfunction or ongoing signs of hypoperfusion despite adequate MAP and adequate intravascular volume."
+     },
+     {
+      "k": "b",
+      "t": "Hydrocortisone if unable to restore haemodynamic stability."
+     }
+    ],
+    "c": "lightblue"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Call for help and inform theatre team of problem.",
+    "subs": []
+   },
+   {
+    "n": 2,
+    "t": "Increase FiO2, consider reducing anaesthetic agent and intubate patient.",
+    "subs": []
+   },
+   {
+    "n": 3,
+    "t": "Give crystalloid i.v.:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Adult: at least 30 ml.kg-1 (Box A, Box B)."
+     },
+     {
+      "k": "b",
+      "t": "Child: at least 20 ml.kg-1 (Box C)."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "t": "Take bloods including blood gas, lactate, FBC, U&Es, coagulation and cultures.",
+    "subs": []
+   },
+   {
+    "n": 5,
+    "t": "Give empiric intravenous antimicrobials within 1 h (seek microbiology advice).",
+    "subs": []
+   },
+   {
+    "n": 6,
+    "t": "Consider whether indwelling devices could have caused a septic shower.",
+    "subs": []
+   },
+   {
+    "n": 7,
+    "t": "If patient is not improving proceed to the next steps.",
+    "subs": []
+   },
+   {
+    "n": 8,
+    "t": "Insert central and arterial access lines. Check serial lactates.",
+    "subs": []
+   },
+   {
+    "n": 9,
+    "t": "Start noradrenaline to achieve mean arterial pressure ≥ 65 mmHg (Box D).",
+    "subs": []
+   },
+   {
+    "n": 10,
+    "t": "Insert urinary catheter and record hourly urine output.",
+    "subs": []
+   },
+   {
+    "n": 11,
+    "t": "Consider monitoring cardiac output to further aid fluid and vasopressor therapy.",
+    "subs": []
+   },
+   {
+    "n": 12,
+    "t": "Identify source of sepsis, consider source control and send source cultures if possible (eg. surgical site, urine, broncho-alveolar lavage).",
+    "subs": []
+   },
+   {
+    "n": 13,
+    "t": "Discuss whether appropriate to abandon or limit surgery.",
+    "subs": []
+   },
+   {
+    "n": 14,
+    "t": "Discuss ongoing management plan with intensive care team.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "4-1",
+  "title": "Mains oxygen failure",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Complete failure of wall or pendant oxygen supply. Failure may be theatre-specific, zone-specific or hospital-wide."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "ORGANISATIONAL ISSUES",
+    "items": [
+     {
+      "k": "t",
+      "t": "Theatre coordinator or equivalent should:"
+     },
+     {
+      "k": "b",
+      "t": "Ensure no new case is started unless clinical priority absolutely requires it."
+     },
+     {
+      "k": "b",
+      "t": "Ascertain the extent of the failure throughout the hospital."
+     },
+     {
+      "k": "b",
+      "t": "Ascertain the reserve supplies of oxygen."
+     },
+     {
+      "k": "b",
+      "t": "Evaluate implications for ongoing supply."
+     },
+     {
+      "k": "b",
+      "t": "Ensure any other relevant emergency plans are initiated."
+     },
+     {
+      "k": "b",
+      "t": "Coordinate delivery of further oxygen cylinders in good time."
+     },
+     {
+      "k": "b",
+      "t": "Ensure individual theatres are kept informed."
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "B",
+    "title": "OXYGEN CYLINDER: REMAINING CONTENTS",
+    "items": [],
+    "grid": {
+     "head": [
+      "% full (pressure)",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "J"
+     ],
+     "rows": [
+      [
+       "100% (137 bar)",
+       "170 L",
+       "340 L",
+       "680 L",
+       "1360 L",
+       "3400 L",
+       "6800 L"
+      ],
+      [
+       "50% (69 bar)",
+       "85 L",
+       "170 L",
+       "340 L",
+       "680 L",
+       "1700L",
+       "3400 L"
+      ],
+      [
+       "25% (34 bar)",
+       "43 L",
+       "85 L",
+       "170 L",
+       "340 L",
+       "850 L",
+       "1700L"
+      ]
+     ],
+     "note": "CYLINDER SIZE"
+    },
+    "c": "purple"
+   },
+   {
+    "key": "C",
+    "title": "RECOVERY",
+    "items": [
+     {
+      "k": "b",
+      "t": "Recovery area must be appropriately supplied with cylinder oxygen if also affected."
+     },
+     {
+      "k": "b",
+      "t": "Identify patients who do not require supplemental oxygen."
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "D",
+    "title": "RE-ESTABLISHMENT OF SERVICES",
+    "items": [
+     {
+      "k": "b",
+      "t": "Disconnect equipment from failed wall/pendant outlets."
+     },
+     {
+      "k": "b",
+      "t": "When re-established, output may not initially be 100% oxygen."
+     },
+     {
+      "k": "b",
+      "t": "Do not re-use outlet until gas composition and quality satisfactorily confirmed by a competent authority."
+     }
+    ],
+    "c": "purple"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Inform the theatre team of the problem, including theatre coordinator (Box A).",
+    "subs": []
+   },
+   {
+    "n": 2,
+    "t": "Call for help, but be aware failure may be widespread.",
+    "subs": []
+   },
+   {
+    "n": 3,
+    "t": "Switch to cylinder oxygen supply.",
+    "subs": []
+   },
+   {
+    "n": 4,
+    "t": "Check remaining cylinder content (Box B):",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Ensure at least one further cylinder always available."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "Prolong duration of cylinder oxygen supply:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Use circle system."
+     },
+     {
+      "k": "b",
+      "t": "Use lowest possible fresh gas flow."
+     },
+     {
+      "k": "b",
+      "t": "Use lowest possible FiO2."
+     },
+     {
+      "k": "b",
+      "t": "Check FiO2 alarms."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "t": "Minimise auxiliary gas usage:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Some ventilator systems are gas-driven. If so, switching to manual ventilation will prolong oxygen cylinder supply."
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "t": "Evaluate moving to nearby area if oxygen supply there preserved.",
+    "subs": []
+   },
+   {
+    "n": 8,
+    "t": "Continue to monitor and ensure adequacy of inspired oxygen and volatile agent.",
+    "subs": []
+   },
+   {
+    "n": 9,
+    "t": "Workflow:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Do not start any new case unless clinical priority absolutely requires it."
+     },
+     {
+      "k": "b",
+      "t": "Expedite conclusion of current case if clinically appropriate."
+     },
+     {
+      "k": "b",
+      "t": "Consider recovering the patient in theatre if recovery also affected (Box C)."
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "t": "Disconnect from failed outlets and do not re-connect until safe to do so (Box D).",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "4-2",
+  "title": "Mains electricity failure",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Unexpected total power failure is rare and unpredictable. Ability to safely deliver and maintain anaesthesia is immediately compromised."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "ACTION FROM LOCAL COORDINATOR",
+    "items": [
+     {
+      "k": "t",
+      "t": "Local coordinator should activate any local incident plan and urgently establish and brief teams on:"
+     },
+     {
+      "k": "b",
+      "t": "Extent of failure."
+     },
+     {
+      "k": "b",
+      "t": "Likely duration of failure."
+     },
+     {
+      "k": "b",
+      "t": "Interruption to other services (eg oxygen, water)."
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "B",
+    "title": "SOURCES OF ADDITIONAL LIGHT",
+    "items": [
+     {
+      "k": "b",
+      "t": "Open doors and blinds."
+     },
+     {
+      "k": "b",
+      "t": "Hand torches, portable lights, mobile phones, laryngoscopes."
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "C",
+    "title": "TYPES OF POWER SUPPLY",
+    "items": [
+     {
+      "k": "b",
+      "t": "Standard power socket: not protected."
+     },
+     {
+      "k": "b",
+      "t": "SPS: Secondary supply (red socket) for devices that can sustain brief periods of loss of power (eg those with internal battery back-up)."
+     },
+     {
+      "k": "b",
+      "t": "UPS: Uninterrupted supply (blue socket) for instantaneous and continuous protection. This supply is limited therefore avoid using UPS sockets unless absolutely necessary."
+     },
+     {
+      "k": "b",
+      "t": "Devices’ internal battery backup: this may not supply all functions of the device and duration may be variable."
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "D",
+    "title": "CRITICAL CHANGES",
+    "items": [
+     {
+      "k": "t",
+      "t": "Mains oxygen failure → 4-1"
+     },
+     {
+      "k": "t",
+      "t": "Emergency evacuation → 4-3"
+     }
+    ],
+    "c": "orange"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Call for help – extra staff to monitor patient and source additional equipment.",
+    "subs": []
+   },
+   {
+    "n": 2,
+    "t": "Liaise with local coordinator to activate appropriate local plan (Box A):",
+    "subs": [
+     {
+      "k": "b",
+      "t": "If immediate evacuation necessary → 4-3"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "t": "Get additional light into theatre (Box B).",
+    "subs": []
+   },
+   {
+    "n": 4,
+    "t": "Ensure ventilation continues:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Manual ventilation if required."
+     },
+     {
+      "k": "b",
+      "t": "Consider moving to spontaneous ventilation."
+     },
+     {
+      "k": "b",
+      "t": "Maintain anaesthesia."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "t": "Check the pulse and blood pressure manually if monitors have failed.",
+    "subs": []
+   },
+   {
+    "n": 6,
+    "t": "Check mains oxygen supply intact. If failed → 4-1",
+    "subs": []
+   },
+   {
+    "n": 7,
+    "t": "Unplug unnecessary equipment. Use correct socket for essential equipment (Box C).",
+    "subs": []
+   },
+   {
+    "n": 8,
+    "t": "Assess reliability of power supply, duration of surgery and patient condition:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Consider stopping surgery immediately."
+     },
+     {
+      "k": "b",
+      "t": "Consider continuing surgery until patient is stable and wound is closed (may be temporary closure)."
+     },
+     {
+      "k": "b",
+      "t": "Consider evacuation to theatre with intact mains supply → 4-3"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "t": "Prepare recovery facilities. Consider theatres, recovery, ICU.",
+    "subs": []
+   }
+  ]
+ },
+ {
+  "id": "4-3",
+  "title": "Emergency evacuation",
+  "ver": "v.1",
+  "intro": [
+   {
+    "k": "t",
+    "t": "Anaesthetised or sedated patient requires unplanned transfer because of environmental hazard (e.g. flood, fire, smoke, structural collapse, noxious gas)."
+   }
+  ],
+  "boxes": [
+   {
+    "key": "A",
+    "title": "UNABLE TO MOVE PATIENT",
+    "items": [
+     {
+      "k": "b",
+      "t": "Ensure adequate depth of anaesthesia."
+     },
+     {
+      "k": "b",
+      "t": "Ensure adequate reserve: 100% oxygen, low flow, fill vaporiser."
+     },
+     {
+      "k": "b",
+      "t": "Ensure adequate neuromuscular blockade if relevant."
+     },
+     {
+      "k": "b",
+      "t": "Evacuate all staff, including anaesthetist when indicated."
+     },
+     {
+      "k": "b",
+      "t": "Inform rescue services and theatre coordinator."
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "B",
+    "title": "DRUGS",
+    "items": [
+     {
+      "k": "b",
+      "t": "Drugs may not be readily available at muster point"
+     },
+     {
+      "k": "b",
+      "t": "Aim to take:"
+     },
+     {
+      "k": "s",
+      "t": "Oxygen"
+     },
+     {
+      "k": "s",
+      "t": "Propofol /other hypnotic"
+     },
+     {
+      "k": "s",
+      "t": "Neuromuscular blockade"
+     },
+     {
+      "k": "s",
+      "t": "Vasopressor(s)"
+     },
+     {
+      "k": "s",
+      "t": "Analgesics"
+     },
+     {
+      "k": "s",
+      "t": "i.v. fluids"
+     },
+     {
+      "k": "s",
+      "t": "Neuromuscular reversal if extubation anticipated"
+     }
+    ],
+    "c": "blue"
+   },
+   {
+    "key": "C",
+    "title": "MUSTER POINT",
+    "items": [
+     {
+      "k": "b",
+      "t": "Able bodied → adjacent safe zone"
+     },
+     {
+      "k": "b",
+      "t": "Anaesthetised/sedated patient → area with appropriate access to oxygen and medications, e.g. theatre, recovery or critical care area in a safe zone."
+     },
+     {
+      "k": "b",
+      "t": "Inform rescue services and relevant coordinator of location."
+     }
+    ],
+    "c": "purple"
+   },
+   {
+    "key": "D",
+    "title": "ROUTE",
+    "items": [
+     {
+      "k": "b",
+      "t": "Ensure route avoids original hazard and any consequent ones."
+     },
+     {
+      "k": "b",
+      "t": "Caution using lifts, especially in fire."
+     }
+    ],
+    "c": "purple"
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "t": "Consider if patient can be safely moved: if not see Box A.",
+    "subs": []
+   },
+   {
+    "n": 2,
+    "t": "Stop any operative procedure as soon as safe. Pack and cover wounds.",
+    "subs": []
+   },
+   {
+    "n": 3,
+    "t": "Transfer patient to bed or trolley. Transfer on operating table in extremis.",
+    "subs": []
+   },
+   {
+    "n": 4,
+    "t": "Evacuate non-essential staff. Consider calling for help but be aware their own safety may preclude their attendance.",
+    "subs": []
+   },
+   {
+    "n": 5,
+    "t": "Airway: Consider tracheal intubation to improve airway security if time allows.",
+    "subs": []
+   },
+   {
+    "n": 6,
+    "t": "Breathing/ventilation options:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Minimise oxygen usage: lowest flows possible."
+     },
+     {
+      "k": "b",
+      "t": "Self-inflating bag +/- supplemental oxygen."
+     },
+     {
+      "k": "b",
+      "t": "Mechanical ventilator or C-circuit require higher flows."
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "t": "Circulation:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Ensure adequacy and security of i.v access."
+     },
+     {
+      "k": "b",
+      "t": "Take adequate supplies of fluid ± infusion sets."
+     },
+     {
+      "k": "b",
+      "t": "Take vasopressor(s) and/or resuscitation drug box."
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "t": "Maintenance of anaesthesia:",
+    "subs": [
+     {
+      "k": "b",
+      "t": "Intermittent bolus propofol simplest and quickest."
+     },
+     {
+      "k": "b",
+      "t": "Infusion if time allows – remember mains cable for pump if available."
+     },
+     {
+      "k": "b",
+      "t": "Consider taking stocks and pump to make infusion later."
+     },
+     {
+      "k": "b",
+      "t": "Take blankets and/or warming devices if possible."
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "t": "If time allows, assemble adequate supply of drugs (Box B).",
+    "subs": []
+   },
+   {
+    "n": 10,
+    "t": "Take existing monitoring and mains cabling.",
+    "subs": []
+   },
+   {
+    "n": 11,
+    "t": "Agree and communicate staff and patient muster points (Box C).",
+    "subs": []
+   },
+   {
+    "n": 12,
+    "t": "(Step 12 is cut off at the bottom of the source PDF page; consult the full handbook.)",
+    "subs": [],
+    "truncated": true
+   }
+  ]
+ }
+]</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('qrh-data').textContent);
+const BYID = Object.fromEntries(D.map(g => [g.id, g]));
+const SECTIONS = [
+ ['1','Section 1: ‘Key basic plan’','A single guideline for a crisis where signs, symptoms and underlying problem are not clear'],
+ ['2','Section 2: ‘Unknowns’','Guidelines for crises manifesting as signs or symptoms, where diagnosis and treatment are commonly simultaneous'],
+ ['3','Section 3: ‘Knowns’','Guidelines for crises where a known or suspected event requires treatment'],
+ ['4','Section 4: ‘Other’','Guidelines for crises external to, but posing risk to the patient']];
+// Search-only synonyms (never displayed as clinical content)
+const ALIAS = {
+ '1-1':'basic plan abcde systematic unknown problem start here',
+ '2-1':'cpr arrest resus vf vt pea asystole defib defibrillation shock compressions',
+ '2-2':'hypoxia hypoxaemia desaturation cyanosis sats spo2 low oxygen',
+ '2-3':'high airway pressure peak pressure resistance cant ventilate stiff',
+ '2-4':'low blood pressure bp vasopressor',
+ '2-5':'high blood pressure bp',
+ '2-6':'slow heart rate brady pacing atropine',
+ '2-7':'fast heart rate tachy svt cardioversion arrhythmia',
+ '2-8':'high temperature fever hot pyrexia',
+ '3-1':'allergy allergic tryptase anaphylactic',
+ '3-2':'bleeding haemorrhage hemorrhage mht blood loss transfusion tranexamic txa',
+ '3-3':'cico cant intubate cant oxygenate fona front of neck access scalpel bougie cricothyroidotomy surgical airway',
+ '3-4':'asthma wheeze salbutamol',
+ '3-5':'pe embolus embolism air gas fat amniotic thrombus',
+ '3-6':'laryngospasm stridor cpap',
+ '3-7':'fire burn airway fire laser diathermy',
+ '3-8':'mh dantrolene',
+ '3-9':'pericardiocentesis becks triad',
+ '3-10':'last local anaesthetic toxicity lipid intralipid bupivacaine',
+ '3-11':'high spinal total spinal epidural block',
+ '3-12':'mi myocardial infarction st elevation gtn chest pain',
+ '3-13':'post arrest rosc cooling targeted temperature management hypothermia',
+ '3-14':'septic shock noradrenaline',
+ '4-1':'oxygen failure cylinder pipeline supply',
+ '4-2':'power cut blackout ups sps',
+ '4-3':'fire flood muster'};
+const LOCS = ['Cardiac arrest trolley','Pacing defibrillator','Airway rescue trolley','Dantrolene / malignant hyperthermia kit','Lipid rescue / local anaesthetic toxicity kit','Anaphylaxis kit','Rapid infusor for i.v. fluid','Cell salvage equipment','Ultrasound machine','Videolaryngoscope','Cricothyrotomy kit','Jet ventilator','Flexible intubating scope','Ramping mattress for obese','Muster points for evacuation','Cooled fluids','Nearest ice machine','Sugammadex','Add your own','Add your own','Add your own'];
+
+/* ---------- persistence ---------- */
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let prefs = Object.assign({fs:1, theme:'auto', mode:'list'}, lsGet('qrh.prefs', {}));
+let sess = {done:{}, clock:null};
+try { sess = Object.assign(sess, JSON.parse(sessionStorage.getItem('qrh.sess') || '{}')); } catch (e) {}
+const saveSess = () => { try { sessionStorage.setItem('qrh.sess', JSON.stringify(sess)); } catch (e) {} };
+const savePrefs = () => lsSet('qrh.prefs', prefs);
+function applyPrefs(){ document.documentElement.style.setProperty('--fs', prefs.fs); document.documentElement.dataset.theme = prefs.theme; }
+
+/* ---------- text formatting ---------- */
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function fmt(t){
+  let s = esc(t);
+  s = s.replace(/([A-Za-zµμ])([-–])1(?!\d)/g, '$1<sup>−1</sup>');
+  s = s.replace(/(CO|FiO|SpO|SCVO|PaCO|ETCO|EtCO|PCO|N|O)2(?![\d\w])/g, (m,a)=>a+'<sub>2</sub>');
+  s = s.replace(/((?:→|-&gt;)\s*|GUIDELINE\s+|[Gg]uideline\s+|SECTION\s+|START of\s+|see\s+)(\d-\d{1,2})(?!\d)/g,
+      (m,p,id)=> BYID[id] ? `${p}<button class="xref" data-go="${id}">${id}</button>` : m);
+  s = s.replace(/\bBoxes ([A-E]) and ([A-E])\b/g, (m,a,b)=>`Boxes <button class="bpill" data-box="${a}">${a}</button> and <button class="bpill" data-box="${b}">${b}</button>`);
+  s = s.replace(/\bBox ([A-E])\b/g, (m,a)=>`Box <button class="bpill" data-box="${a}">${a}</button>`);
+  s = s.replace(/(07947 609601|0113 243 3144)/g, (m)=>`<a href="tel:${m.replace(/\s/g,'')}">${m}</a>`);
+  s = s.replace(/(https?:\/\/[^\s<]+?)(?=[.,)]?(?:\s|$|<))/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+  return s;
+}
+const items = (arr) => { let prev = null; return arr.map(i => { const ind = (i.k==='t' && (prev==='b'||prev==='s')) ? ' ind' : ''; prev = i.k; return `<div class="it ${i.k}${ind}">${fmt(i.t)}</div>`; }).join(''); };
+
+/* ---------- views ---------- */
+const app = document.getElementById('app');
+let wake = null, tick = null;
+function topbar(inner){
+  return `<header class="top">${inner}
+    <button class="tb clock ${sess.clock&&sess.clock.run?'run':''}" data-act="clock" aria-label="Event clock">⏱ <span id="clk">${clockText()}</span></button>
+    <button class="tb" data-act="fs-" aria-label="Smaller text">A−</button>
+    <button class="tb" data-act="fs+" aria-label="Larger text">A+</button>
+    <button class="tb" data-act="theme" aria-label="Theme (auto, dark, light)">${prefs.theme==='auto'?'Auto':prefs.theme==='dark'?'Dark':'Light'}</button>
+  </header>`;
+}
+function footer(){
+  return `<footer class="foot">
+   <p><b>Not the official QRH.</b> This is a re-formatted, interactive copy of the Association of Anaesthetists <i>Quick Reference Handbook</i> (June 2023 edition) to help find and follow guidelines. Check against your department’s QRH and the current edition at <a href="https://anaesthetists.org/Quick-Reference-Handbook" target="_blank" rel="noopener noreferrer">anaesthetists.org/Quick-Reference-Handbook</a>.</p>
+   <p>The guidelines in this handbook are not intended to be standards of medical care. The ultimate judgement with regard to a particular clinical procedure or treatment plan must be made by the clinician in the light of the clinical data presented and the diagnostic and treatment options available.</p>
+   <p>Source: © Association of Anaesthetists 2018–2023, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. Changes: reformatted as an interactive web page (tickable steps, popover boxes, search, event clock); clinical text transcribed from the PDF without intentional alteration. Not endorsed by the Association of Anaesthetists. Non-commercial use only; any adaptation must be shared under the same licence. <a href="#/info">More</a></p>
+  </footer>`;
+}
+function homeView(q){
+  const sections = SECTIONS.map(([n,t,d]) => `
+    <section class="sec"><h2>${t}</h2><p>${d}</p>
+    <div class="grid">${D.filter(g=>g.id[0]===n).map(g=>card(g, n==='1')).join('')}</div></section>`).join('');
+  return topbar(`<h1>QRH <span class="ver">Quick Reference Handbook · June 2023</span></h1>
+      <a class="tb" href="index.html" style="text-decoration:none;color:inherit">← Site</a><button class="tb" data-act="go" data-go="info">ⓘ Info</button>`) + `
+  <main class="wrap">
+    <div class="banner"><b>Quick reference aid, not a substitute for judgement.</b> Intended for people familiar with the QRH. Reformatted from the Association of Anaesthetists QRH (June 2023). Check currency.</div>
+    <div class="search"><input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Search e.g. anaphylaxis, sats, lipid" aria-label="Search guidelines" value="${esc(q||'')}"><button class="x" data-act="clearq" aria-label="Clear search">✕</button></div>
+    <div id="results"></div>
+    <div id="all">${sections}
+    <section class="sec"><h2>Also</h2><div class="grid">
+      <a class="gcard" href="#/locations"><span class="gid">📍</span><span class="gt">Location of emergency equipment and drugs<br><span class="gv">Fill in for your theatre (stored on this device only)</span></span></a>
+      <a class="gcard" href="#/info"><span class="gid">ⓘ</span><span class="gt">Instructions for use, licence &amp; attribution</span></a></div></section></div>
+    ${footer()}
+  </main>`;
+}
+function card(g, big){
+  return `<a class="gcard ${big?'big':''}" href="#/g/${g.id}"><span class="gid">${g.id}</span><span class="gt">${esc(g.title)} <span class="gv">${g.ver}</span></span></a>`;
+}
+/* search */
+const INDEX = D.map(g => {
+  const parts = [g.title, ...g.intro.map(i=>i.t)];
+  g.boxes.forEach(b => { parts.push(b.title); b.items.forEach(i=>parts.push(i.t)); (b.table||[]).forEach(r=>{parts.push(r[0]); parts.push(...r[1]);}); });
+  g.steps.forEach(s => { parts.push(s.t); (s.subs||[]).forEach(i=>parts.push(i.t)); (s.branches||[]).forEach(b=>b.subs.forEach(i=>parts.push(i.t))); });
+  return {g, parts, text: parts.join(' \n ').toLowerCase(), title: g.title.toLowerCase(), alias: (ALIAS[g.id]||'').toLowerCase()};
+});
+function search(q){
+  const toks = q.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!toks.length) return [];
+  const out = [];
+  for (const e of INDEX){
+    let score = 0, ok = true;
+    for (const t of toks){
+      let s = 0;
+      if (e.g.id === t) s += 100;
+      if (e.title.includes(t)) s += 20;
+      if (e.alias.includes(t)) s += 15;
+      if (e.text.includes(t)) s += 3;
+      if (!s) { ok = false; break; }
+      score += s;
+    }
+    if (ok) out.push({e, score});
+  }
+  return out.sort((a,b)=>b.score-a.score);
+}
+function snippet(e, toks){
+  for (const p of e.parts){
+    const pl = p.toLowerCase();
+    if (toks.some(t=>pl.includes(t))){
+      let h = esc(p.length>170 ? p.slice(0,170)+'…' : p);
+      toks.forEach(t => { if(t.length>1) h = h.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'), '<mark>$1</mark>'); });
+      return h;
+    }
+  }
+  return '';
+}
+function renderResults(q){
+  const box = document.getElementById('results'), all = document.getElementById('all');
+  if (!q.trim()){ box.innerHTML=''; all.style.display=''; return; }
+  all.style.display='none';
+  const r = search(q), toks = q.toLowerCase().split(/\s+/).filter(Boolean);
+  box.innerHTML = r.length ? `<div class="res">${r.map(({e})=>`<a class="gcard" href="#/g/${e.g.id}"><span class="row"><span class="gid">${e.g.id}</span><span class="gt">${esc(e.g.title)}</span></span><span class="snip">${snippet(e,toks)}</span></a>`).join('')}</div>` : `<div class="empty">No guideline matches “${esc(q)}”.</div>`;
+}
+
+/* guideline */
+function boxHTML(g, b){
+  const head = (b.key ? `Box ${b.key}: ` : '') + b.title;
+  let body = '';
+  if (b.table) body = `<div class="dl">${b.table.map(r=>`<div class="row"><b>${esc(r[0])}</b>${r[1].map(l=>`<div>${fmt(l)}</div>`).join('')}</div>`).join('')}</div>`;
+  else if (b.grid) body = `<table class="cyl"><thead><tr>${b.grid.head.map((h,i)=>`<th>${i?'':''}${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.grid.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table><div class="note">${esc(b.grid.note)} (columns C–J)</div>`;
+  else if (b.local) body = b.items.map(i=>{const lab=i.t; const k='qrh.loc.'+g.id+'.'+lab; return `<label class="loc"><span>${esc(lab)}</span><input data-loc="${esc(k)}" value="${esc(lsGet(k,''))}" placeholder="type location (saved on this device only)"></label>`;}).join('');
+  else body = items(b.items);
+  if (b.note) body += `<div class="note">${esc(b.note)}</div>`;
+  return `<section class="box c-${b.c}" data-boxkey="${b.key}"><h3>${esc(head)}</h3><div class="bd">${body}</div></section>`;
+}
+function stepBody(s){
+  let h = `<div class="st">${fmt(s.t)}</div>`;
+  if (s.subs && s.subs.length) h += `<div class="subs">${items(s.subs)}</div>`;
+  if (s.branches) h += `<div class="branches">${s.branches.map(b=>`<div class="branch"><b>${esc(b.label)}</b>${items(b.subs)}</div>`).join('')}</div>`;
+  return h;
+}
+function doneSet(g){ return new Set(sess.done[g.id] || []); }
+function guidelineView(g){
+  const done = doneSet(g), cur = g.steps.find(s => !done.has(s.n));
+  const pct = Math.round(100 * done.size / g.steps.length);
+  const stepsHTML = g.steps.map(s => `<article class="step ${done.has(s.n)?'done':''} ${cur&&cur.n===s.n?'cur':''} ${s.truncated?'trunc':''}" tabindex="0" role="checkbox" aria-checked="${done.has(s.n)}" data-step="${s.n}"><div class="num"><span>${s.n}</span></div><div class="body">${stepBody(s)}</div></article>`).join('');
+  let main;
+  if (prefs.mode === 'focus'){
+    if (cur){
+      const idx = g.steps.indexOf(cur), nxt = g.steps[idx+1];
+      main = `<div class="focus"><div class="fn">STEP ${cur.n} OF ${g.steps.length}</div><div class="ft">${fmt(cur.t)}</div>${cur.subs&&cur.subs.length?`<div class="subs">${items(cur.subs)}</div>`:''}${cur.branches?`<div class="branches">${cur.branches.map(b=>`<div class="branch"><b>${esc(b.label)}</b>${items(b.subs)}</div>`).join('')}</div>`:''}
+        <div class="nav"><button class="tb" data-act="prev">◀ Back</button><button class="tb pri" data-act="next">Done ▶</button></div>
+        ${nxt?`<div class="next"><b>Next:</b> ${fmt(nxt.t)}</div>`:''}</div>`;
+    } else main = `<div class="focus"><div class="ft">All steps ticked ✓</div><div class="nav"><button class="tb" data-act="prev">◀ Back</button><button class="tb" data-act="reset">Reset</button></div></div>`;
+  } else main = `<div class="steps">${stepsHTML}</div>`;
+  const boxes = g.boxes.map(b => boxHTML(g, b)).join('');
+  const chips = g.boxes.filter(b=>b.key).map(b=>`<button class="chip c-${b.c}" data-box="${b.key}">Box ${b.key}<small>${esc(b.title.toLowerCase().replace(/^./,c=>c.toUpperCase()))}</small></button>`).join('');
+  const intro = g.intro.length ? `<div class="intro">${items(g.intro)}</div>` : '';
+  const prev = g.id !== '1-1';
+  return topbar(`<button class="tb" data-act="home" aria-label="Home">⌂ Home</button>
+      <h1><span class="id">${g.id}</span> ${esc(g.title)} <span class="ver">${g.ver}</span></h1>
+      ${g.id!=='1-1'?`<button class="tb" data-act="go" data-go="1-1">1-1 Key plan</button>`:''}
+      <button class="tb ${prefs.mode==='focus'?'on':''}" data-act="mode">${prefs.mode==='focus'?'☰ List':'◎ Focus'}</button>`) + `
+  <main class="wrap">
+    ${intro}
+    <div class="progress"><span><b id="pc">${done.size}/${g.steps.length}</b> steps</span><div class="bar"><i style="width:${pct}%"></i></div><button class="tb" data-act="reset">Reset</button></div>
+    <div class="lay"><div>${main}</div><aside class="aside">${boxes}</aside></div>
+    ${footer()}
+  </main>
+  ${chips?`<nav class="chips" aria-label="Boxes">${chips}</nav>`:''}`;
+}
+function openBox(key){
+  const g = BYID[cur.id]; if (!g) return;
+  const wide = matchMedia('(min-width:900px)').matches;
+  const b = g.boxes.find(x=>x.key===key); if (!b) return;
+  if (wide){
+    const el = document.querySelector(`.aside [data-boxkey="${key}"]`);
+    if (el){ el.scrollIntoView({block:'nearest',behavior:'smooth'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+    return;
+  }
+  const m = document.createElement('div'); m.className='modal'; m.id='modal';
+  m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="hd">${g.boxes.filter(x=>x.key).map(x=>`<button class="chip c-${x.c}" data-box="${x.key}" style="${x.key===key?'outline:4px solid var(--accent)':''}">Box ${x.key}</button>`).join('')}<button class="tb close" data-act="closemodal">✕ Close</button></div>${boxHTML(g,b)}</div>`;
+  const old = document.getElementById('modal'); if (old) old.remove();
+  document.body.appendChild(m);
+}
+function closeModal(){ const m=document.getElementById('modal'); if(m) m.remove(); }
+
+function infoView(){
+  return topbar(`<button class="tb" data-act="home">⌂ Home</button><h1>Instructions, licence &amp; attribution</h1>`) + `
+  <main class="wrap info">
+    <h2>Instructions for use (from the QRH)</h2>
+    <p>The QRH is intended for use by individuals who are familiar with it and who are practised in its use. See <a href="https://anaesthetists.org/Quick-Reference-Handbook" target="_blank" rel="noopener noreferrer">anaesthetists.org/Quick-Reference-Handbook</a> for further details on implementation.</p>
+    <p><b>Each guideline follows the same format:</b> guideline number, name and version; a brief description of the situation; the body of the guideline; call-out boxes referred to in the body text; and cross-references to other guidelines (→ 2-1).</p>
+    <div class="leg"><span class="c-orange">Orange = critical changes</span><span class="c-blue">Blue = drug doses</span><span class="c-green">Green = CPR information</span><span class="c-black">Black = equipment instructions</span><span class="c-purple">Purple = other reference information</span></div>
+    <p>Each guideline should be used in the same simple way:</p>
+    <ul><li>Start at START.</li><li>Work through the numbered bullet points in order.</li><li>Where indicated, refer to the call out boxes.</li><li>Where indicated, move to another guideline.</li></ul>
+    <p><b>We recommend:</b></p>
+    <ul><li>One person should read the guideline aloud; they should NOT also be the person performing the actions.</li>
+    <li>The reader should ensure that the guideline is followed systematically, thoroughly and completely and that steps are not omitted.</li>
+    <li>Whenever experienced help arrives, consider delegating leadership to them: they have a fresh pair of eyes and may be able to make a more clear-headed assessment.</li></ul>
+    <h2>About this interactive version</h2>
+    <ul><li><b>Tap a step</b> to tick it off; the next unticked step is highlighted. <b>Focus</b> mode shows one step at a time in large type.</li>
+    <li><b>Boxes</b> (drug doses, critical changes, etc.) are on the right (wide screens) or open from the bar at the bottom / the “Box B” buttons in the text.</li>
+    <li>The <b>⏱ clock</b> is an elapsed-time stopwatch for the event; the time it was started is shown when you tap it again.</li>
+    <li>Ticks and the clock are kept only in this browser tab for the session; they are not stored or sent anywhere. Text-size, theme, and equipment locations you type are saved on this device only.</li>
+    <li>The screen is kept awake on guideline pages where your browser allows it.</li>
+    <li>Once opened, this page works offline (it is a single file with no external resources).</li></ul>
+    <h2>Licence and attribution</h2>
+    <p>This page is an <b>adaptation</b> of the <i>Quick Reference Handbook</i>, June 2023 edition, © Association of Anaesthetists (formerly the Association of Anaesthetists of Great Britain &amp; Ireland) 2018–2023, <a href="https://anaesthetists.org/Quick-Reference-Handbook" target="_blank" rel="noopener noreferrer">https://anaesthetists.org/Quick-Reference-Handbook</a>.</p>
+    <p>The source is subject to the Creative Commons <b>Attribution-NonCommercial-ShareAlike 4.0 International</b> licence (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>). The QRH says: “You may distribute original version or adapt for yourself and distribute with acknowledgement of source. You may not use for commercial purposes.”</p>
+    <p><b>Changes made:</b> the PDF was reformatted into an interactive web page; text was re-flowed and tables rebuilt; search, step ticking, an event clock and local equipment-location notes were added; superscripts and symbols were re-typeset. Clinical content, doses and step order were not intentionally changed. Two places in the source PDF are imperfect and are flagged on the page (4-3 step 12 is cut off; 3-9 Box C prints “→ 1-A”).</p>
+    <p>This adaptation is <b>not endorsed by or affiliated with</b> the Association of Anaesthetists. It must remain non-commercial and be shared under the same CC BY-NC-SA 4.0 licence, with this attribution kept.</p>
+    <p><b>Currency:</b> based on the June 2023 edition. Individual guidelines carry their own version numbers (e.g. 3-1 Anaphylaxis v.5). Always check for a newer edition.</p>
+    <h2>Disclaimer</h2>
+    <p>The guidelines in this handbook are not intended to be standards of medical care. The ultimate judgement with regard to a particular clinical procedure or treatment plan must be made by the clinician in the light of the clinical data presented and the diagnostic and treatment options available. Transcription errors are possible: verify doses against your department’s official QRH.</p>
+  </main>`;
+}
+function locView(){
+  return topbar(`<button class="tb" data-act="home">⌂ Home</button><h1>Location of emergency equipment and drugs</h1>`) + `
+  <main class="wrap loc"><div class="banner">Type where each item is kept in your theatre. Saved on this device only (browser local storage); nothing is uploaded.</div>
+    ${LOCS.map((l,i)=>{const k='qrh.loc.list.'+i; return `<label><b>${esc(l)}</b><input data-loc="${k}" value="${esc(lsGet(k,''))}" placeholder="location"></label>`;}).join('')}
+    ${footer()}</main>`;
+}
+
+/* ---------- clock ---------- */
+function fmtClock(ms){ const s=Math.floor(ms/1000), m=Math.floor(s/60); const h=Math.floor(m/60); const mm=String(m%60).padStart(2,'0'), ss=String(s%60).padStart(2,'0'); return h?`${h}:${mm}:${ss}`:`${m}:${ss}`; }
+function clockText(){ const c=sess.clock; if(!c) return 'Start'; const ms=(c.run?Date.now():c.stop)-c.start; return fmtClock(ms)+(c.run?'':' ■'); }
+function clockClick(){
+  const c = sess.clock;
+  if (!c) sess.clock = {start:Date.now(), run:true};
+  else if (c.run){ c.run=false; c.stop=Date.now(); }
+  else sess.clock = null;
+  saveSess(); renderClockBtn();
+  if (sess.clock && sess.clock.run) toastClock();
+}
+function toastClock(){ const t=new Date(sess.clock.start); const el=document.getElementById('clk'); if(el) el.title='Started '+t.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
+function renderClockBtn(){ const b=document.querySelector('.clock'); if(!b) return; b.classList.toggle('run', !!(sess.clock&&sess.clock.run)); const el=document.getElementById('clk'); if(el) el.textContent=clockText(); b.title = sess.clock ? 'Started '+new Date(sess.clock.start).toLocaleTimeString() : 'Start event clock'; }
+setInterval(()=>{ if (sess.clock && sess.clock.run){ const el=document.getElementById('clk'); if(el) el.textContent=clockText(); } }, 500);
+
+/* ---------- wake lock ---------- */
+async function keepAwake(on){
+  try {
+    if (on && 'wakeLock' in navigator && !wake){ wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release',()=>{wake=null;}); }
+    else if (!on && wake){ await wake.release(); wake=null; }
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState==='visible' && cur.view==='g') keepAwake(true); });
+
+/* ---------- routing ---------- */
+let cur = {view:'home', id:null};
+function route(){
+  closeModal();
+  const h = location.hash.replace(/^#\/?/, '');
+  const m = h.match(/^g\/(\d-\d{1,2})$/);
+  if (m && BYID[m[1]]){ cur = {view:'g', id:m[1]}; app.innerHTML = guidelineView(BYID[m[1]]); keepAwake(true); window.scrollTo(0,0); }
+  else if (h === 'info'){ cur = {view:'info'}; app.innerHTML = infoView(); keepAwake(false); window.scrollTo(0,0); }
+  else if (h === 'locations'){ cur = {view:'loc'}; app.innerHTML = locView(); keepAwake(false); window.scrollTo(0,0); }
+  else { cur = {view:'home'}; app.innerHTML = homeView(''); keepAwake(false); window.scrollTo(0,0); bindSearch(); }
+}
+function bindSearch(){ const q=document.getElementById('q'); if(!q) return; q.addEventListener('input',()=>renderResults(q.value)); q.addEventListener('keydown',e=>{ if(e.key==='Enter'){ const r=search(q.value); if(r.length) location.hash='#/g/'+r[0].e.g.id; } }); }
+function rerender(keepScroll){ const y=window.scrollY; const q=document.getElementById('q'); const qv=q?q.value:''; 
+  if (cur.view==='g') app.innerHTML=guidelineView(BYID[cur.id]); else if (cur.view==='info') app.innerHTML=infoView(); else if (cur.view==='loc') app.innerHTML=locView(); else { app.innerHTML=homeView(qv); bindSearch(); renderResults(qv); }
+  if (keepScroll) window.scrollTo(0,y); }
+function toggleStep(n){
+  const g = BYID[cur.id], s = doneSet(g);
+  if (s.has(n)) s.delete(n); else s.add(n);
+  sess.done[g.id] = [...s]; saveSess(); rerender(true);
+}
+document.addEventListener('click', e => {
+  const t = e.target;
+  const goEl = t.closest('[data-go]');
+  if (goEl && goEl.dataset.go){ e.stopPropagation(); const id = goEl.dataset.go; location.hash = (id==='info'?'#/info':'#/g/'+id); return; }
+  const bx = t.closest('[data-box]');
+  if (bx){ e.stopPropagation(); openBox(bx.dataset.box); return; }
+  const act = t.closest('[data-act]');
+  if (act){
+    const a = act.dataset.act;
+    if (a==='home') location.hash = '#/';
+    else if (a==='go') location.hash = '#/'+(act.dataset.go==='info'?'info':'g/'+act.dataset.go);
+    else if (a==='fs+'){ prefs.fs=Math.min(1.8, +(prefs.fs+0.1).toFixed(2)); savePrefs(); applyPrefs(); }
+    else if (a==='fs-'){ prefs.fs=Math.max(0.8, +(prefs.fs-0.1).toFixed(2)); savePrefs(); applyPrefs(); }
+    else if (a==='theme'){ prefs.theme = {auto:'dark',dark:'light',light:'auto'}[prefs.theme]; savePrefs(); applyPrefs(); rerender(true); }
+    else if (a==='clock') clockClick();
+    else if (a==='mode'){ prefs.mode = prefs.mode==='focus'?'list':'focus'; savePrefs(); rerender(); }
+    else if (a==='reset'){ sess.done[cur.id]=[]; saveSess(); rerender(true); }
+    else if (a==='next'){ const g=BYID[cur.id], s=doneSet(g), c=g.steps.find(x=>!s.has(x.n)); if(c) toggleStep(c.n); }
+    else if (a==='prev'){ const g=BYID[cur.id], s=doneSet(g); const d=g.steps.filter(x=>s.has(x.n)); if(d.length) toggleStep(d[d.length-1].n); }
+    else if (a==='closemodal') closeModal();
+    else if (a==='clearq'){ const q=document.getElementById('q'); if(q){ q.value=''; renderResults(''); q.focus(); } }
+    return;
+  }
+  if (t.id==='modal') { closeModal(); return; }
+  const st = t.closest('.step');
+  if (st && !t.closest('a')) toggleStep(+st.dataset.step);
+});
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') closeModal();
+  const st = e.target.closest && e.target.closest('.step');
+  if (st && (e.key===' ' || e.key==='Enter')){ e.preventDefault(); toggleStep(+st.dataset.step); const n=document.querySelector(`.step[data-step="${st.dataset.step}"]`); if(n) n.focus(); }
+});
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.loc; if (k) lsSet(k, e.target.value); });
+window.addEventListener('hashchange', route);
+applyPrefs(); route();
+</script>
+</body>
+</html>
