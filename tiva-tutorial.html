@@ -86,6 +86,7 @@ header.top{background:var(--hero);color:var(--hero-ink);position:sticky;top:0;z-
 .tasks{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .task{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 .task p{margin:.3em 0 0;color:var(--mute)}
+.task details{margin-top:10px}.task summary{cursor:pointer;font-weight:600;min-height:32px}
 
 /* half-time */
 .cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:28px;align-items:center;margin-top:22px}
@@ -188,11 +189,11 @@ footer p{margin:.4em 0}
 <p class="note" id="info"></p>
 </div></div>
 </div>
-<div class="tasks">
-<div class="task"><h3>Try 1 · Cp vs Ce</h3><p>Fit adult, Schnider. Switch Effect site to Plasma. Scrub to 2 min: how far is Ce from target in each?</p></div>
-<div class="task"><h3>Try 2 · Marsh vs Schnider</h3><p>Compare the mg given in the first minute. Which model gives the bigger bolus, and why (V1)?</p></div>
-<div class="task"><h3>Try 3 · Frail patient</h3><p>Frail 84 y, effect-site target 4. Look at peak Cp. What would you set instead?</p></div>
-<div class="task"><h3>Try 4 · NAP5 fault</h3><p>Pick a disconnection at 12 min. The pump still shows Ce at target. What would warn you in theatre?</p></div>
+<div class="tasks" id="tiva-teaching">
+<div class="task"><h3>Try 1 · Cp vs Ce</h3><p>Fit adult, Schnider. Toggle modes and scrub to 2 min. Where is Ce?</p><details><summary>Feedback</summary><p>At 2 min Ce is at target in effect-site mode but only about half way in plasma mode.</p></details></div>
+<div class="task"><h3>Try 2 · Marsh vs Schnider</h3><p>Compare mg in the first minute. Explain it with V1.</p><details><summary>Feedback</summary><p>Marsh gives roughly 2&ndash;3 times the first-minute dose because V1 is 16 L vs 4.27 L.</p></details></div>
+<div class="task"><h3>Try 3 · Frail 84-year-old</h3><p>Effect target 4: look at peak Cp. What would you set?</p><details><summary>Feedback</summary><p>Peak Cp is high and the frail patient will drop their blood pressure. Start lower (1&ndash;2 &micro;g/ml) and step up, or use plasma mode.</p></details></div>
+<div class="task"><h3>Try 4 · NAP5 fault</h3><p>Disconnect at 12 min. The pump still says Ce 3. What tells you?</p><details><summary>Feedback</summary><p>The pump&rsquo;s prediction never changes, only the patient does: rising BIS, tachycardia, hypertension, sweating, movement if not paralysed. The cannula and line are the answer.</p></details></div>
 </div>
 </div></section>
 
