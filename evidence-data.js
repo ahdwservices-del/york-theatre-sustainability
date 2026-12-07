@@ -2225,6 +2225,84 @@ var EVIDENCE = {
    "try_this": "Check how your teams scrub between cases and talk to infection control about the first-scrub-of-the-list rule.",
    "caveats": "A financial and water analysis, not a carbon study, from a single US eye hospital. The staff-time savings are projections.",
    "flags": []
+  },
+  {
+     "id": "a61",
+     "title": "Clinical, economic and environmental evaluation of CoolStick compared to ethyl chloride to assess neuraxial sensory block level for caesarean delivery: a prospective observational study",
+     "authors": "Bykar H, Craig R, O'Carroll JE, Bampoe S, Odor PM",
+     "source": "Int J Obstet Anesth",
+     "year": 2025,
+     "type": "Study",
+     "theme": "Regional & surgical",
+     "design": "Single-centre prospective observational study, 50 caesarean deliveries, each tested with ethyl chloride and CoolStick",
+     "doi": "10.1016/j.ijoa.2025.104349",
+     "url": null,
+     "headline": "A reusable CoolStick agreed well with ethyl chloride for cold block level at caesarean, and was modelled to save money and carbon.",
+     "key_numbers": [
+        {
+           "value": "κ 0.77 and 0.63",
+           "label": "agreement between CoolStick and ethyl chloride (left and right sides)"
+        },
+        {
+           "value": "κ 0.04 to 0.09",
+           "label": "agreement of either cold method with cotton wool light touch (poor)"
+        },
+        {
+           "value": "229 kg CO₂e",
+           "label": "modelled first-year saving for a hospital with 5,500 deliveries"
+        }
+     ],
+     "key_learning": [
+        "Cold level with CoolStick and ethyl chloride agreed well on both sides, with good concordance on Bland-Altman plots.",
+        "Both cold methods agreed poorly with light touch tested by cotton wool.",
+        "The authors modelled about £9,500 and 229 kg CO₂e saved in year one, then 238 kg a year, for a unit with 5,500 deliveries.",
+        "They also collected patient feedback on how easy it was to tell the methods apart."
+     ],
+     "why_it_matters": "Supports trying CoolSticks in place of ethyl chloride for cold testing. It also repeats the point that cold and light touch are different tests.",
+     "try_this": "If you trial CoolSticks, keep local light touch testing guidance for caesarean delivery and count cans before and after.",
+     "caveats": "Single centre, 50 patients, observational. The cost and carbon figures are a model for one hospital size, not measured savings.",
+     "flags": [
+        "regional"
+     ]
+  },
+  {
+     "id": "a62",
+     "title": "CoolStick vs. ethyl chloride spray for sensory block testing to light touch and cold for caesarean delivery under neuraxial anaesthesia: a paired method-comparison study with randomised test order",
+     "authors": "Wikner M, Apps S, Gohil B, et al.",
+     "source": "Int J Obstet Anesth",
+     "year": 2026,
+     "type": "Study",
+     "theme": "Regional & surgical",
+     "design": "Multicentre prospective paired method-comparison study, 64 planned caesarean deliveries, randomised test order",
+     "doi": "10.1016/j.ijoa.2026.105290",
+     "url": null,
+     "headline": "CoolStick and ethyl chloride agreed closely overall, but CoolStick sometimes gave a light touch level several dermatomes lower.",
+     "key_numbers": [
+        {
+           "value": "0.87",
+           "label": "intraclass correlation for light touch (95% CI 0.78 to 0.92)"
+        },
+        {
+           "value": "0.89",
+           "label": "intraclass correlation for cold (95% CI 0.83 to 0.93)"
+        },
+        {
+           "value": "64",
+           "label": "women recruited, April to November 2025"
+        }
+     ],
+     "key_learning": [
+        "Median bias was 0 dermatomes for both light touch and cold.",
+        "Limits of agreement for light touch were -1 to 4 dermatomes, so a few patients differed by several levels.",
+        "CoolStick recorded light touch levels several dermatomes lower than ethyl chloride in a small proportion of patients.",
+        "No patient reported pain within 60 minutes of the spinal injection."
+     ],
+     "why_it_matters": "Reassuring on average, but a reminder that a single device reading is not the whole picture when checking a caesarean block.",
+     "try_this": "When you trial a CoolStick, treat an unexpectedly low level as a prompt to re-test, not as proof of a high block.",
+     "caveats": "Small sample from one network. We read the abstract only. Results apply to caesarean delivery under spinal or combined spinal-epidural.",
+     "flags": [
+        "regional"
+     ]
   }
  ]
 };
