@@ -23,6 +23,11 @@ window.PROJECTS = [
    doit: "Not sure? Ask the Which bin? finder before you drop it.",
    roles: ["all"], acts: [8, 9, 26, 31],
    links: [["Which bin?", "index.html#waste-finder"], ["Bin quiz", "quiz.html"]]},
+  {id: "coolstick", name: "CoolStick pilot", page: "coolstick.html", state: "Proposed pilot",
+   blurb: "A reusable cold stick instead of single-use spray when we check a spinal or epidural block. We want to trial it at Bridlington.",
+   doit: "Tell us what would make it easy to use, or what would put you off.",
+   roles: ["anaes", "odp"], acts: [1, 2],
+   links: [["Tell us", "feedback.html"]]},
   {id: "caps", name: "Reusable theatre caps", page: "", state: "Coming soon",
    blurb: "A pilot of washable caps in one theatre suite. Wash it, wear it again.",
    doit: "Want to help run the pilot? Put your name down.",
@@ -56,5 +61,6 @@ window.CHANGES = [
   {when: "November 2026", what: "Anonymous Tell us page", detail: "Somewhere to say what gets in the way of doing the green thing.", project: "all", done: true},
   {when: "November 2026", what: "Drug waste audit started", detail: "Log syringes drawn up but not used, at York, Scarborough and Bridlington.", project: "medicines", done: true},
   {when: "November 2026", what: "Low flow results shared", detail: "Machine data from York, Scarborough and Bridlington, with three things to change.", project: "gases", done: true},
-  {when: "November 2026", what: "Entonox manifolds added to the roadmap", detail: "Next step: measure how much is lost compared with how much is used.", project: "gases", done: false}
+  {when: "November 2026", what: "Entonox manifolds added to the roadmap", detail: "Next step: measure how much is lost compared with how much is used.", project: "gases", done: false},
+  {when: "December 2026", what: "CoolStick pilot proposed", detail: "A one month trial of reusable cold sticks instead of ethyl chloride spray at Bridlington. Not yet approved.", project: "coolstick", done: false}
 ];
