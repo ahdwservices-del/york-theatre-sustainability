@@ -16,7 +16,7 @@ Static site of operating theatre sustainability resources.
 - `status.js` – shared data: roadmap action status (`ROADMAP_STATUS`), sign-up URL, the project list (`PROJECTS`), low flow headline figures (`LOW_FLOW`, shown on home and gases pages; update every three months) and "You said, we did" (`CHANGES`, shown on home, projects and gases pages). Edit here and every page that uses it updates
 - `nav.css` / `nav.js` – shared main menu: Home, Projects, Tools, Learn, Tell us, with dropdowns on wide screens and a single Menu button on phones. The menu markup is repeated in each page; keep the groups the same when adding a page
 - `roadmap.html` – Green Theatres Roadmap: 42 actions with case-example links and volunteer sign-up
-- `drug-waste.html` – Drug waste audit: logs syringes drawn up but not used (site, theatre, drug, propofol / remifentanil mg band, reason) to the "Drug waste" tab of the Apps Script sheet. In the main nav ("Drug audit"). Theatre lists live in both the page and `Code.gs`
+- `drug-waste.html` – Drug waste audit: logs syringes drawn up but not used (site, theatre, drug, propofol / remifentanil mg band, reason) to the "Drug waste" tab of the Apps Script sheet. Currently ON HOLD: not linked from the site and the logger is hidden behind a "Coming soon" banner (remove `class="paused"` on body to restart). Theatre lists live in both the page and `Code.gs`
 - `apps-script/Code.gs` – Google Apps Script backend for volunteer sign-ups (emails the project lead, returns public names)
 
 Waste guidance follows HTM 07-01. Local waste policy and bin labels take precedence.

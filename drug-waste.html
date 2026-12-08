@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Drug waste audit · York Theatre Sustainability</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600;700&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
@@ -173,10 +174,14 @@ input[type=text]:focus{border-color:var(--accent);outline:none}
 .status{font-size:13px;color:var(--muted);text-align:center;margin-top:18px}
 .status b{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.tile,.pick,.num{transition:none}}
+.paused .modes,.paused .step,.paused .status,.paused .bar{display:none!important}
+.hold{background:var(--surface);border:2px solid var(--ink);border-radius:var(--r,14px);padding:20px 24px;margin:20px 0;box-shadow:0 3px 0 var(--ink)}
+.hold b{display:inline-block;background:var(--yellow);color:#111;padding:2px 12px;border-radius:999px;font-size:.8rem;margin-bottom:8px}
+.hold p{margin:6px 0 0}
 </style>
 <link rel="stylesheet" href="nav.css">
 </head>
-<body>
+<body class="paused">
 <header class="top">
   <div class="topbar">
     <a class="brand" href="index.html#home"><i></i>York Theatre Sustainability</a>
@@ -191,8 +196,7 @@ input[type=text]:focus{border-color:var(--accent);outline:none}
         </ul></li>
         <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Tools</button><ul class="sub">
           <li><a href="index.html#waste-finder">Which bin?</a></li>
-          <li><a href="drug-waste.html" aria-current="page">Drug waste audit</a></li>
-          <li><a href="quiz.html">Bin quiz</a></li>
+                    <li><a href="quiz.html">Bin quiz</a></li>
         </ul></li>
         <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Learn</button><ul class="sub">
           <li><a href="why-bother.html">Why bother?</a></li>
@@ -211,9 +215,11 @@ input[type=text]:focus{border-color:var(--accent);outline:none}
 <div class="wrap">
   <div class="intro">
     <h1>Drug waste audit</h1>
-    <p class="sub">Drew up a syringe and didn't use it? Log it here. A few taps, completely anonymous.</p>
+    <p class="sub">A way to count drugs drawn up but not used.</p>
     <span class="stamp" id="stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Auto time-stamp <b id="clock">--:--</b></span>
   </div>
+
+  <div class="hold"><b>Coming soon</b><p>The drug waste audit is on hold for now. Please don't log anything yet. We will update the site when it restarts.</p></div>
 
   <div class="modes" role="tablist" aria-label="What are you logging?">
     <button type="button" role="tab" id="m-waste" data-mode="waste" aria-selected="true">Log waste</button>
