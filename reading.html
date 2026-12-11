@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%230f4c4a%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%235fd0c5%27/%3E%3C/svg%3E">
 <title>Additional reading · York Theatre Sustainability</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -304,7 +305,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 <footer><div class="wrap">Theatre sustainability resources. External links belong to their publishers. Contains no patient or organisational data.</div></footer>
 <script src="boundaries-data.js"></script>
 <script>
-document.getElementById('tbody').innerHTML=PB.flatMap(b=>b.vars.map(v=>`<tr><td>${b.short}</td><td>${v.m}</td><td>${v.b}${v.h?` (${v.h})`:''}</td><td class="n">${v.v}</td><td><span style="color:${v.s==='breach'?'var(--high)':C[v.s]};font-weight:600">${LBL[v.s]}</span></td></tr>`)).join('');
+document.getElementById('tbody').innerHTML=PB.flatMap(b=>b.vars.map(v=>`<tr><td>${b.short}</td><td>${v.m}</td><td>${v.b}${v.h?` (${v.h})`:''}</td><td class="n">${v.v}</td><td><span style="color:${v.s==='breach'?'var(--high)':(v.s==='warn'?'#8a5a00':C[v.s])};font-weight:600">${LBL[v.s]}</span></td></tr>`)).join('');
 </script>
 <script src="nav.js"></script>
 </body>
