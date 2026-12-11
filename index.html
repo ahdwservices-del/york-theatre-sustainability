@@ -92,7 +92,8 @@ a.card:hover{border-color:var(--accent)}
 .tellus b{font-family:var(--display);font-size:1.35rem;line-height:1.2}
 .tellus .tbtn{background:#10302f;color:#fff;font-weight:700;padding:12px 20px;border-radius:999px;white-space:nowrap}
 @media (hover:hover){.tellus:hover .tbtn{background:#0b6e69}}
-@media (hover:hover){.help{background:var(--accent-soft);border-radius:var(--r);padding:24px 26px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+/* .help was wrongly wrapped in an unclosed hover media query, which dropped every rule below it on touch devices */
+.help{background:var(--accent-soft);border-radius:var(--r);padding:24px 26px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .help p{margin-top:6px}
 
 /* finder */
@@ -199,6 +200,26 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 }
 @media (max-width:420px){.opts.two{grid-template-columns:1fr}.rhead{flex-wrap:wrap}}
 @media (max-width:520px){.cards{grid-template-columns:1fr 1fr;gap:10px}.cards .card{padding:16px}.cards .card h3{font-size:1rem}.cards .card p{font-size:.9rem}}
+
+/* Which bin: phone-friendly finder */
+.search{min-height:56px;font-size:1.1rem}
+.chip{min-height:46px;padding:10px 16px;font-size:1rem;display:inline-flex;align-items:center}
+.opt{min-height:60px;font-size:1.1rem}
+.linkbtn{min-height:44px;padding:10px 4px}
+.panel.stepping #itemList,.panel.stepping #itemSearch,.panel.stepping .or,.panel.stepping label.q{display:none}
+@media (max-width:520px){
+  .panel{padding:16px}
+  .q{font-size:1.4rem}
+  .rhead{padding:16px}
+  .rhead .ph svg{height:84px;width:70px}
+  .rhead h3{font-size:1.6rem}
+  .rbody{padding:16px}
+  .more summary{padding:12px 0;font-size:1.05rem}
+  .btn{min-height:48px}
+}
+/* Embedding in Google Sites: add ?embed to the address to hide the menu and footer */
+body.embed header.top,body.embed footer,body.embed .pagehead,body.embed #heroBins{display:none}
+body.embed .wrap{padding-top:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* Home: role picker, progress, you said we did */
 .iam{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;margin-top:28px}
@@ -659,11 +680,11 @@ function renderFlow(){
   const f=$("#flow");f.classList.add("fresh");px=null;
   if(document.activeElement&&f.contains(document.activeElement))document.activeElement.blur();
   const t=trail.length?`<div class="trail">${trail.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:"";
-  if(!cur){f.innerHTML=t+`<div class="tools"><button class="btn solid" id="again" type="button">Check another item</button></div>`;$("#again").onclick=reset;return}
-  const n=N[cur];let o;
+  if(!cur){$("#askPanel").classList.add("stepping");f.innerHTML=t+`<div class="tools"><button class="btn solid" id="again" type="button">Check another item</button></div>`;$("#again").onclick=reset;return}
+  $("#askPanel").classList.toggle("stepping",trail.length>0);const n=N[cur];let o;
   if(n.opts)o=`<div class="opts">${n.opts.map((x,i)=>`<button class="opt" type="button" data-i="${i}">${esc(x[0])}${x[1]?`<small>${esc(x[1])}</small>`:""}</button>`).join("")}</div>`;
   else{const l=n.labels||["Yes","No"];o=`<div class="opts two"><button class="opt" type="button" data-i="0">${esc(l[0])}</button><button class="opt" type="button" data-i="1">${esc(l[1])}</button></div>`}
-  f.innerHTML=t+`<p class="q">${esc(n.q)}</p>${n.help?`<p class="qhelp">${esc(n.help)}</p>`:`<div style="height:10px"></div>`}${o}${trail.length?`<div class="tools"><button class="linkbtn" id="rs" type="button">Start again</button></div>`:""}`;
+  f.innerHTML=t+`<p class="q">${esc(n.q)}</p>${n.help?`<p class="qhelp">${esc(n.help)}</p>`:`<div style="height:10px"></div>`}${o}${trail.length?`<div class="tools"><button class="btn line" id="rs" type="button">Start again</button></div>`:""}`;
   f.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
     if(n.opts)go(n.opts[i][2],n.opts[i][0]);
     else{const l=n.labels||["Yes","No"];go(n.yn[i],n.q.replace(/\?$/,"")+": "+l[i].toLowerCase())}});
@@ -674,7 +695,7 @@ function showResult(k){
   $("#resultBox").innerHTML=`<div class="result">${head(k,true)}<div class="rbody">${extra.map(x=>`<div class="note">${esc(x)}</div>`).join("")}${lists(k)}</div></div>`;
   if(window.innerWidth<820)$("#resultBox").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function reset(){trail=[];cur="start";itemNote="";$("#itemSearch").value="";renderItems("");renderFlow();
+function reset(){$("#askPanel").classList.remove("stepping");trail=[];cur="start";itemNote="";$("#itemSearch").value="";renderItems("");renderFlow();
   $("#resultBox").innerHTML=`<div class="panel empty"><p style="margin:0 auto">Your bin will appear here.</p></div>`}
 function renderItems(q){
   q=q.trim().toLowerCase();
@@ -718,6 +739,7 @@ function route(){
   if(h==="projects"){document.getElementById("projects").scrollIntoView()}else window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);
+if(/[?&]embed/.test(location.search))document.body.classList.add("embed");
 reset();route();
 </script>
 <script src="status.js"></script>
