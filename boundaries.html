@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%230f4c4a%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%235fd0c5%27/%3E%3C/svg%3E">
 <title>Planetary Boundaries</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -202,7 +203,7 @@ const barFor=v=>{if(v.r==null)return'';const max=Math.max(3,v.hr||0,v.r)*1.05;co
 const overview=()=>{panel.innerHTML=`<h2>Earth's latest results</h2><div class="simple"><p>Nine vital signs for the planet. Seven are now outside the safe zone, and getting worse.</p></div><p>The good news: the ozone layer is healing, because the world agreed to fix it.</p><p style="margin-top:12px;color:var(--muted);font-size:14px">Tap a slice to find out more.</p>`};
 const show=i=>{const b=D[i],w=worst(b);
   panel.innerHTML=`<span class="spill" style="background:${w==='safe'?'var(--safe)':w==='warn'?'#b57405':'var(--high)'}">${b.vars.length>1&&b.vars.some(v=>v.s!==b.vars[0].s)?'Mixed: see below':LBL[b.vars[0].s]}</span><h2>${b.name}</h2><p style="color:var(--muted);font-size:14px">Trend: ${b.trend}</p>`+
-  b.vars.map(v=>`<div class="fig-row"><span>${v.m}</span><b style="color:${v.s==='breach'?'var(--high)':C[v.s]}">${v.v}</b><small>Boundary ${v.b}${v.h?` · high risk ${v.h}`:''}${v.note?` · ${v.note}`:''}</small>${barFor(v)}</div>`).join('')+
+  b.vars.map(v=>`<div class="fig-row"><span>${v.m}</span><b style="color:${v.s==='breach'?'var(--high)':(v.s==='warn'?'#8a5a00':v.s==='safe'?'#17803f':C[v.s])}">${v.v}</b><small>Boundary ${v.b}${v.h?` · high risk ${v.h}`:''}${v.note?` · ${v.note}`:''}</small>${barFor(v)}</div>`).join('')+
   `<div class="simple"><p>${b.simple}</p></div><h3>What you can do</h3><p>${b.act}</p><details class="why"><summary>Why it matters for health and theatres</summary><p>${b.health}</p><p>${b.theatre}</p></details>`};
 const select=i=>{document.querySelectorAll('.seg').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
   document.querySelectorAll('#chips button').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.i===i));
@@ -212,7 +213,7 @@ let cur=null;const pick=i=>{cur=cur===i?null:i;select(cur)};
 svg.addEventListener('click',e=>{const g=e.target.closest('.seg');if(g)pick(+g.dataset.i)});
 svg.addEventListener('keydown',e=>{const g=e.target.closest('.seg');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.i)}});
 document.getElementById('chips').addEventListener('click',e=>{const c=e.target.closest('button');if(c)pick(+c.dataset.i)});
-if(document.getElementById('tbody'))document.getElementById('tbody').innerHTML=D.flatMap(b=>b.vars.map(v=>`<tr><td>${b.short}</td><td>${v.m}</td><td>${v.b}${v.h?` (${v.h})`:''}</td><td class="n">${v.v}</td><td><span style="color:${v.s==='breach'?'var(--high)':C[v.s]};font-weight:600">${LBL[v.s]}</span></td></tr>`)).join('');
+if(document.getElementById('tbody'))document.getElementById('tbody').innerHTML=D.flatMap(b=>b.vars.map(v=>`<tr><td>${b.short}</td><td>${v.m}</td><td>${v.b}${v.h?` (${v.h})`:''}</td><td class="n">${v.v}</td><td><span style="color:${v.s==='breach'?'var(--high)':(v.s==='warn'?'#8a5a00':v.s==='safe'?'#17803f':C[v.s])};font-weight:600">${LBL[v.s]}</span></td></tr>`)).join('');
 const h=location.hash.slice(1),hi=D.findIndex(b=>b.id===h);
 if(hi>=0){cur=hi;select(hi)}else overview();
 }
