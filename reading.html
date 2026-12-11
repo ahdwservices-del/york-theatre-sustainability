@@ -305,7 +305,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 <footer><div class="wrap">Theatre sustainability resources. External links belong to their publishers. Contains no patient or organisational data.</div></footer>
 <script src="boundaries-data.js"></script>
 <script>
-document.getElementById('tbody').innerHTML=PB.flatMap(b=>b.vars.map(v=>`<tr><td>${b.short}</td><td>${v.m}</td><td>${v.b}${v.h?` (${v.h})`:''}</td><td class="n">${v.v}</td><td><span style="color:${v.s==='breach'?'var(--high)':(v.s==='warn'?'#8a5a00':C[v.s])};font-weight:600">${LBL[v.s]}</span></td></tr>`)).join('');
+document.getElementById('tbody').innerHTML=PB.flatMap(b=>b.vars.map(v=>`<tr><td>${b.short}</td><td>${v.m}</td><td>${v.b}${v.h?` (${v.h})`:''}</td><td class="n">${v.v}</td><td><span style="color:${v.s==='breach'?'var(--high)':(v.s==='warn'?'#8a5a00':v.s==='safe'?'#17803f':C[v.s])};font-weight:600">${LBL[v.s]}</span></td></tr>`)).join('');
 </script>
 <script src="nav.js"></script>
 </body>
