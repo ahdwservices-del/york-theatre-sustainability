@@ -34,3 +34,9 @@
   .gnav .sub,.gnav .grp-btn[aria-expanded="true"]+.sub{display:block;position:static;box-shadow:none;padding:0;min-width:0}
   .gnav .nav-list>li>a[aria-current="page"],.gnav .sub a[aria-current="page"]{background:#dcefec;color:#0b6e69}
 }
+
+/* Phone: stand-alone links get a 44px tap area (links inside sentences are left alone). */
+@media (max-width:640px){
+  footer a,p.more a,a.rm,li>a:only-child:not([class]){display:inline-block;padding:12px 2px;min-height:44px;box-sizing:border-box}
+  .gnav li>a:only-child{display:block}
+}

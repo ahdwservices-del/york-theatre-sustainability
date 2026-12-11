@@ -118,6 +118,10 @@ section.block{padding:32px 0 0}
 :root[data-theme="dark"] .hz-easy,:root[data-theme="dark"] .hz-next,:root[data-theme="dark"] .hz-long{color:#10302f}
 .lanehead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--accent);padding-bottom:8px}
 .lanehead p{color:var(--muted)}
+.lanebody>summary{list-style:none;cursor:pointer;margin:14px 0;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--accent);color:var(--accent);font:700 .95rem var(--body)}
+.lanebody>summary::-webkit-details-marker{display:none}
+.lanebody[open]>summary{margin-bottom:18px}
+
 .band-h{font:700 .8rem var(--body);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:8px;margin-top:8px}
 .band-h span{font-weight:500;text-transform:none;letter-spacing:0;margin-left:8px}
 .act{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;grid-template-columns:48px minmax(0,1fr) 210px;gap:4px 16px;scroll-margin-top:80px}
@@ -308,7 +312,7 @@ $("#gthemes").addEventListener("click",e=>{const b=e.target.closest("[data-th]")
 $("#ghz").addEventListener("click",e=>{const b=e.target.closest("[data-hz]");if(b){GF.hz=b.dataset.hz;glance()}});
 $("#gbig").onclick=()=>{GF.big=!GF.big;glance()};
 $("#gfree").onclick=()=>{GF.free=!GF.free;glance()};
-function goTo(n){const el=document.getElementById("a"+n);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");history.replaceState(null,"","#a"+n)}
+function goTo(n){const el=document.getElementById("a"+n);if(!el)return;openFor(el);el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");history.replaceState(null,"","#a"+n)}
 $("#glance").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t){e.preventDefault();goTo(+t.getAttribute("href").slice(2))}});
 $("#gsurp").onclick=()=>{let pool=DATA.acts.filter(a=>a.h==="EASY WINS"&&gstate(a)==="free");if(!pool.length)pool=DATA.acts.filter(a=>gstate(a)==="free");if(pool.length){const a=pool[Math.floor(Math.random()*pool.length)];goTo(a.n)}};
 function actHTML(a){
@@ -329,14 +333,22 @@ function actHTML(a){
    ${taken||s==="done"?"":`<button type="button" class="vlink" data-n="${a.n}">Volunteer for this</button>`}</div>
   </dl></article>`;
 }
+const OPEN=new Set();
+function openFor(el){const d=el&&el.closest&&el.closest("details.lanebody");if(d){d.open=true}}
 function lanes(){
   for(const [lane,id,title,sub] of [["team","#lane-team","Individual & team actions","Things you or your team can start"],["system","#lane-system","System changes","Things that need help from other departments"]]){
     let h=`<div class="lanehead"><h2>${title}</h2><p>${sub}</p></div>`;
+    const total=DATA.acts.filter(a=>a.lane===lane).length;
+    h+=`<details class="lanebody" data-lane="${lane}"${OPEN.has(lane)?" open":""}><summary>Show all ${total} actions</summary>`;
     for(const k of Object.keys(HZ)){
       const A=DATA.acts.filter(a=>a.lane===lane&&a.h===k); if(!A.length)continue;
       h+=`<div class="band-h hz-${HZ[k][0]}">${HZ[k][1]}<span>${HZ[k][3]}</span></div>`+A.map(actHTML).join("");
     }
+    h+=`</details>`;
     $(id).innerHTML=h;
+    const d=$(id).querySelector(".lanebody");
+    d.addEventListener("toggle",()=>{d.open?OPEN.add(lane):OPEN.delete(lane);d.querySelector("summary").textContent=d.open?"Hide the full list":"Show all "+total+" actions"});
+    if(d.open)d.querySelector("summary").textContent="Hide the full list";
   }
   document.querySelectorAll(".vlink").forEach(b=>b.onclick=()=>openDlg(+b.dataset.n));
 }
@@ -374,8 +386,8 @@ async function loadVols(){
   if(!SIGNUP_URL)return;
   try{const r=await fetch(SIGNUP_URL+"?list=1");const j=await r.json();if(j&&Array.isArray(j.taken)){TAKEN=new Set(j.taken.map(Number));lanes();glance();jump();}}catch(e){}
 }
-score();glance();lanes();loadVols();
-function jump(){if(!location.hash)return;let t=null;try{t=document.querySelector(location.hash)}catch(e){}if(t)t.scrollIntoView({behavior:"auto"})}
+score();glance();lanes();jump();loadVols();
+function jump(){if(!location.hash)return;let t=null;try{t=document.querySelector(location.hash)}catch(e){}if(t)openFor(t);if(t)t.scrollIntoView({behavior:"auto"})}
 setTimeout(jump,50);
 </script>
 <script src="nav.js"></script>
