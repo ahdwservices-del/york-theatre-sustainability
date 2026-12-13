@@ -127,8 +127,8 @@ svg text{font-family:Literata,Georgia,serif}
 <path class="lead" data-l="glottis" d="M372 324 L252 324"/><text class="lab" data-l="glottis" x="376" y="328">vocal cords</text>
 <path class="lead" d="M372 440 L284 440"/><text class="lab" x="376" y="444">oesophagus</text>
 <path class="lead" d="M372 290 L342 290"/><text class="lab" x="376" y="294">cervical spine</text>
-<path class="lead" data-l="tongue" d="M120 330 L150 330 L214 236"/><text class="lab" data-l="tongue" x="20" y="334">base of tongue</text>
-<path class="lead" data-l="trachea" d="M120 430 L222 430"/><text class="lab" data-l="trachea" x="20" y="434">trachea</text>
+<path class="lead" data-l="tongue" d="M150 330 L214 236"/><text class="lab" data-l="tongue" x="20" y="334">base of tongue</text>
+<path class="lead" data-l="trachea" d="M96 430 L222 430"/><text class="lab" data-l="trachea" x="20" y="434">trachea</text>
 </g>
 <!-- tools -->
 <g id="tHFNO" class="tool"><path d="M8 168 C24 150 40 140 62 138" fill="none" stroke="var(--pru)" stroke-width="3.5" stroke-linecap="round"/><circle cx="64" cy="138" r="4" fill="var(--pru)"/><text x="8" y="190" class="lab" style="fill:var(--pru)">HFNO</text></g>
@@ -157,6 +157,17 @@ svg text{font-family:Literata,Georgia,serif}
 .ctl button{min-height:46px;padding:0 20px;border:1px solid #6f97ba;background:none;color:#eef3f8;border-radius:999px}
 .ctl button.pri{background:#ff5a63;border-color:#ff5a63;color:#fff;font-weight:600}.ctl button:disabled{opacity:.35}
 .ctl label{display:flex;gap:8px;align-items:center;font-size:15px;color:#cfdbe7}.ctl input{width:20px;height:20px;accent-color:#ff5a63}
+@media(max-width:860px){
+ .stage{display:flex;flex-direction:column;gap:0}.stage>div{display:contents}
+ .dev{order:1;margin-bottom:14px}.dev button{flex:1;padding:10px 8px}#sNum{order:2}#sPhase{order:3}#sTitle{order:4;margin-bottom:12px}
+ .plate{order:5;margin-bottom:18px;padding:8px}#airway{max-height:50vh;width:100%}
+ .blk{order:6}.src{order:7}
+ .ctl{order:8;position:sticky;bottom:0;z-index:4;background:var(--deep);margin:14px -20px 0;width:calc(100% + 40px);padding:10px 20px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #24445f}
+ .ctl button{flex:1;white-space:nowrap;padding:0 12px}.ctl label{flex:none}
+ .lab{font-size:17px}.plate figcaption{display:none}
+ #rec{position:static}
+}
+@media(max-width:420px){.lab{font-size:21px}.lead{stroke-width:1}}
 </style>
 <div>
 <div class="dev" role="group" aria-label="Device type"><button id="dCh" aria-pressed="true">Channelled VL</button><button id="dUn" aria-pressed="false">Unchannelled hyperangulated</button></div>
@@ -411,13 +422,15 @@ function show(){
  document.querySelectorAll('[data-l]').forEach(z=>z.classList.toggle('on',s.z.includes(z.dataset.l)));
  TOOLS.forEach(t=>$('#'+t).classList.toggle('on',s.tools.includes(t)));
  $('#capWave').classList.toggle('on',s.tools.includes('tCap'));
- $('#sDone').checked=done.has(i);$('#bPrev').disabled=i===0;$('#bNext').textContent=i===S.length-1?'Start again':'Next step';
+ $('#sDone').checked=done.has(i);$('#bPrev').disabled=i===0;$('#bNext').textContent=i===S.length-1?'Start again':(mq.matches?'Next':'Next step');
  $('#tl').innerHTML=S.map((x,k)=>'<button aria-label="Step '+(k+1)+': '+x.t+'" class="'+(k===i?'cur ':'')+(done.has(k)?'done':'')+'" data-k="'+k+'"><i'+(x.p.length&&k!==i?' style="background:'+PC[x.p[0]]+(done.has(k)?'':'55')+'"':'')+'></i><span>'+x.s+'</span></button>').join('');
 }
-$('#bPrev').onclick=()=>{if(i>0){i--;show()}};
-$('#bNext').onclick=()=>{done.add(i);save();i=(i+1)%S.length;show()};
+const mq=matchMedia('(max-width:860px)'),fitVB=()=>$('#airway').setAttribute('viewBox',mq.matches?'0 0 540 540':'0 0 470 540');fitVB();mq.addEventListener&&mq.addEventListener('change',()=>{fitVB();show()});
+const toTop=()=>{if(mq.matches){const t=$('#sNum').getBoundingClientRect().top;if(t<70||t>innerHeight*.5)window.scrollBy({top:t-80,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+$('#bPrev').onclick=()=>{if(i>0){i--;show();toTop()}};
+$('#bNext').onclick=()=>{done.add(i);save();i=(i+1)%S.length;show();toTop()};
 $('#sDone').onchange=e=>{e.target.checked?done.add(i):done.delete(i);save();show()};
-$('#tl').onclick=e=>{const b=e.target.closest('button');if(b){i=+b.dataset.k;show()}};
+$('#tl').onclick=e=>{const b=e.target.closest('button');if(b){i=+b.dataset.k;show();toTop()}};
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowRight'){i=Math.min(S.length-1,i+1);show()}if(e.key==='ArrowLeft'){i=Math.max(0,i-1);show()}});
 const setDev=d=>{dev=d;$('#dCh').setAttribute('aria-pressed',d==='ch');$('#dUn').setAttribute('aria-pressed',d==='un');
  $('#bladeP').setAttribute('d',d==='un'?'M50 226 L84 196 C130 160 214 164 238 262':'M50 226 L86 192 C150 170 208 182 238 262');
@@ -498,21 +511,21 @@ $('#tg').innerHTML=T.map(t=>'<details><summary>'+t[0]+'</summary><div><p>'+t[1]+
 const P=[
 {n:'Kamga 2023',d:'RCT, n = 78, overall success',a:['Airtraq',82,'low'],b:['Nasal scope',97,'cmp']},
 {n:'Taboada 2024',d:'RCT, n = 90, first attempt',a:['D-blade',84,'vl'],b:['Airtraq',62,'low']},
-{n:'Xu 2025',d:'RCT, n = 148, first attempt',a:['SEEKflex + VL',93,'vl'],b:['Flexible scope',80,'cmp']},
+{n:'Xu 2025',d:'RCT, n = 148, first attempt',a:['SEEKflex + VL',93,'vl','SEEKflex'],b:['Flexible scope',80,'cmp','Scope']},
 {n:'Markova 2017',d:'Series, n = 25, King Vision',a:['',92,'vl']},
 {n:'Kajekar 2014',d:'Series, n = 30, Pentax AWS',a:['',83,'vl']}];
 const plot=$('#plot');
 function drawPlot(){
- const W=plot.clientWidth||700,narrow=W<560,L=narrow?10:190,R=W-(narrow?96:130),rh=narrow?66:52,top=26,H=top+P.length*rh+30;
+ const W=plot.clientWidth||700,narrow=W<560,L=narrow?22:190,R=W-(narrow?34:130),rh=narrow?92:52,top=26,H=top+P.length*rh+30;
  plot.setAttribute('viewBox','0 0 '+W+' '+H);plot.setAttribute('height',H);
  const x=v=>L+(v-50)/50*(R-L),col={vl:'var(--pru)',cmp:'var(--mute)',low:'var(--car)'};
  let s='';
  [50,60,70,80,90,100].forEach(v=>{s+='<line x1="'+x(v)+'" x2="'+x(v)+'" y1="'+(top-8)+'" y2="'+(H-26)+'" stroke="var(--line)"/><text class="pl" x="'+x(v)+'" y="'+(H-8)+'" text-anchor="middle">'+v+'%</text>'});
- P.forEach((p,k)=>{const y=top+k*rh+(narrow?36:rh/2);
+ P.forEach((p,k)=>{const y=top+k*rh+(narrow?32:rh/2);
   s+=narrow?'<text class="pn" x="'+L+'" y="'+(y-22)+'">'+p.n+' <tspan class="pl">'+p.d+'</tspan></text>':'<text class="pn" x="0" y="'+(y-2)+'">'+p.n+'</text><text class="pl" x="0" y="'+(y+14)+'">'+p.d+'</text>';
   if(p.b)s+='<line x1="'+x(p.a[1])+'" x2="'+x(p.b[1])+'" y1="'+y+'" y2="'+y+'" stroke="var(--mute)" stroke-width="2" opacity=".5"/>';
   [p.a,p.b].filter(Boolean).forEach((d,j)=>{const other=j?p.a:p.b,right=!other||d[1]>=other[1];
-   s+='<circle cx="'+x(d[1])+'" cy="'+y+'" r="8" fill="'+col[d[2]]+'"/><text class="pv" x="'+(x(d[1])+(right?13:-13))+'" y="'+(y+4)+'" text-anchor="'+(right?'start':'end')+'" fill="'+col[d[2]]+'">'+d[1]+'%'+(d[0]?' <tspan class="pl" font-weight="400">'+d[0]+'</tspan>':'')+'</text>'})});
+   s+='<circle cx="'+x(d[1])+'" cy="'+y+'" r="8" fill="'+col[d[2]]+'"/>'+(narrow?'<text class="pv" x="'+x(d[1])+'" y="'+(y+26)+'" text-anchor="middle" fill="'+col[d[2]]+'">'+d[1]+'%</text>'+(d[0]?'<text class="pl" x="'+Math.min(R,Math.max(L,x(d[1])))+'" y="'+(y+42)+'" text-anchor="middle">'+(d[3]||d[0])+'</text>':''):'<text class="pv" x="'+(x(d[1])+(right?13:-13))+'" y="'+(y+4)+'" text-anchor="'+(right?'start':'end')+'" fill="'+col[d[2]]+'">'+d[1]+'%'+(d[0]?' <tspan class="pl" font-weight="400">'+d[0]+'</tspan>':'')+'</text>')})});
  plot.innerHTML=s}
 const ro=new ResizeObserver(drawPlot);ro.observe(plot);
 
