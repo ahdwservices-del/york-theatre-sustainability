@@ -162,7 +162,7 @@ function roles(){
   document.getElementById("roles").innerHTML=ROLES.map(([k,l])=>`<button type="button" data-r="${k}" aria-pressed="${role===k}">${esc(l)}</button>`).join("");
 }
 function card(p){
-  const n=p.acts.length, d=p.acts.filter(a=>st(a)==="done").length, g=p.acts.filter(a=>st(a)==="doing").length;
+  const n=p.acts.length||1, d=p.acts.filter(a=>st(a)==="done").length, g=p.acts.filter(a=>st(a)==="doing").length;
   const open=p.acts.filter(a=>st(a)!=="done"&&!TAKEN.has(a)).length;
   const soon=!p.page, pill=soon?`<span class="pill soon">${esc(p.state)}</span>`:`<span class="pill">${esc(p.state)}</span>`;
   const main=p.page?`<a class="btn solid" href="${esc(p.page)}">Open project →</a>`:`<a class="btn solid" href="roadmap.html#a${p.acts[0]}">Volunteer →</a>`;
@@ -172,8 +172,8 @@ function card(p){
     <h2>${esc(p.name)}</h2>
     <p>${esc(p.blurb)}</p>
     <div class="doit"><small>You can</small>${esc(p.doit)}</div>
-    <div class="bar"><span><a class="rm" href="roadmap.html#a${p.acts[0]}">Roadmap ideas</a>: ${d} of ${n} done${g?`, ${g} in progress`:""}${open?` · ${open} up for grabs`:""}</span>
-      <div class="t" role="img" aria-label="${d} of ${n} actions done"><i class="d" style="width:${100*d/n}%"></i><i class="g" style="width:${100*g/n}%"></i></div></div>
+    ${p.acts.length?`<div class="bar"><span><a class="rm" href="roadmap.html#a${p.acts[0]}">Roadmap ideas</a>: ${d} of ${n} done${g?`, ${g} in progress`:""}${open?` · ${open} up for grabs`:""}</span>
+      <div class="t" role="img" aria-label="${d} of ${n} actions done"><i class="d" style="width:${100*d/n}%"></i><i class="g" style="width:${100*g/n}%"></i></div></div>`:""}
     <div class="links">${main}${subs}</div>
   </article>`;
 }

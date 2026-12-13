@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%230f4c4a%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%235fd0c5%27/%3E%3C/svg%3E">
+<title>Obstetric TIVA readiness audit · York Theatre Sustainability</title>
+<meta name="description" content="A ready-to-run quality improvement project: could we give TIVA for a category 1 caesarean right now? Readiness check, 12-week plan, staff survey and guideline outline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Shared look: scrub-teal masthead, wide working column (matches the other pages). */
+:root{
+  --bg:#f1f5f4; --surface:#ffffff; --ink:#10302f; --muted:#51696a; --line:#d3dedc;
+  --accent:#0b6e69; --accent-ink:#ffffff; --accent-soft:#dcefec; --hero:#0c3f3d; --hero-ink:#eef7f5;
+  --warn:#9a3412; --warn-soft:#fdeee4; --done:#15803d; --done-soft:#dcfce7; --gold:#ffd166;
+  --display:"Bricolage Grotesque","Public Sans",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c1a1a; --surface:#132524; --ink:#e6f1ef; --muted:#9db5b3; --line:#27403e;
+    --accent:#5fd0c5; --accent-ink:#062a28; --accent-soft:#173836; --hero:#0a2e2c; --hero-ink:#eef7f5;
+    --warn:#fdba8c; --warn-soft:#3a2416; --done:#86efac; --done-soft:#14321f; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0;max-width:65ch}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+header.top{background:var(--hero);color:var(--hero-ink);position:sticky;top:0;z-index:5}
+.topbar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px 20px;max-width:1120px;margin:0 auto}
+.brand{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--hero-ink);text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
+.brand i{width:14px;height:14px;border-radius:50%;background:#5fd0c5;display:inline-block}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--hero-ink);text-decoration:none;padding:7px 12px;border-radius:999px;font-size:.92rem;font-weight:500;opacity:.85}
+nav a:hover{opacity:1;background:rgba(255,255,255,.1)}
+nav a[aria-current="page"]{background:#5fd0c5;color:#062a28;opacity:1;font-weight:600}
+main{padding-bottom:72px}
+.pagehead{padding:40px 0 8px}
+.pagehead p{color:var(--muted);margin-top:10px;font-size:1.1rem}
+section.block{padding:36px 0 0}
+section.block>h2{margin-bottom:6px}
+section.block>.lead{color:var(--muted);margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 1rem var(--body);padding:11px 18px;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none}
+.btn.solid{background:var(--accent);color:var(--accent-ink)}
+.btn.line{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill.soon{background:var(--warn-soft);color:var(--warn)}
+.pill.done{background:var(--done-soft);color:var(--done)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.85rem;margin-top:24px}
+@media (max-width:820px){header.top{position:static}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* obstetric TIVA readiness page: component styles on the shared site palette */
+.band{padding:36px 0 0}.alt{background:var(--accent-soft);padding-bottom:36px;margin-top:36px}
+.alt .wrap,.band .wrap{padding-top:0}
+:root{--card:var(--surface);--mute:var(--muted);--ok:#1f8a4c;--amb:#b86e00;--bad:#c0392b}
+@media (prefers-color-scheme: dark){:root{--ok:#4fd08a;--amb:#f2b84b;--bad:#ff7a6b}}
+.pagehead .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.pagehead .tags li{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600}
+.jump{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid var(--line);margin-top:20px;padding-bottom:6px}
+.jump a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:.92rem}.jump a:hover{background:var(--accent-soft)}
+html{scroll-padding-top:16px}
+section.band h2{margin-bottom:10px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}.card p{font-size:.95rem;margin:0 0 .6em}.card ul{margin:0;padding-left:1.1em;font-size:.95rem}
+.stat{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.stat b{font:700 clamp(1.7rem,4vw,2.4rem)/1 var(--display);color:var(--accent);white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 24px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));max-width:none}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 16px 58px;position:relative;font-size:.95rem}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 1rem var(--display)}
+.steps b{display:block;margin-bottom:4px}
+.tool{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.tool{grid-template-columns:1fr}}
+.meta{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-bottom:18px}
+label.f{display:grid;gap:4px;font-size:.9rem;font-weight:500}
+input,select,textarea,button{font:inherit;font-size:16px}
+input,select,textarea{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px;width:100%}
+fieldset{border:1px solid var(--line);border-radius:var(--r);padding:6px 16px 10px;margin:0 0 16px;background:var(--surface);min-width:0}
+legend{font:700 1.1rem var(--display);padding:0 6px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:.95rem}
+.q:first-of-type{border-top:0}.q small{display:block;color:var(--muted);font-size:.82rem}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{min-width:52px;min-height:44px;display:grid;place-items:center;padding:0 10px;cursor:pointer;font-size:.9rem;border-left:1px solid var(--line)}
+.seg label:first-of-type{border-left:0}
+.seg input:focus-visible+label{outline:3px solid var(--accent);outline-offset:-3px}
+.seg input[value="2"]:checked+label{background:var(--ok);color:#fff}
+.seg input[value="1"]:checked+label{background:var(--amb);color:#fff}
+.seg input[value="0"]:checked+label{background:var(--bad);color:#fff}
+.seg input[value="na"]:checked+label{background:var(--muted);color:var(--bg)}
+@media(max-width:520px){.q{grid-template-columns:1fr}}
+.primary{border:2px solid var(--accent)}
+.side{position:sticky;top:16px;display:grid;gap:14px}@media(max-width:860px){.side{position:static}}
+.score{background:var(--hero);color:var(--hero-ink);border-radius:var(--r);padding:20px}
+.big{font:700 clamp(2.6rem,6vw,4rem)/1 var(--display);margin:4px 0}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:.88rem;margin:8px 0}
+.bar i{display:block;height:10px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar i s{display:block;height:100%;background:#7fe0ae;width:0;transition:width .4s}
+.bar em{font-style:normal;text-align:right}
+.btn{min-height:44px;background:var(--surface);color:var(--ink);border:2px solid var(--line);padding:0 16px}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:.85rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap}.scroll{overflow-x:auto}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl time{font:700 1.2rem/1.2 var(--display);color:var(--accent);white-space:nowrap}
+.tl ul{margin:6px 0 0;padding-left:1.1em;font-size:.95rem}
+@media(max-width:600px){.tl li{grid-template-columns:1fr;gap:4px}.stat{grid-template-columns:1fr;gap:4px}}
+pre,code{overflow-wrap:anywhere}pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;font-size:.88rem;line-height:1.5;white-space:pre-wrap;overflow-x:auto}
+details{border:1px solid var(--line);border-radius:var(--r);padding:0 16px;margin:0 0 12px;background:var(--surface)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+details[open]{padding-bottom:12px}
+.warn{border-left:4px solid var(--amb);background:var(--surface);padding:12px 16px;border-radius:0 10px 10px 0;font-size:.95rem;margin:0 0 16px;max-width:720px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;margin-inline-start:-8em;width:7.5em;font-weight:600;color:var(--muted)}}
+</style>
+<link rel="stylesheet" href="nav.css">
+</head>
+<body>
+<header class="top">
+  <div class="topbar">
+    <a class="brand" href="index.html#home"><i></i>York Theatre Sustainability</a>
+    <nav aria-label="Main" class="gnav">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navlist"><i aria-hidden="true"></i> Menu</button>
+      <ul class="nav-list" id="navlist">
+        <li><a href="index.html#home">Home</a></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Projects</button><ul class="sub">
+          <li><a href="projects.html">All projects</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="index.html#low-flow">Low flow results</a></li>
+        </ul></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Tools</button><ul class="sub">
+          <li><a href="index.html#waste-finder">Which bin?</a></li>
+          <li><a href="quiz.html">Bin quiz</a></li>
+        </ul></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Learn</button><ul class="sub">
+          <li><a href="why-bother.html">Why bother?</a></li>
+          <li><a href="boundaries.html">Planet health check</a></li>
+          <li><a href="sixrs.html">The 6 Rs</a></li>
+          <li><a href="propofol.html">Plan your propofol</a></li>
+          <li><a href="evidence.html">Evidence library</a></li>
+          <li><a href="reading.html">Additional reading</a></li>
+        </ul></li>
+        <li><a href="feedback.html">Tell us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <div class="pagehead">
+    <span class="pill">Resident project</span>
+    <h1 style="margin-top:12px">Could we give TIVA for a category 1 caesarean right now?</h1>
+    <p>A ready-to-run quality improvement project for residents. Find out whether our maternity theatres could deliver safe total intravenous anaesthesia without delay, fix the gaps, and re-check. Everything you need is on this page.</p>
+    <ul class="tags"><li>About 12 weeks</li><li>1–2 residents</li><li>Portfolio QI project</li><li>Poster-ready</li></ul>
+    <div class="jump" role="navigation" aria-label="Sections"><a href="#why">Why</a><a href="#pillars">What readiness means</a><a href="#check">Readiness check</a><a href="#plan">12-week plan</a><a href="#survey">Staff survey</a><a href="#protocol">Guideline outline</a><a href="#refs">References</a></div>
+  </div>
+</div>
+
+<section class="band" id="why"><div class="wrap">
+ <h2>Why this matters</h2>
+ <p>Most obstetric general anaesthetics use a volatile. But some women must not have one: anyone susceptible to malignant hyperthermia (MH), or carrying a baby who may be, needs trigger-free anaesthesia. When that woman needs a category 1 caesarean, TIVA has to happen at speed, often out of hours, by whoever is on call.</p>
+ <div>
+  <div class="stat"><b>8 / 13</b><span>Irish maternity units said they could deliver TIVA for an emergency caesarean without delay. Five could not.</span></div>
+  <div class="stat"><b>0 / 13</b><span>units had a written obstetric TIVA guideline.</span></div>
+  <div class="stat"><b>7 / 13</b><span>units gave residents no obstetric TIVA training or supervision, formal or informal.</span></div>
+  <div class="stat"><b>~1 in 670</b><span>caesareans under GA had accidental awareness in NAP5, versus ~1 in 19,600 general anaesthetics overall.</span></div>
+  <div class="stat"><b>6.6%</b><span>of 1,877 UK obstetric general anaesthetics used TIVA (ObsTIVA-UK). Rare cases mean little practice.</span></div>
+ </div>
+ <p class="note" style="margin-top:14px">Sources: O'Loughlin et al. 2026 (survey of 13 of 19 Irish units, self-reported, not verified); Pandit et al. 2014; Metodiev et al. 2024. Full list at the bottom.</p>
+ <details><summary>Additional reading: does TIVA have other benefits in obstetrics?</summary>
+  <p>Possibly, but the evidence is weaker than for the MH indication. Propofol avoids the dose-dependent uterine relaxation of volatiles (relevant if haemorrhage risk is high), and reduces PONV. It also avoids the greenhouse gas emissions of volatile agents. None of this is the main point of the project: the main point is being able to do it safely when it is not optional.</p>
+  <p>A real worry raised by 7 of 13 Irish units is rapid sequence induction with TCI. Options include a manual propofol bolus followed by TCI maintenance titrated to processed EEG, or starting TCI at a high target. A 2025 bench simulation suggested the high-target approach may leave effect-site concentrations low by the time of delivery. This is exactly the sort of decision a local guideline should settle in advance.</p>
+ </details>
+</div></section>
+
+<section class="band alt" id="pillars"><div class="wrap">
+ <h2>Readiness has four parts</h2>
+ <p>Having a pump somewhere in the building is not readiness. The Irish survey found equipment alone did not make a unit ready. Check all four.</p>
+ <div class="grid">
+  <div class="card"><h3>1. Equipment</h3><p>Can you get a working, programmed TCI pump in the obstetric theatre immediately, at 3 am?</p><ul><li>A pump kept in each obstetric theatre</li><li>An immediate backup if it fails</li><li>Right models loaded (e.g. Eleveld, or Marsh/Schneider plus Minto)</li><li>Dedicated line, anti-reflux valves, drugs stocked</li></ul></div>
+  <div class="card"><h3>2. Monitoring</h3><p>TIVA with neuromuscular block makes awareness hard to spot. Processed EEG (BIS, Entropy) is recommended.</p><ul><li>Monitor in or next to each theatre</li><li>Sensors stocked</li><li>Actually used for obstetric GA</li></ul></div>
+  <div class="card"><h3>3. Governance</h3><p>Decide the hard things before the emergency, not during it.</p><ul><li>A written obstetric TIVA guideline</li><li>A one-page cognitive aid in theatre</li><li>MH-susceptible women flagged antenatally</li><li>Volatile-free machine preparation plan</li></ul></div>
+  <div class="card"><h3>4. People</h3><p>The most common barrier was lack of exposure (11 of 13 units).</p><ul><li>Residents taught and supervised</li><li>ODPs can set up the pump</li><li>Obstetric TIVA in simulation drills</li><li>Confidence across all shifts</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="check"><div class="wrap">
+ <h2>Readiness check</h2>
+ <p>Take this into the obstetric theatre on your phone. Do one check per theatre, per visit. Visit at different times, including nights and weekends. Results save in this browser only; copy them into your spreadsheet before you change device.</p>
+ <div class="tool">
+  <form id="f" autocomplete="off">
+   <div class="meta">
+    <label class="f">Site<select id="site"><option>York</option><option>Scarborough</option><option>Other</option></select></label>
+    <label class="f">Theatre<input id="theatre" placeholder="e.g. Delivery suite theatre 1"></label>
+    <label class="f">Date<input id="date" type="date"></label>
+    <label class="f">Time<input id="time" type="time"></label>
+    <label class="f">Checked by (initials)<input id="who" maxlength="6"></label>
+   </div>
+   <div id="qs"></div>
+   <label class="f">Notes (what was missing, who you asked)<textarea id="notes" rows="3"></textarea></label>
+   <div class="row" style="margin-top:14px"><button class="btn p" type="submit">Save this check</button><button class="btn" type="button" id="clear">Clear form</button></div>
+   <p class="note" id="msg" role="status"></p>
+  </form>
+  <aside class="side">
+   <div class="score" aria-live="polite">
+    <div>Readiness score</div>
+    <div class="big" id="tot">–</div>
+    <div id="prim" style="font-size:15px;margin-bottom:10px">Answer the key question to see status.</div>
+    <div id="bars"></div>
+   </div>
+   <p class="note">Yes = 2, Partly = 1, No = 0. N/A is left out. The score is a guide for spotting gaps, not a validated tool.</p>
+  </aside>
+ </div>
+ <h3 style="margin-top:28px">Saved checks</h3>
+ <div class="scroll"><table class="stack" id="log"><thead><tr><th>Date</th><th>Time</th><th>Site</th><th>Theatre</th><th>Ready now?</th><th>Score</th><th></th></tr></thead><tbody></tbody></table></div>
+ <p class="note" id="empty">No checks saved yet.</p>
+ <div class="row" style="margin-top:12px"><button class="btn" id="copycsv" type="button">Copy all as spreadsheet rows</button><button class="btn" id="wipe" type="button">Delete all saved checks</button></div>
+ <p class="note" id="copymsg" role="status"></p>
+</div></section>
+
+<section class="band alt" id="plan"><div class="wrap">
+ <h2>The 12-week plan</h2>
+ <ol class="steps" style="margin-bottom:24px">
+  <li><b>Measure</b>Spot-check every obstetric theatre and survey staff.</li>
+  <li><b>Share</b>Present the gaps at the obstetric anaesthesia meeting.</li>
+  <li><b>Fix two or three</b>Pick changes you can actually finish.</li>
+  <li><b>Re-measure</b>Repeat the same checks and survey.</li>
+ </ol>
+ <ol class="tl">
+  <li><time>Week 0</time><div><b>Set up</b><ul><li>Find a consultant supervisor, ideally from the obstetric anaesthesia team.</li><li>Register the project with the department audit and QI lead. This is service evaluation, so ethics approval should not be needed. Confirm locally.</li><li>Agree your standards (below) with your supervisor.</li></ul></div></li>
+  <li><time>Weeks 1–3</time><div><b>Baseline</b><ul><li>Do at least 6 readiness checks per obstetric theatre and any theatre used for emergency obstetric cases. At least 2 should be out of hours and 1 at a weekend.</li><li>Send the staff survey to residents, consultants and ODPs who cover obstetrics. Send two reminders.</li><li>Ask pharmacy what propofol and remifentanil is stocked in obstetric theatres.</li></ul></div></li>
+  <li><time>Week 4</time><div><b>Share and choose</b><ul><li>Present the baseline at the obstetric anaesthesia or department meeting. Use the four pillars as your slide structure.</li><li>Agree two or three changes with owners and dates.</li></ul></div></li>
+  <li><time>Weeks 5–10</time><div><b>Change</b> (pick what fits the gaps)<ul><li>Draft an obstetric TIVA guideline using the outline below, for consultant sign-off.</li><li>Make a one-page theatre cognitive aid and laminate it.</li><li>Put the TCI pump and pEEG on the daily obstetric theatre check list.</li><li>Ask for a dedicated pump, or a labelled backup location, for obstetric theatres.</li><li>Run an obstetric TIVA scenario in the next in-situ simulation session, plus a 20-minute teaching slot.</li></ul></div></li>
+  <li><time>Weeks 11–12</time><div><b>Re-audit and write up</b><ul><li>Repeat the checks and survey the same way.</li><li>Write a poster or abstract (e.g. OAA, regional meetings). Add your result to this website.</li></ul></div></li>
+ </ol>
+ <h3 style="margin-top:28px">Suggested standards</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Measure</th><th>Target</th><th>Based on</th></tr></thead><tbody>
+  <tr><td>Checks where TIVA could start without delay</td><td class="n">100%</td><td>MH guidance: trigger-free anaesthesia must be available when needed</td></tr>
+  <tr><td>Checks with a TCI pump in the theatre</td><td class="n">100%</td><td>Local standard, from the Irish survey's readiness gaps</td></tr>
+  <tr><td>Checks with a backup pump immediately available</td><td class="n">100%</td><td>As above</td></tr>
+  <tr><td>Checks with pEEG and sensors present</td><td class="n">100%</td><td>Association of Anaesthetists/SIVA TIVA guideline (pEEG with TIVA and NMB)</td></tr>
+  <tr><td>Written obstetric TIVA guideline in place</td><td class="n">Yes</td><td>Governance gap in every Irish unit surveyed</td></tr>
+  <tr><td>Residents covering obstetrics who have had obstetric TIVA teaching</td><td class="n">≥ 80%</td><td>TIVA guideline: all anaesthetists competent in TIVA. Target is a local choice.</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section class="band" id="survey"><div class="wrap">
+ <h2>Staff survey</h2>
+ <p>Paste these into Microsoft Forms. Keep it anonymous. It should take under 3 minutes.</p>
+ <div class="row" style="margin-bottom:10px"><button class="btn p" type="button" data-copy="sv">Copy survey questions</button><span class="note" id="sv-msg" role="status"></span></div>
+<pre id="sv">Obstetric TIVA readiness – staff survey (anonymous, about 3 minutes)
+
+1. Your role: Consultant / SAS / Resident (ST3+) / Resident (CT1–2 or equivalent) / ODP or anaesthetic nurse
+2. How often do you work in obstetric theatres? Weekly or more / Monthly / Less often
+3. Have you ever given or assisted with TIVA for an obstetric patient? Yes / No
+4. If a woman susceptible to malignant hyperthermia needed a category 1 caesarean under GA tonight, how confident are you that you could deliver (or set up) TIVA without delay? 1 (not at all) – 5 (fully)
+5. Do you know where the nearest TCI pump to the obstetric theatre is kept? Yes / No / Not sure
+6. Do you know where the backup pump is? Yes / No / Not sure
+7. Would you use processed EEG (BIS/Entropy) for an obstetric GA with TIVA? Always / Sometimes / Never / Not sure where it is
+8. Which rapid sequence induction approach would you use with TIVA? Manual propofol bolus then TCI / High-target TCI induction / Not sure / Other (free text)
+9. Have you had any teaching or simulation on obstetric TIVA? Formal / Informal only / None
+10. Is there a written obstetric TIVA guideline here? Yes / No / Don't know
+11. What stops TIVA being used more in obstetrics? (tick all) Lack of exposure / Lack of training / Preference for volatile / Department norms / Worry about RSI / Worry about awareness / Worry about maternal haemodynamics / Worry about neonatal drug transfer / Pump availability / pEEG availability / Other
+12. One thing that would make you more ready (free text)</pre>
+</div></section>
+
+<section class="band alt" id="protocol"><div class="wrap">
+ <h2>Guideline outline</h2>
+ <div class="warn">This is a list of headings for the consultant team to decide, not clinical guidance. Doses, targets and the induction technique must be agreed and signed off locally, in line with the department's existing TIVA guideline.</div>
+ <div class="row" style="margin-bottom:10px"><button class="btn p" type="button" data-copy="pr">Copy outline</button><span class="note" id="pr-msg" role="status"></span></div>
+<pre id="pr">Obstetric TIVA guideline – headings to agree
+
+1. Scope and indications
+   - Absolute: MH susceptibility (mother); possible fetal susceptibility (e.g. MH-susceptible partner); related neuromuscular disorders
+   - Possible/relative: high risk of uterine atony or haemorrhage, severe PONV history, previous awareness, patient preference
+2. Antenatal planning
+   - How MH-susceptible women are flagged (antenatal anaesthetic clinic, EPR alert, birth plan)
+   - Neuraxial first; documented GA plan if neuraxial fails or is contraindicated
+3. Equipment
+   - Where the TCI pump and backup are kept; daily check
+   - Models to use (e.g. Eleveld for propofol and remifentanil)
+   - Dedicated cannula/line, anti-reflux and one-way valves, syringe labelling
+   - Processed EEG monitor and sensors
+4. Volatile-free machine preparation (if MH-susceptible)
+   - Activated charcoal filters or machine flush, per the Association of Anaesthetists MH guideline
+   - Remove or tape vaporisers; avoid suxamethonium; rocuronium with sugammadex available; dantrolene location
+5. Induction (decide ONE local approach)
+   - Manual propofol bolus then TCI maintenance titrated to pEEG, OR high-target TCI induction
+   - Note the bench data suggesting low effect-site levels at delivery with the high-target approach
+   - Opioid at induction and informing the neonatal team
+6. Maintenance and delivery
+   - pEEG targets; checking the infusion is running into the patient
+   - Uterotonics and haemorrhage plan
+7. Emergence and handover
+   - Stopping infusions, flushing lines, recovery handover, post-op awareness check
+8. Training
+   - Who teaches, simulation frequency, how competence is recorded
+9. Audit
+   - Readiness spot-checks (this project) repeated yearly</pre>
+</div></section>
+
+<section class="band" id="refs"><div class="wrap">
+ <h2>References</h2>
+ <ol class="refs">
+  <li>O'Loughlin C, O'Carroll RF, Kearsley R. Institutional readiness to deliver total intravenous anaesthesia for obstetric patients: a national Irish survey. Anaesthesia Reports 2026; 14: e70111. <a href="https://doi.org/10.1002/anr3.70111">doi.org/10.1002/anr3.70111</a></li>
+  <li>Nimmo AF, Absalom AR, Bagshaw O, et al. Guidelines for the safe practice of total intravenous anaesthesia (TIVA). Anaesthesia 2019; 74: 211–24. <a href="https://doi.org/10.1111/anae.14428">doi.org/10.1111/anae.14428</a></li>
+  <li>Hopkins PM, Girard T, Dalay S, et al. Malignant hyperthermia 2020: guideline from the Association of Anaesthetists. Anaesthesia 2021; 76: 655–64. <a href="https://doi.org/10.1111/anae.15317">doi.org/10.1111/anae.15317</a></li>
+  <li>Pandit JJ, Andrade J, Bogod DG, et al. NAP5 on accidental awareness during general anaesthesia: summary of main findings and risk factors. Anaesthesia 2014; 69: 1089–101. <a href="https://doi.org/10.1111/anae.12826">doi.org/10.1111/anae.12826</a></li>
+  <li>Metodiev Y, Iliff HA, Sharif B, et al. ObsTIVA-UK: a service evaluation of obstetric total intravenous anaesthesia in the United Kingdom. Anaesthesia Reports 2024; 12: e12293. <a href="https://doi.org/10.1002/anr3.12293">doi.org/10.1002/anr3.12293</a></li>
+  <li>Metodiev Y, Lucas DN. The role of total intravenous anaesthesia for caesarean delivery. Int J Obstet Anesth 2022; 51: 103548. <a href="https://doi.org/10.1016/j.ijoa.2022.103548">doi.org/10.1016/j.ijoa.2022.103548</a></li>
+  <li>Osthoff I, Soare M, Barana G, et al. Simulation of propofol target-controlled infusion up to time of delivery in cesarean section: a bench study. J Clin Med 2025; 14: 7234. <a href="https://doi.org/10.3390/jcm14207234">doi.org/10.3390/jcm14207234</a></li>
+  <li>Gentile A, Introna M, Struys MMRF, van den Berg JP. Rapid sequence induction with target-controlled infusions: a technical simulation study. Anaesthesia 2026; 81: 430–3. <a href="https://doi.org/10.1111/anae.70078">doi.org/10.1111/anae.70078</a></li>
+  <li>Duffy CC, Kearsley R. Simulation-based training in obstetric anaesthesia. BJA Education 2024; 24: 468–75. <a href="https://doi.org/10.1016/j.bjae.2024.08.002">doi.org/10.1016/j.bjae.2024.08.002</a></li>
+ </ol>
+</div></section>
+
+</main>
+<footer><div class="wrap"><p>Teaching and quality improvement resource, not clinical guidance. Adapted from the method of O'Loughlin et al. (2026); the checklist and survey are local adaptations and have not been validated. Interested in taking this on? Speak to the theatre sustainability lead or the obstetric anaesthesia lead. Contains no patient or organisational data. <a href="tiva-tutorial.html">TIVA tutorial</a> · <a href="projects.html">All projects</a></p></div></footer>
+<script src="nav.js"></script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const Q=[
+ {id:'p0',g:'Key question',t:'Could TIVA start for a category 1 caesarean in this theatre, right now, without delay?',h:'Your overall judgement after the checks below. Pretend the bleep just went.',primary:1},
+ {id:'e1',g:'Equipment',t:'TCI pump kept in this theatre',h:'Not borrowed from main theatres or ICU'},
+ {id:'e2',g:'Equipment',t:'Backup TCI pump available immediately',h:'Within the theatre suite; time how long it takes to find'},
+ {id:'e3',g:'Equipment',t:'Pump switches on, is charged and passes its self-test'},
+ {id:'e4',g:'Equipment',t:'Suitable models loaded',h:'e.g. Eleveld, or Marsh/Schneider for propofol and Minto for remifentanil'},
+ {id:'e5',g:'Equipment',t:'TIVA consumables stocked',h:'Dedicated line, anti-reflux/one-way valves, extension sets, 50 ml syringes'},
+ {id:'e6',g:'Equipment',t:'Propofol and remifentanil available in this theatre'},
+ {id:'e7',g:'Equipment',t:'Pump is on the daily theatre check list'},
+ {id:'m1',g:'Monitoring',t:'Processed EEG monitor in or next to this theatre'},
+ {id:'m2',g:'Monitoring',t:'pEEG sensors stocked and in date'},
+ {id:'m3',g:'Monitoring',t:'Staff report pEEG is used for obstetric GA',h:'Ask the team on shift'},
+ {id:'g1',g:'Governance',t:'Written obstetric TIVA guideline findable from this theatre'},
+ {id:'g2',g:'Governance',t:'One-page cognitive aid displayed or in the GA box'},
+ {id:'g3',g:'Governance',t:'Charcoal filters (or a volatile-free plan) and dantrolene location known'},
+ {id:'s1',g:'People',t:'Anaesthetist on shift has had obstetric TIVA teaching or simulation',h:'Ask; do not name individuals in your notes'},
+ {id:'s2',g:'People',t:'ODP or anaesthetic nurse on shift could set up the pump'},
+ {id:'s3',g:'People',t:'Anaesthetist on shift could say which RSI approach they would use'}
+];
+const G=['Equipment','Monitoring','Governance','People'];
+const K='obsTivaChecks.v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opts=q=>(q.primary?[['2','Yes'],['0','No']]:[['2','Yes'],['1','Partly'],['0','No'],['na','N/A']]).map(([v,l])=>`<input type="radio" name="${q.id}" id="${q.id}-${v}" value="${v}"><label for="${q.id}-${v}">${l}</label>`).join('');
+const row=q=>`<div class="q"><div>${q.t}${q.h?`<small>${q.h}</small>`:''}</div><div class="seg" role="radiogroup" aria-label="${esc(q.t)}">${opts(q)}</div></div>`;
+$('#qs').innerHTML=`<fieldset class="primary"><legend>Key question</legend>${row(Q[0])}</fieldset>`+G.map(g=>`<fieldset><legend>${g}</legend>${Q.filter(q=>q.g===g).map(row).join('')}</fieldset>`).join('');
+
+const pad=n=>String(n).padStart(2,'0');
+const setNow=()=>{const d=new Date();$('#date').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;$('#time').value=`${pad(d.getHours())}:${pad(d.getMinutes())}`};
+setNow();
+const val=id=>{const r=document.querySelector(`input[name="${id}"]:checked`);return r?r.value:''};
+const calc=a=>{const by={};let s=0,m=0;G.forEach(g=>{let gs=0,gm=0;Q.filter(q=>q.g===g).forEach(q=>{const v=a[q.id];if(v===''||v==='na'||v==null)return;gs+=+v;gm+=2});by[g]=gm?Math.round(gs/gm*100):null;s+=gs;m+=gm});return{by,tot:m?Math.round(s/m*100):null}};
+const cur=()=>{const a={};Q.forEach(q=>a[q.id]=val(q.id));return a};
+const render=()=>{const a=cur(),c=calc(a);
+ $('#tot').textContent=c.tot==null?'–':c.tot+'%';
+ $('#prim').textContent=a.p0==='2'?'Key question: ready now':a.p0==='0'?'Key question: NOT ready now':'Answer the key question to see status.';
+ $('#bars').innerHTML=G.map(g=>`<div class="bar"><span>${g}</span><i><s style="width:${c.by[g]??0}%"></s></i><em>${c.by[g]==null?'–':c.by[g]+'%'}</em></div>`).join('')};
+$('#f').addEventListener('change',render);render();
+
+let log=[];try{log=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){log=[]}
+const store=()=>{try{localStorage.setItem(K,JSON.stringify(log));return true}catch(e){return false}};
+const drawLog=()=>{$('#log tbody').innerHTML=log.map((r,i)=>`<tr><td>${esc(r.date)}</td><td>${esc(r.time)}</td><td>${esc(r.site)}</td><td>${esc(r.theatre)}</td><td>${r.a.p0==='2'?'Yes':r.a.p0==='0'?'No':'–'}</td><td class="n">${r.tot==null?'–':esc(r.tot)+'%'}</td><td><button class="btn" type="button" data-del="${i}">Remove</button></td></tr>`).join('');$('#empty').hidden=log.length>0};
+drawLog();
+
+$('#f').addEventListener('submit',e=>{e.preventDefault();const a=cur();
+ if(!a.p0){$('#msg').textContent='Answer the key question first.';return}
+ const c=calc(a);log.push({site:$('#site').value,theatre:$('#theatre').value.trim(),date:$('#date').value,time:$('#time').value,who:$('#who').value.trim(),notes:$('#notes').value.trim(),a,tot:c.tot,by:c.by});
+ const ok=store();drawLog();$('#msg').textContent=ok?'Saved. Copy your rows into the project spreadsheet regularly.':'Saved for this visit only: this browser will not keep it. Copy the rows now.';
+ Q.forEach(q=>document.querySelectorAll(`input[name="${q.id}"]`).forEach(r=>r.checked=false));$('#notes').value='';setNow();render()});
+$('#clear').addEventListener('click',()=>{$('#f').reset();setNow();render();$('#msg').textContent=''});
+$('#log').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;log.splice(+b.dataset.del,1);store();drawLog()});
+let armed=0;$('#wipe').addEventListener('click',e=>{if(!log.length)return;if(!armed){armed=1;e.target.textContent='Tap again to delete all';setTimeout(()=>{armed=0;e.target.textContent='Delete all saved checks'},4000);return}log=[];store();drawLog();armed=0;e.target.textContent='Delete all saved checks'});
+
+const copy=async(text,el)=>{try{await navigator.clipboard.writeText(text);el.textContent='Copied.'}catch(e){el.textContent='Copy was blocked here: select the text and copy it manually.'}};
+$('#copycsv').addEventListener('click',()=>{if(!log.length){$('#copymsg').textContent='Nothing saved yet.';return}
+ const h=['Date','Time','Site','Theatre','Checked by','Ready now','Score %',...G.map(g=>g+' %'),...Q.slice(1).map(q=>q.t),'Notes'];
+ const lab=v=>({'2':'Yes','1':'Partly','0':'No','na':'N/A'}[v]||'');
+ const rows=log.map(r=>[r.date,r.time,r.site,r.theatre,r.who,lab(r.a.p0),r.tot??'',...G.map(g=>r.by[g]??''),...Q.slice(1).map(q=>lab(r.a[q.id])),r.notes].map(x=>String(x).replace(/[\t\n]/g,' ')).join('\t'));
+ copy([h.join('\t'),...rows].join('\n'),$('#copymsg'))});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.copy;copy(document.getElementById(id).textContent,document.getElementById(id+'-msg'))}));
+}
+</script>
+
+</body>
+</html>
