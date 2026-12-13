@@ -12,6 +12,7 @@ Static site of operating theatre sustainability resources.
 - `reading.html` – Additional reading: detail, evidence and sources kept off the main pages
 - `projects.html` – Projects hub: one card per project, filterable by role (`?role=anaes` etc.)
 - `coolstick.html` – CoolStick pilot (proposed): reusable cold stick instead of ethyl chloride spray at Bridlington. Static page; linked from the projects hub and roadmap actions 1 and 2. Holds no costs or ward names; update status when approved
+- `gloves-off.html` / `rub-not-scrub.html` – campaign pages for roadmap actions 6 and 5 (both still at idea stage; update the status line and add local results when started). Static; listed in `PROJECTS` in `status.js`, so they appear on the projects hub and link from the roadmap
 - `gases.html` – Anaesthetic gases project: scoreboard, three habits, low flow progress, what's next with volunteer status, posters, change log
 - `status.js` – shared data: roadmap action status (`ROADMAP_STATUS`), sign-up URL, the project list (`PROJECTS`), low flow headline figures (`LOW_FLOW`, shown on home and gases pages; update every three months) and "You said, we did" (`CHANGES`, shown on home, projects and gases pages). Edit here and every page that uses it updates
 - `nav.css` / `nav.js` – shared main menu: Home, Projects, Tools, Learn, Tell us, with dropdowns on wide screens and a single Menu button on phones. The menu markup is repeated in each page; keep the groups the same when adding a page
