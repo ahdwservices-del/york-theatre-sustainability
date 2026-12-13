@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%230f4c4a%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%235fd0c5%27/%3E%3C/svg%3E">
+<title>Awake videolaryngoscopy · York Theatre Sustainability</title>
+<meta name="description" content="Interactive teaching aid for awake videolaryngoscopic intubation: step-by-step technique on an airway illustration, lidocaine dose check, device choice, troubleshooting, evidence and a self-check quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Public+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#5a6070,#9aa1ad);--line:light-dark(#dde1e7,#2a2f38);--car:light-dark(#c1121f,#ff5a63);--pru:light-dark(#0b4f8a,#6fb0ec);--tint:light-dark(#f2f6fa,#151a22);--cart:light-dark(#fcebec,#2a1518);--deep:light-dark(#0b2a45,#0a1a2b);--plate:light-dark(#fff,#141a22);--tis:light-dark(#f7e4dd,#3a2a2a);--air:light-dark(#eef5fb,#1c2633);--bone:light-dark(#ece3d3,#4a4438);--cart2:light-dark(#cfe0ec,#33475a);--mus:light-dark(#d98680,#8a4a46);--muc:light-dark(#e8aaa2,#7a4844)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0 0 .4em}h2{font-size:clamp(28px,4vw,40px);max-width:24ch}h3{font-size:20px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:72px 0}section.alt{background:var(--tint)}
+p{margin:0 0 .8em;max-width:68ch}a{color:var(--pru)}.m{color:var(--mute);font-size:14px}
+button,select,input{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--pru);outline-offset:2px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Site chrome shared with the rest of York Theatre Sustainability */
+:root{--hero-ink:#eef7f5;--body:"Public Sans",system-ui,sans-serif;--display:"Bricolage Grotesque","Public Sans",system-ui,sans-serif}
+header.top{background:var(--deep);color:var(--hero-ink);position:sticky;top:0;z-index:5;border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px 20px;max-width:1240px;margin:0 auto}
+.brand{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--hero-ink);text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
+.brand i{width:14px;height:14px;border-radius:50%;background:#5fd0c5;display:inline-block}
+</style>
+<link rel="stylesheet" href="nav.css">
+</head>
+<body>
+<header class="top">
+  <div class="topbar">
+    <a class="brand" href="index.html#home"><i></i>York Theatre Sustainability</a>
+    <nav aria-label="Main" class="gnav">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navlist"><i aria-hidden="true"></i> Menu</button>
+      <ul class="nav-list" id="navlist">
+        <li><a href="index.html#home">Home</a></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Projects</button><ul class="sub">
+          <li><a href="projects.html">All projects</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="index.html#low-flow">Low flow results</a></li>
+        </ul></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Tools</button><ul class="sub">
+          <li><a href="index.html#waste-finder">Which bin?</a></li>
+          <li><a href="quiz.html">Bin quiz</a></li>
+        </ul></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Learn</button><ul class="sub">
+          <li><a href="why-bother.html">Why bother?</a></li>
+          <li><a href="boundaries.html">Planet health check</a></li>
+          <li><a href="sixrs.html">The 6 Rs</a></li>
+          <li><a href="propofol.html">Plan your propofol</a></li>
+          <li><a href="evidence.html">Evidence library</a></li>
+          <li><a href="reading.html">Additional reading</a></li>
+        </ul></li>
+        <li><a href="feedback.html">Tell us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--deep);color:#eef3f8;padding:36px 0 40px}
+.hero .m{color:#a9bdd1}.hero h1{font-size:clamp(40px,6vw,60px);line-height:1.02;letter-spacing:-.01em;margin-bottom:10px}
+.hero .lede{font-size:19px;color:#cfdbe7;max-width:60ch}
+.hero nav{display:flex;gap:20px;white-space:nowrap;font-size:15px;margin:18px 0 28px;padding-bottom:4px}.hero nav a{color:#9fd0f5;text-decoration:none;flex:none}.hero nav a:hover{text-decoration:underline}
+.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.plate{background:var(--plate);color:var(--ink);border-radius:4px;padding:14px 14px 10px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.plate figcaption{font-size:13px;color:var(--mute);padding:6px 4px 0}.plate figcaption b{color:var(--ink)}
+figure{margin:0}#airway{width:100%;height:auto;display:block}
+svg text{font-family:Literata,Georgia,serif}
+.lab{font-size:12.5px;fill:var(--mute);transition:fill .3s}.lab.on{fill:var(--car);font-weight:700}
+.lead{stroke:var(--mute);stroke-width:.7;fill:none;opacity:.6}.lead.on{stroke:var(--car);opacity:1;stroke-width:1.2}
+.zone{fill:var(--car);opacity:0;transition:opacity .45s}.zone.on{opacity:.55;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.tool{opacity:0;transition:opacity .45s}.tool.on{opacity:1}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(150px,120px);opacity:0}}
+.drop{fill:var(--pru)}.drops.on .drop{animation:drift 2.6s linear infinite}
+@keyframes co2{from{stroke-dashoffset:320}to{stroke-dashoffset:0}}#capWave.on{animation:co2 3s linear infinite}
+</style>
+<header class="hero" id="technique"><div class="w">
+<h1>Awake videolaryngoscopy</h1>
+<p class="lede">Numb it, keep them breathing, look with the camera, place the tube under vision and prove it with CO<sub>2</sub> before they go to sleep.</p>
+<nav class="scroll" aria-label="Sections"><a href="#dose">Lidocaine dose</a><a href="#choose">Is VL the right tool?</a><a href="#trouble">Troubleshooting</a><a href="#evidence">Evidence</a><a href="#challenge">Claims to question</a><a href="#teach">Teach it simply</a><a href="#quiz">Self-check</a><a href="#refs">References</a></nav>
+<div class="stage">
+<figure class="plate">
+<svg id="airway" viewBox="0 0 470 540" role="img" aria-labelledby="figT">
+<title id="figT">Sagittal section of the upper airway. The region acted on in the current step is highlighted.</title>
+<defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--muc)"/><stop offset="1" stop-color="var(--mus)"/></linearGradient></defs>
+<!-- soft tissue -->
+<path fill="var(--tis)" d="M150 22 C96 24 72 62 74 104 L60 132 C54 142 62 148 72 148 L74 160 C66 168 72 176 82 178 C72 188 80 198 88 200 C84 216 88 238 112 254 C132 264 152 268 170 270 L178 322 L182 540 L346 540 L346 300 C354 220 356 120 322 62 C300 30 224 20 150 22Z"/>
+<!-- vertebrae -->
+<g fill="var(--bone)"><rect x="308" y="150" width="34" height="30" rx="6"/><rect x="308" y="188" width="34" height="32" rx="6"/><rect x="308" y="228" width="34" height="32" rx="6"/><rect x="308" y="268" width="34" height="32" rx="6"/><rect x="308" y="308" width="34" height="32" rx="6"/><rect x="308" y="348" width="34" height="32" rx="6"/><rect x="308" y="388" width="34" height="32" rx="6"/><rect x="308" y="428" width="34" height="32" rx="6"/><rect x="308" y="468" width="34" height="32" rx="6"/><rect x="308" y="508" width="34" height="32" rx="6"/></g>
+<!-- air spaces -->
+<path fill="var(--air)" d="M84 122 C122 110 204 114 256 122 C266 126 266 138 256 142 C204 148 122 148 84 142Z"/>
+<path fill="var(--air)" d="M250 124 C268 126 278 136 280 160 L284 300 L262 336 L238 336 L234 300 C240 282 248 262 250 246 C256 226 256 206 250 196 C246 170 244 146 250 124Z"/>
+<path fill="var(--air)" d="M228 302 L260 302 L256 540 L220 540Z"/>
+<path fill="var(--air)" d="M90 184 C130 166 186 162 216 170 C200 176 150 182 96 198Z"/>
+<!-- palate, mandible -->
+<path fill="var(--bone)" d="M88 150 C140 154 192 156 216 158 L216 166 C192 164 140 162 90 160Z"/>
+<path fill="var(--muc)" d="M216 158 C244 162 258 180 260 206 C254 210 247 208 245 201 C241 186 230 174 214 168Z"/>
+<path fill="var(--bone)" d="M92 238 C112 260 142 274 170 278 L172 290 C142 286 108 272 86 248Z"/>
+<!-- tongue -->
+<path fill="url(#tg)" d="M96 202 C120 174 172 162 212 174 C246 186 254 216 246 246 C240 264 224 274 206 276 C172 276 132 258 106 238 C94 228 92 214 96 202Z"/>
+<!-- larynx -->
+<path fill="var(--cart2)" d="M234 290 C238 264 250 248 264 238 C268 242 264 248 258 254 C248 264 242 278 242 294Z"/>
+<path fill="var(--cart2)" d="M216 294 C206 304 206 334 214 348 L226 348 L226 294Z"/>
+<path fill="var(--muc)" d="M228 318 L243 324 L228 330Z M260 318 L245 324 L260 330Z"/>
+<g fill="var(--cart2)"><rect x="212" y="360" width="12" height="8" rx="3"/><rect x="212" y="380" width="12" height="8" rx="3"/><rect x="212" y="400" width="12" height="8" rx="3"/><rect x="212" y="420" width="12" height="8" rx="3"/><rect x="212" y="440" width="12" height="8" rx="3"/><rect x="212" y="460" width="12" height="8" rx="3"/><rect x="212" y="480" width="12" height="8" rx="3"/><rect x="211" y="500" width="12" height="8" rx="3"/><rect x="211" y="520" width="12" height="8" rx="3"/></g>
+<path fill="var(--muc)" opacity=".7" d="M266 340 L292 340 L296 540 L268 540Z"/>
+<g fill="#fff" stroke="var(--line)" stroke-width=".6"><rect x="80" y="178" width="12" height="7" rx="2"/><rect x="82" y="190" width="11" height="7" rx="2"/></g>
+<!-- target zones -->
+<path class="zone" data-z="nose" d="M84 122 C122 110 204 114 256 122 C266 126 266 138 256 142 C204 148 122 148 84 142Z"/>
+<path class="zone" data-z="palate" d="M216 158 C244 162 258 180 260 206 C254 210 247 208 245 201 C241 186 230 174 214 168Z"/>
+<path class="zone" data-z="pharynx" d="M276 140 L288 140 L292 320 L280 320Z"/>
+<path class="zone" data-z="tongue" d="M208 176 C246 186 254 216 246 246 C240 264 226 272 212 274 C224 240 224 202 208 176Z"/>
+<path class="zone" data-z="epi" d="M234 290 C238 264 250 248 264 238 C268 242 264 248 258 254 C248 264 242 278 242 294Z"/>
+<path class="zone" data-z="glottis" d="M226 312 L262 312 L262 336 L226 336Z"/>
+<path class="zone" data-z="trachea" d="M224 342 L258 342 L256 540 L220 540Z"/>
+<!-- labels -->
+<g>
+<path class="lead" data-l="nose" d="M372 98 L300 98 L240 132"/><text class="lab" data-l="nose" x="376" y="102">nasal cavity</text>
+<path class="lead" data-l="palate" d="M372 140 L300 140 L250 184"/><text class="lab" data-l="palate" x="376" y="144">soft palate</text>
+<path class="lead" data-l="pharynx" d="M372 196 L284 220"/><text class="lab" data-l="pharynx" x="376" y="192">posterior</text><text class="lab" data-l="pharynx" x="376" y="208">pharyngeal wall</text>
+<path class="lead" data-l="epi" d="M372 252 L260 252"/><text class="lab" data-l="epi" x="376" y="256">epiglottis</text>
+<path class="lead" data-l="glottis" d="M372 324 L252 324"/><text class="lab" data-l="glottis" x="376" y="328">vocal cords</text>
+<path class="lead" d="M372 440 L284 440"/><text class="lab" x="376" y="444">oesophagus</text>
+<path class="lead" d="M372 290 L342 290"/><text class="lab" x="376" y="294">cervical spine</text>
+<path class="lead" data-l="tongue" d="M120 330 L150 330 L214 236"/><text class="lab" data-l="tongue" x="20" y="334">base of tongue</text>
+<path class="lead" data-l="trachea" d="M120 430 L222 430"/><text class="lab" data-l="trachea" x="20" y="434">trachea</text>
+</g>
+<!-- tools -->
+<g id="tHFNO" class="tool"><path d="M8 168 C24 150 40 140 62 138" fill="none" stroke="var(--pru)" stroke-width="3.5" stroke-linecap="round"/><circle cx="64" cy="138" r="4" fill="var(--pru)"/><text x="8" y="190" class="lab" style="fill:var(--pru)">HFNO</text></g>
+<g id="tBlade" class="tool"><rect x="6" y="208" width="46" height="34" rx="5" fill="var(--pru)"/><rect x="12" y="213" width="34" height="22" rx="2" fill="#9fd0f5"/><path id="bladeP" d="M50 226 L86 192 C150 170 208 182 238 262" fill="none" stroke="var(--pru)" stroke-width="8" stroke-linecap="round"/></g>
+<g id="tTube" class="tool"><path id="tubeP" d="M40 204 C150 176 222 200 244 300 L242 480" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" opacity=".5"/><circle cx="242" cy="470" r="6" fill="none" stroke="var(--ink)" stroke-width="2" opacity=".5"/></g>
+<g id="tCathG" class="tool"><path id="cathG" d="M40 206 C150 180 220 204 244 326" fill="none" stroke="var(--car)" stroke-width="2.6" stroke-linecap="round"/></g>
+<g id="tCathT" class="tool"><path id="cathT" d="M40 206 C150 180 220 204 244 326 L242 420" fill="none" stroke="var(--car)" stroke-width="2.6" stroke-linecap="round"/></g>
+<g id="tSpray" class="tool drops"><circle class="drop" cx="96" cy="180" r="3"/><circle class="drop" cx="104" cy="172" r="2.2" style="animation-delay:.5s"/><circle class="drop" cx="92" cy="188" r="2.6" style="animation-delay:1s"/><circle class="drop" cx="110" cy="182" r="2" style="animation-delay:1.5s"/><circle class="drop" cx="100" cy="194" r="2.4" style="animation-delay:2s"/></g>
+<g id="tCap" class="tool"><rect x="24" y="460" width="150" height="66" rx="6" fill="var(--plate)" stroke="var(--line)"/><path id="capWave" d="M32 514 L48 514 L52 482 L80 478 L84 514 L100 514 L104 482 L132 478 L136 514 L166 514" fill="none" stroke="var(--car)" stroke-width="2.2" stroke-dasharray="320"/><text x="32" y="476" class="lab">ETCO<tspan font-size="9" dy="2">2</tspan></text></g>
+</svg>
+<figcaption><b>Fig. 1</b> Sagittal section, schematic. Pulsing red marks where the current step acts.</figcaption>
+</figure>
+
+<style>
+.dev{display:inline-flex;border:1px solid #6f97ba;border-radius:999px;overflow:hidden;margin-bottom:22px;max-width:100%}
+.dev button{border:0;background:none;color:#cfdbe7;padding:10px 16px;min-height:44px;font-size:15px}.dev button[aria-pressed=true]{background:#eef3f8;color:var(--deep)}
+.stepn{font-size:15px;color:#a9bdd1}
+.phase{display:flex;gap:6px;margin:8px 0 10px;flex-wrap:wrap}.phase span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid #3c5a78;color:#7f9ab4}
+.phase span.on{color:#0b2a45;border-color:transparent;font-weight:600}
+#sTitle{font-size:clamp(28px,3.4vw,38px);margin:4px 0 18px;max-width:none}
+.blk{margin:0 0 14px;padding:2px 0 2px 16px;border-left:3px solid #6f97ba;color:#e6edf4;max-width:58ch}
+.blk b{display:block;font-size:13px;color:#9fd0f5;font-weight:600;margin-bottom:2px}
+.blk.why{border-color:#9fd0f5}.blk.watch{border-color:#ff6b73}.blk.watch b{color:#ff9aa0}
+.src{font-size:13px;color:#8aa4bd;margin-top:6px}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.ctl button{min-height:46px;padding:0 20px;border:1px solid #6f97ba;background:none;color:#eef3f8;border-radius:999px}
+.ctl button.pri{background:#ff5a63;border-color:#ff5a63;color:#fff;font-weight:600}.ctl button:disabled{opacity:.35}
+.ctl label{display:flex;gap:8px;align-items:center;font-size:15px;color:#cfdbe7}.ctl input{width:20px;height:20px;accent-color:#ff5a63}
+</style>
+<div>
+<div class="dev" role="group" aria-label="Device type"><button id="dCh" aria-pressed="true">Channelled VL</button><button id="dUn" aria-pressed="false">Unchannelled hyperangulated</button></div>
+<div class="stepn" id="sNum"></div>
+<div class="phase" id="sPhase"></div>
+<h2 id="sTitle"></h2>
+<div class="blk"><b>Do</b><div id="sDo"></div></div>
+<div class="blk why"><b>Why</b><div id="sWhy"></div></div>
+<div class="blk watch"><b>Watch for</b><div id="sWatch"></div></div>
+<div class="src" id="sSrc"></div>
+<div class="ctl"><button id="bPrev">Back</button><button id="bNext" class="pri">Next step</button><label><input type="checkbox" id="sDone"> Done</label></div>
+</div>
+</div>
+
+<style>
+.tl{margin-top:36px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.tl button{border:0;background:none;padding:0 0 4px;text-align:left;color:#8aa4bd;font-size:12.5px;line-height:1.25;min-height:44px;display:flex;flex-direction:column;gap:6px}
+.tl button i{display:block;height:6px;border-radius:3px;background:#24445f;transition:background .3s}
+.tl button.done i{background:#6f97ba}.tl button.cur i{background:#ff5a63;height:8px;margin-top:-1px}.tl button.cur{color:#fff;font-weight:600}
+@media(max-width:760px){.tl button span{display:none}}
+.leg{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:#a9bdd1;margin-top:12px}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+</style>
+<div class="tl" id="tl" aria-label="Procedure timeline"></div>
+<div class="leg"><span><i style="background:#c8a2e8"></i>Sedation</span><span><i style="background:#ff7b82"></i>Topicalisation</span><span><i style="background:#7cc4f2"></i>Oxygenation</span><span><i style="background:#e8eef4"></i>Performance</span><span>Arrow keys move between steps</span></div>
+<p class="m" style="margin-top:14px">Sequence from Prof Cyprian Mendonca's teaching; framework from the Difficult Airway Society awake tracheal intubation guideline (2020).</p>
+</div></header>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:48px;align-items:start}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:8px}
+.f label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.f input,.f select,.al input,.al select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);width:100%}
+#gauge{width:100%;max-width:400px;display:block;margin:8px auto 0}
+.gv{font-size:56px;font-weight:700;fill:var(--ink)}.gs{font-size:15px;fill:var(--mute)}
+.verdict{text-align:center;font-weight:600;font-size:18px;margin-top:4px}.verdict+p{text-align:center;margin:4px auto 0}
+.al{display:grid;grid-template-columns:minmax(0,2fr) 82px 92px 54px 40px;gap:8px;align-items:center;margin-bottom:8px;font-size:15px}
+.al .mg{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.al button{border:0;background:none;color:var(--mute);min-height:44px;font-size:22px}
+.al.h{font-size:13px;color:var(--mute)}
+@media(max-width:560px){.al{grid-template-columns:minmax(0,1fr) 72px 80px}.al .mg,.al button,.al.h span:nth-child(n+4){display:none}}
+.add{border:1px dashed var(--mute);background:none;border-radius:999px;min-height:44px;padding:0 18px;margin-top:4px}
+.note{margin-top:22px;padding:14px 16px;background:var(--cart);border-left:3px solid var(--car);font-size:15px}
+</style>
+<section id="dose"><div class="w">
+<h2>Lidocaine: keep the total well inside 9 mg/kg lean body weight</h2>
+<p>The DAS ceiling uses lean body weight, so obese patients reach it much sooner than their actual weight suggests. Enter the patient and the aliquots you plan to give. The defaults follow the technique above.</p>
+<div class="calc" style="margin-top:28px">
+<div>
+<div class="f">
+<label>Sex<select id="cSex"><option value="m">Male</option><option value="f">Female</option></select></label>
+<label>Height (cm)<input id="cH" type="number" inputmode="decimal" value="175" min="120" max="220"></label>
+<label>Weight (kg)<input id="cW" type="number" inputmode="decimal" value="110" min="30" max="300"></label>
+</div>
+<p class="m">Example patient. Lean body weight by the Janmahasatian formula.</p>
+<svg id="gauge" viewBox="0 0 400 240" aria-hidden="true"></svg>
+<div class="verdict" id="cVerdict"></div>
+<p class="m" id="cDetail"></p>
+</div>
+<div>
+<div class="al h"><span>Aliquot</span><span>Strength</span><span>Volume (ml)</span><span class="mg">mg</span><span></span></div>
+<div id="aliq"></div>
+<button class="add" id="cAdd">Add aliquot</button>
+<div class="note">10% spray gives about 10 mg per actuation: enter as 10% with 0.1 ml per puff. Early toxicity: perioral tingling, tinnitus, metallic taste, light-headedness then agitation. Stop and follow the AAGBI local anaesthetic toxicity guideline.</div>
+</div>
+</div>
+</div></section>
+
+<style>
+.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:28px}@media(max-width:860px){.ch{grid-template-columns:minmax(0,1fr)}}
+.q{margin-bottom:18px}.q>span{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px}
+.seg button[aria-pressed=true]{border-color:var(--pru);background:var(--pru);color:var(--bg)}
+#rec{background:var(--deep);color:#eef3f8;padding:26px 28px;border-radius:4px;position:sticky;top:84px}
+#rec .tag{font-size:14px;color:#9fd0f5}#rec.warn .tag{color:#ff9aa0}
+#rec h3{font-size:clamp(24px,2.8vw,32px);margin:6px 0 14px}#rec ul{margin:0;padding-left:20px}#rec li{margin-bottom:10px;color:#dbe5ee;font-size:16px}
+</style>
+<section id="choose" class="alt"><div class="w">
+<h2>Is awake VL the right tool for this airway?</h2>
+<p>A videolaryngoscope sees round one bend; a flexible scope can take any number. Five questions place this patient. A teaching aid, not a substitute for a team decision.</p>
+<div class="ch">
+<div id="qs"></div>
+<div id="rec" aria-live="polite"></div>
+</div>
+</div></section>
+
+<style>
+.tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;margin-top:24px}@media(max-width:860px){.tg{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:16px 0;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+summary::-webkit-details-marker{display:none}summary::after{content:'+';color:var(--car);font-size:24px;line-height:1}details[open] summary::after{content:'−'}
+details>div{padding:0 0 18px}details p{font-size:16px}
+.fails{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:28px 0 8px}@media(max-width:760px){.fails{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fails div{border-top:3px solid var(--car);padding-top:10px;font-size:15px}.fails b{display:block;font-size:40px;line-height:1;color:var(--car)}
+</style>
+<section id="trouble"><div class="w">
+<h2>Most failures are local anaesthesia or the last centimetre</h2>
+<p>Why awake Pentax AWS intubation failed in 5 of 30 patients (Kajekar 2014). Three were rescued with a flexible scope.</p>
+<div class="fails"><div><b>2</b>Grade 2 view, tube would not advance</div><div><b>1</b>Excessive gagging</div><div><b>1</b>Anxious, uncooperative patient</div><div><b>1</b>Trauma patient with neck pain</div></div>
+<div class="tg" id="tg"></div>
+</div></section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:30px 0 40px}@media(max-width:700px){.stats{grid-template-columns:minmax(0,1fr)}}
+.stats div{border-top:1px solid var(--ink);padding-top:12px;font-size:15px}.stats b{display:block;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--pru);margin-bottom:8px;font-weight:700}
+#plot{width:100%;display:block}
+.pl{font-size:13px;fill:var(--mute)}.pn{font-size:14px;fill:var(--ink)}.pv{font-size:13px;font-weight:700}
+.k{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:10px;color:var(--mute)}.k i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+</style>
+<section id="evidence" class="alt"><div class="w">
+<h2>Faster than a flexible scope; success depends on the device and the patient</h2>
+<p>Pooled trials show awake VL is quicker with similar failure rates, but they are small and graded low quality, and the best-designed non-inferiority trial did not show VL to be non-inferior.</p>
+<div class="stats">
+<div><b>−46 s</b>Mean reduction in intubation time with VL vs fibreoptic. 7 trials, 408 patients (Alhomary 2018).</div>
+<div><b>RR 1.01</b>Failure rate VL vs fibreoptic, 95% CI 0.24–4.35. Low-quality evidence (Alhomary 2018).</div>
+<div><b>873</b>Patients in 11 RCTs: VL still faster, no difference in failure or first-pass success (Merola 2024).</div>
+</div>
+<h3>Head-to-head success rates</h3>
+<svg id="plot" role="img" aria-label="Success rates in recent awake VL studies"></svg>
+<div class="k"><span><i style="background:var(--pru)"></i>Videolaryngoscope</span><span><i style="background:var(--mute)"></i>Flexible scope or comparator</span><span><i style="background:var(--car)"></i>Arm that fell short</span></div>
+</div></section>
+
+<style>
+.chal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:36px 48px;margin-top:28px}
+.chal blockquote{margin:0 0 10px;font-style:italic;font-size:22px;line-height:1.3;color:var(--ink)}
+.chal .n{font-size:30px;font-weight:700;color:var(--car);line-height:1.1;margin-bottom:6px}
+.chal p{font-size:15.5px}
+</style>
+<section id="challenge"><div class="w">
+<h2>Claims worth questioning before you teach them</h2>
+<div class="chal" id="chal"></div>
+</div></section>
+
+<style>
+.teach{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:28px}
+.teach div{padding:22px;background:var(--plate);border-radius:4px}.teach svg{width:56px;height:56px;display:block;margin-bottom:12px}
+.teach b{display:block;font-size:19px;margin-bottom:6px}.teach p{font-size:15.5px;margin:0}
+.one{font-size:clamp(22px,3vw,30px);line-height:1.3;max-width:40ch;margin:10px 0 0;font-style:italic}
+</style>
+<section id="teach" class="alt"><div class="w">
+<h2>Teach it in one breath</h2>
+<p class="one">Make the airway numb enough that the patient ignores you, keep them breathing their own oxygen, see the cords on a screen and slide the tube through before anyone goes to sleep.</p>
+<div class="teach">
+<div><svg viewBox="0 0 56 56" fill="none" stroke="var(--pru)" stroke-width="2.2"><rect x="6" y="16" width="44" height="28" rx="4"/><circle cx="28" cy="30" r="8"/><path d="M18 16 L22 10 H34 L38 16"/></svg><b>The reversing camera</b><p>VL is parking with a reversing camera while the engine keeps running. The patient still breathes and guards their own airway; you simply see better.</p></div>
+<div><svg viewBox="0 0 56 56" fill="none" stroke="var(--pru)" stroke-width="2.2"><path d="M8 48 V28 Q8 14 22 14 H48"/><path d="M42 8 L48 14 L42 20"/></svg><b>The one-bend rule</b><p>A videolaryngoscope sees round one bend. A flexible scope is a satnav that can take any turn. Two corners on the route? Pick the satnav.</p></div>
+<div><svg viewBox="0 0 56 56" fill="none" stroke="var(--car)" stroke-width="2.2"><path d="M10 46 L30 26"/><rect x="28" y="12" width="16" height="16" rx="3" transform="rotate(45 36 20)"/><circle cx="12" cy="20" r="2" fill="var(--car)"/><circle cx="20" cy="12" r="1.6" fill="var(--car)"/></svg><b>Spray as you go</b><p>Painting a dark corridor by torchlight: numb only what you can see, advance, look, numb the next bit. Never push into unpainted territory.</p></div>
+<div><svg viewBox="0 0 56 56" fill="none" stroke="var(--pru)" stroke-width="2.2"><circle cx="16" cy="18" r="7"/><path d="M21 23 L40 42 M34 36 L38 32 M38 40 L42 36"/><path d="M8 46 Q18 34 26 46 T44 46" stroke="var(--car)"/></svg><b>Two keys to the door</b><p>The tube is proven by two independent keys: you saw it pass the cords and there is a sustained capnograph trace. Then, and only then, induce.</p></div>
+</div>
+</div></section>
+
+<style>
+.qz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:36px 48px;margin-top:28px}
+.qz fieldset{border:0;padding:0;margin:0}.qz legend{font-weight:600;margin-bottom:10px;font-size:18px}
+.qz button{display:block;width:100%;text-align:left;min-height:46px;padding:9px 14px;margin-bottom:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:15.5px;transition:background .2s}
+.qz button:hover{border-color:var(--pru)}.qz button.ok{border-color:var(--pru);background:var(--tint);font-weight:600}.qz button.no{border-color:var(--car);background:var(--cart)}
+.qz .fb{font-size:15px;color:var(--mute);min-height:1.4em;margin-top:6px}
+</style>
+<section id="quiz"><div class="w">
+<h2>Self-check</h2>
+<div class="qz" id="qz"></div>
+</div></section>
+
+<style>
+#refs{background:var(--deep);color:#cfdbe7}#refs h2{color:#eef3f8}#refs a{color:#9fd0f5}
+#refs ol{padding-left:22px;font-size:14.5px;columns:2 420px;column-gap:48px}#refs li{margin-bottom:10px;break-inside:avoid}
+footer{font-size:13px;color:#8aa4bd;margin-top:28px}
+</style>
+<section id="refs"><div class="w">
+<h2>References</h2>
+<ol>
+<li>Mendonca C. Awake videolaryngoscopy. Teaching presentation: technique sequence, McKenzie and atomiser methods.</li>
+<li>Ahmad I, El-Boghdadly K, Bhagrath R, et al. Difficult Airway Society guidelines for awake tracheal intubation (ATI) in adults. <i>Anaesthesia</i> 2020; 75: 509–28. <a href="https://doi.org/10.1111/anae.14904">doi:10.1111/anae.14904</a></li>
+<li>Alhomary M, Ramadan E, Curran E, Walsh SR. Videolaryngoscopy vs. fibreoptic bronchoscopy for awake tracheal intubation: a systematic review and meta-analysis. <i>Anaesthesia</i> 2018; 73: 1151–61. <a href="https://doi.org/10.1111/anae.14299">doi:10.1111/anae.14299</a></li>
+<li>Merola R, et al. Videolaryngoscopy versus fiberoptic bronchoscopy for awake tracheal intubation: a systematic review and meta-analysis of randomized controlled trials. <i>J Clin Med</i> 2024; 13: 3186. <a href="https://doi.org/10.3390/jcm13113186">doi:10.3390/jcm13113186</a></li>
+<li>Kamga S, et al. Flexible nasal bronchoscopy vs. Airtraq videolaryngoscopy for awake tracheal intubation: a randomised controlled non-inferiority study. <i>Anaesthesia</i> 2023; 78: 963–9. <a href="https://doi.org/10.1111/anae.16042">doi:10.1111/anae.16042</a></li>
+<li>Taboada M, et al. First-attempt awake tracheal intubation success rate using a hyperangulated unchannelled videolaryngoscope vs. a channelled videolaryngoscope. <i>Anaesthesia</i> 2024; 79: 1157–64. <a href="https://doi.org/10.1111/anae.16389">doi:10.1111/anae.16389</a></li>
+<li>Xu J, et al. Comparison of SEEKflex/videolaryngoscopy and fibreoptic bronchoscope for awake tracheal intubation: a randomized clinical trial. <i>BMC Anesthesiol</i> 2025; 25: 360. <a href="https://doi.org/10.1186/s12871-025-03229-1">doi:10.1186/s12871-025-03229-1</a></li>
+<li>Kajekar P, Mendonca C, Danha R, Hillermann C. Awake tracheal intubation using Pentax airway scope in 30 patients: a case series. <i>Indian J Anaesth</i> 2014; 58: 447–51. <a href="https://doi.org/10.4103/0019-5049.138987">doi:10.4103/0019-5049.138987</a></li>
+<li>Markova L, Stopar-Pintaric T, Luzar T, Benedik J, Hodzovic I. A feasibility study of awake videolaryngoscope-assisted intubation in patients with periglottic tumour using the channelled King Vision videolaryngoscope. <i>Anaesthesia</i> 2017. <a href="https://doi.org/10.1111/anae.13734">doi:10.1111/anae.13734</a></li>
+<li>Dutta K, et al. Cervical spine movement during awake orotracheal intubation with fiberoptic scope and McGrath videolaryngoscope in patients undergoing surgery for cervical spine instability. <i>J Neurosurg Anesthesiol</i> 2020; 32: 249–55. <a href="https://doi.org/10.1097/ANA.0000000000000595">doi:10.1097/ANA.0000000000000595</a></li>
+<li>El-Boghdadly K, Desai N, Jones JB, Elghazali S, Ahmad I, Sneyd JR. Sedation for awake tracheal intubation: a systematic review and network meta-analysis. <i>Anaesthesia</i> 2025; 80: 74–84. <a href="https://doi.org/10.1111/anae.16452">doi:10.1111/anae.16452</a></li>
+<li>Cortese G, Steinberg I, Brazzi L, et al. Awake tracheal intubation in the era of videolaryngoscopy: an international survey of 4728 clinicians. <i>Anaesthesia</i> 2026; 81: 1481–8. <a href="https://doi.org/10.1111/anae.70291">doi:10.1111/anae.70291</a></li>
+</ol>
+<footer><a href="index.html#home">York Theatre Sustainability home</a> · <a href="tiva-tutorial.html">TIVA tutorial</a>. For education and departmental teaching. Doses and steps are examples to be adapted to the patient, local policy and the operator's experience.</footer>
+</div></section>
+
+<script src="nav.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+let dev='ch';
+const PH=['Sedation','Topicalisation','Oxygenation','Performance'],PC=['#c8a2e8','#ff7b82','#7cc4f2','#e8eef4'];
+const S=[
+{t:'Plan and brief',s:'Plan',p:[],z:[],tools:[],
+do:'Confirm the indication: anticipated difficult airway with mouth opening over 2.5 cm, cervical spine disease or favourable airway pathology. Run the ATI checklist, agree plan and backup with a second anaesthetist and the ODP. Explain each sensation to the patient in advance.',
+why:'Most ATI complications are preventable with preparation. A briefed patient tolerates more and needs less sedation.',
+watch:'Mouth opening under 2.5 cm or bulky supraglottic pathology: plan a flexible scope from the start.',src:'Mendonca slides 2–3; DAS ATI 2020'},
+{t:'Set up equipment and drugs',s:'Set up',p:[],z:[],tools:['tBlade'],
+do:{ch:'Channelled VL (e.g. Airtraq, King Vision channelled, Pentax AWS) with a tube that fits the channel, lubricated and loaded. Glycopyrrolate (e.g. 200 micrograms IV) given early. Two working suctions. Flexible scope checked and in the room.',un:'Hyperangulated VL (e.g. C-MAC D-blade, GlideScope, McGrath X-blade). Tube on a stylet shaped to the blade curve, or a bougie ready. Glycopyrrolate (e.g. 200 micrograms IV) given early. Two working suctions. Flexible scope checked and in the room.'},
+why:'A dry mucosa lets topical lidocaine reach the mucosa rather than being diluted and swallowed. The backup scope is part of the technique.',
+watch:{ch:'Check the tube actually fits the channel before you start; you cannot swap mid-procedure.',un:'Without a channel the tube must find its own path round the curve, so stylet shape matters more.'},src:'Mendonca slide 10; DAS ATI 2020'},
+{t:'Oxygenate from the start',s:'Oxygen',p:[2],z:['nose'],tools:['tHFNO'],
+do:'Start high-flow nasal oxygen (DAS suggests 30–70 L/min, titrated to tolerance) or nasal cannulae before sedation and keep it running until the tube is confirmed.',
+why:'Sedation and topicalisation both reduce airway tone and drive. Well-oxygenated patients buy you time.',
+watch:'Desaturation during ATI is usually oversedation or obstruction, not technique. Stop the sedation first.',src:'DAS ATI 2020; Mendonca slide 11'},
+{t:'Light sedation, titrated',s:'Sedation',p:[0],z:[],tools:['tHFNO'],
+do:'The slide example uses remifentanil TCI (Ce about 1 ng/ml) with or without propofol TCI (about 1 microgram/ml), titrated to a calm, responsive patient. Ideally a separate person manages sedation.',
+why:'Sedation makes the procedure bearable; it does not replace topical anaesthesia. A 2025 network meta-analysis found no regimen superior for success.',
+watch:'Apnoea, obstruction and loss of cooperation. Adding sedation to stop gagging means the topicalisation is unfinished.',src:'Mendonca slide 11; El-Boghdadly 2025'},
+{t:'Topicalise the oropharynx',s:'Oropharynx',p:[1],z:['palate','pharynx','tongue'],tools:['tHFNO'],
+do:'McKenzie technique: cut the proximal end of a 6 or 8 FG paediatric suction catheter, insert a cannula, remove the needle and attach a syringe; a three-way tap to oxygen tubing gives an oxygen-driven spray. Deliver 4 ml of 4% lidocaine to the soft palate, posterior pharyngeal wall and base of tongue.',
+why:'The gag reflex lives in the oropharynx (glossopharyngeal territory), the first place a blade touches.',
+watch:'Running total: 4 ml of 4% is already 160 mg.',src:'Mendonca slides 12–13, 16'},
+{t:'Inhaled spray to the larynx',s:'Larynx spray',p:[1],z:['epi','glottis'],tools:['tSpray','tHFNO'],
+do:'A further 4 ml of 4% lidocaine by atomiser, 0.5 ml with each breath, timed to inspiration. Droplets are inhaled and settle on the epiglottis, around the cords and partly in the trachea.',
+why:'Synchronising with inspiration carries lidocaine past the tongue base to a larynx you cannot yet see.',
+watch:'Spraying on expiration wastes drug onto the face and drapes.',src:'Mendonca slide 16'},
+{t:'Test before you instrument',s:'Suction test',p:[1],z:['tongue','pharynx'],tools:['tHFNO'],
+do:'Suction the oropharynx. Proceed only if the patient tolerates oropharyngeal suction without gagging.',
+why:'Suction is a cheap rehearsal for the blade. Failing here costs nothing; failing with a blade in costs trust and oxygen.',
+watch:'Gagging: top up topical lidocaine and retest. Do not reach for more sedation.',src:'Mendonca slide 17; DAS ATI 2020'},
+{t:'Insert the scope, find the epiglottis',s:'Insert VL',p:[3],z:['epi'],tools:['tBlade','tHFNO'],
+do:{ch:'Insert midline with minimal force, talking the patient through it. Aim to see the epiglottis with the channel pointing at the glottis.',un:'Insert midline with minimal force, talking the patient through it. Use the screen early and stop as soon as the epiglottis appears.'},
+why:'An awake patient needs a view, not a lift. Less force means less gagging and less sympathetic response.',
+watch:'Too deep gives a great view but leaves the glottis too anterior for the tube: pull back slightly.',src:'Mendonca slide 18'},
+{t:'Spray as you go: epiglottis and glottis',s:'Glottis',p:[1,3],z:['epi','glottis'],tools:['tBlade','tCathG','tHFNO'],
+do:{ch:'Pass the suction catheter through the tube in the channel and deliver 4% lidocaine onto the epiglottis and glottis under direct vision. Pause between aliquots.',un:'Use a long laryngotracheal atomiser (MAD device) under vision, or a catheter through the preloaded tube, to spray the epiglottis and glottis.'},
+why:'You anaesthetise only what you can see, so every aliquot reaches its target. A cough confirms it has landed on the cords.',
+watch:'Keep a running total. Supplementary aliquots add up fast.',src:'Mendonca slides 14–15, 19'},
+{t:'Advance the catheter into the trachea',s:'Trachea',p:[1,3],z:['trachea','glottis'],tools:['tBlade','tCathT','tHFNO'],
+do:'Advance the catheter through the cords into the trachea and deliver tracheal lidocaine. Warn the patient they will cough.',
+why:'Anaesthetises the trachea for the tube and cuff. With a channelled device the catheter also becomes a guide.',
+watch:'A brisk cough is expected. Persisting cough or stridor means more time or more drug is needed.',src:'Mendonca slide 20'},
+{t:'Pass the tube',s:'Tube',p:[3],z:['glottis','trachea'],tools:['tBlade','tTube','tHFNO'],
+do:{ch:'Advance the tube from the channel through the cords using the catheter as a guide. If it catches, rotate the tube anticlockwise and drop the blade slightly.',un:'Steer the styletted tube round the blade into view, then through the cords, withdrawing the stylet as the tip passes. A bougie helps if the tube points anterior.'},
+why:'Placement under direct, real-time vision is the core advantage of awake VL.',
+watch:'Grade 2 view but the tube will not advance: the commonest VL failure. Limit to three attempts plus one by a more experienced operator.',src:'Mendonca slide 3; DAS ATI 2020'},
+{t:'Confirm, then induce',s:'Confirm',p:[3],z:['trachea'],tools:['tTube','tCap','tHFNO'],
+do:'Two-point check: you saw the tube pass the cords and there is a sustained capnograph trace. Only then induce general anaesthesia and inflate the cuff.',
+why:'Inducing before confirmation turns a controlled awake intubation into an unplanned can’t-intubate scenario.',
+watch:'Do not accept a single puff of CO₂. Look for a repeating waveform.',src:'Mendonca slide 21; DAS ATI 2020'}];
+const pick=v=>typeof v==='object'?v[dev]:v;
+let i=0;const done=new Set();
+try{JSON.parse(localStorage.getItem('avl-done')||'[]').forEach(x=>done.add(x))}catch(e){}
+const save=()=>{try{localStorage.setItem('avl-done',JSON.stringify([...done]))}catch(e){}};
+const TOOLS=['tBlade','tTube','tCathG','tCathT','tSpray','tHFNO','tCap'];
+function show(){
+ const s=S[i];
+ $('#sNum').textContent='Step '+(i+1)+' of '+S.length;
+ $('#sPhase').innerHTML=PH.map((p,k)=>s.p.includes(k)?'<span class="on" style="background:'+PC[k]+'">'+p+'</span>':'<span>'+p+'</span>').join('');
+ $('#sTitle').textContent=s.t;$('#sDo').textContent=pick(s.do);$('#sWhy').textContent=pick(s.why);$('#sWatch').textContent=pick(s.watch);$('#sSrc').textContent='Source: '+s.src;
+ document.querySelectorAll('.zone').forEach(z=>z.classList.toggle('on',s.z.includes(z.dataset.z)));
+ document.querySelectorAll('[data-l]').forEach(z=>z.classList.toggle('on',s.z.includes(z.dataset.l)));
+ TOOLS.forEach(t=>$('#'+t).classList.toggle('on',s.tools.includes(t)));
+ $('#capWave').classList.toggle('on',s.tools.includes('tCap'));
+ $('#sDone').checked=done.has(i);$('#bPrev').disabled=i===0;$('#bNext').textContent=i===S.length-1?'Start again':'Next step';
+ $('#tl').innerHTML=S.map((x,k)=>'<button aria-label="Step '+(k+1)+': '+x.t+'" class="'+(k===i?'cur ':'')+(done.has(k)?'done':'')+'" data-k="'+k+'"><i'+(x.p.length&&k!==i?' style="background:'+PC[x.p[0]]+(done.has(k)?'':'55')+'"':'')+'></i><span>'+x.s+'</span></button>').join('');
+}
+$('#bPrev').onclick=()=>{if(i>0){i--;show()}};
+$('#bNext').onclick=()=>{done.add(i);save();i=(i+1)%S.length;show()};
+$('#sDone').onchange=e=>{e.target.checked?done.add(i):done.delete(i);save();show()};
+$('#tl').onclick=e=>{const b=e.target.closest('button');if(b){i=+b.dataset.k;show()}};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowRight'){i=Math.min(S.length-1,i+1);show()}if(e.key==='ArrowLeft'){i=Math.max(0,i-1);show()}});
+const setDev=d=>{dev=d;$('#dCh').setAttribute('aria-pressed',d==='ch');$('#dUn').setAttribute('aria-pressed',d==='un');
+ $('#bladeP').setAttribute('d',d==='un'?'M50 226 L84 196 C130 160 214 164 238 262':'M50 226 L86 192 C150 170 208 182 238 262');
+ $('#tubeP').setAttribute('d',d==='un'?'M40 204 C146 160 228 184 244 300 L242 480':'M40 204 C150 176 222 200 244 300 L242 480');
+ show()};
+$('#dCh').onclick=()=>setDev('ch');$('#dUn').onclick=()=>setDev('un');
+show();
+
+/* lidocaine */
+let A=[{n:'Oropharynx (McKenzie)',c:4,v:4},{n:'Inhaled atomiser spray',c:4,v:4},{n:'Epiglottis and glottis via catheter',c:4,v:2},{n:'Trachea via catheter',c:4,v:2}];
+try{const s=JSON.parse(localStorage.getItem('avl-aliq'));if(Array.isArray(s)&&s.length)A=s}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function drawA(){
+ $('#aliq').innerHTML=A.map((a,k)=>'<div class="al"><input aria-label="Aliquot name" data-k="'+k+'" data-f="n" value="'+esc(a.n)+'"><select aria-label="Strength" data-k="'+k+'" data-f="c">'+[1,2,4,10].map(c=>'<option value="'+c+'"'+(a.c==c?' selected':'')+'>'+c+'%</option>').join('')+'</select><input aria-label="Volume ml" type="number" inputmode="decimal" step="0.1" min="0" data-k="'+k+'" data-f="v" value="'+a.v+'"><span class="mg">'+Math.round(a.c*10*a.v)+'</span><button aria-label="Remove" data-x="'+k+'">×</button></div>').join('');
+ calc()}
+const arc=(cx,cy,r,a0,a1)=>{const p=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const [x0,y0]=p(a0),[x1,y1]=p(a1);return 'M'+x0+' '+y0+' A'+r+' '+r+' 0 '+(a1-a0>Math.PI?1:0)+' 1 '+x1+' '+y1};
+function calc(){
+ const h=+$('#cH').value/100,w=+$('#cW').value,m=$('#cSex').value==='m',g=$('#gauge');
+ if(!(h>0&&w>0)){g.innerHTML='';return}
+ const bmi=w/(h*h),lbw=m?9270*w/(6680+216*bmi):9270*w/(8780+244*bmi),max=9*lbw;
+ const tot=A.reduce((s,a)=>s+a.c*10*(+a.v||0),0),pc=tot/max;
+ const a0=Math.PI,span=Math.PI,end=a0+span*Math.min(pc,1.0001);
+ const col=pc>1?'var(--car)':pc>.75?'#d9822b':'var(--pru)';
+ g.innerHTML='<path d="'+arc(200,200,160,a0,2*Math.PI-.0001)+'" stroke="var(--line)" stroke-width="26" fill="none"/>'+
+  '<path d="'+arc(200,200,160,a0+span*.75,2*Math.PI-.0001)+'" stroke="var(--cart)" stroke-width="26" fill="none"/>'+
+  (pc>0?'<path d="'+arc(200,200,160,a0,Math.max(a0+.01,end))+'" stroke="'+col+'" stroke-width="26" fill="none" stroke-linecap="butt"/>':'')+
+  '<text x="200" y="168" text-anchor="middle" class="gv">'+Math.round(tot)+'</text><text x="200" y="194" text-anchor="middle" class="gs">of '+Math.round(max)+' mg ceiling</text>'+
+  '<text x="40" y="226" text-anchor="middle" class="gs">0</text><text x="360" y="226" text-anchor="middle" class="gs">9 mg/kg</text>';
+ $('#cVerdict').textContent=Math.round(pc*100)+'% of the ceiling'+(pc>1?': over the limit':pc>.75?': little room for top-ups':': room for top-ups');
+ $('#cVerdict').style.color=pc>1?'var(--car)':'';
+ $('#cDetail').textContent='Lean body weight '+lbw.toFixed(0)+' kg (BMI '+bmi.toFixed(0)+'). By actual weight the ceiling would wrongly read '+Math.round(9*w)+' mg.';
+ try{localStorage.setItem('avl-aliq',JSON.stringify(A))}catch(e){}
+}
+$('#aliq').oninput=e=>{const k=e.target.dataset.k,f=e.target.dataset.f;if(k==null)return;A[k][f]=f==='n'?e.target.value:+e.target.value;if(f!=='n')e.target.closest('.al').querySelector('.mg').textContent=Math.round(A[k].c*10*A[k].v);calc()};
+$('#aliq').onclick=e=>{const x=e.target.dataset.x;if(x!=null){A.splice(+x,1);drawA()}};
+$('#cAdd').onclick=()=>{A.push({n:'Top-up',c:4,v:1});drawA()};
+['#cH','#cW','#cSex'].forEach(s=>$(s).addEventListener('input',calc));
+drawA();
+
+/* chooser */
+const Q=[
+{id:'mo',q:'Mouth opening',o:[['ok','2.5 cm or more'],['no','Under 2.5 cm']]},
+{id:'path',q:'Airway pathology',o:[['none','None or not obstructing'],['glot','Glottic or subglottic lesion'],['supra','Bulky supraglottic or tongue-base mass'],['blood','Blood or friable tissue likely']]},
+{id:'cs',q:'Cervical spine',o:[['n','Normal, or stiff but stable'],['u','Unstable upper cervical spine']]},
+{id:'co',q:'Patient cooperation',o:[['y','Can cooperate'],['n','Cannot cooperate']]},
+{id:'st',q:'Stridor or critical narrowing',o:[['n','No'],['y','Yes']]}];
+const ans={mo:'ok',path:'none',cs:'n',co:'y',st:'n'};
+$('#qs').innerHTML=Q.map(x=>'<div class="q"><span>'+x.q+'</span><div class="seg" data-q="'+x.id+'">'+x.o.map(o=>'<button data-v="'+o[0]+'" aria-pressed="'+(ans[x.id]===o[0])+'">'+o[1]+'</button>').join('')+'</div></div>').join('');
+$('#qs').onclick=e=>{const v=e.target.dataset.v;if(!v)return;const g=e.target.parentNode;ans[g.dataset.q]=v;g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===e.target));rec()};
+function rec(){
+ let h,w=false,L=[];
+ if(ans.st==='y'){h='Senior ENT and anaesthetic plan first';w=true;L.push('Critical narrowing risks total obstruction with topicalisation or instrumentation. Discuss awake tracheostomy or front-of-neck access under local anaesthesia as plan A.')}
+ if(ans.co==='n'){h=h||'Awake technique unlikely to succeed';w=true;L.push('Cooperation is the foundation of ATI. Reconsider the strategy rather than deepening sedation to compensate.')}
+ if(ans.mo==='no'){h=h||'Flexible scope, probably nasal';w=true;L.push('Below 2.5 cm a VL blade and tube rarely fit. A nasal flexible scope avoids the problem entirely.')}
+ if(ans.path==='supra'){h=h||'Flexible scope, or VL with a scope through the tube';w=true;L.push('A bulky mass at the tongue base or supraglottis creates the second corner a VL cannot see round. A combined technique uses the VL to make space and the scope to steer.')}
+ if(ans.cs==='u'){h=h||'Flexible scope preferred if skills allow';L.push('In unstable upper cervical spine, awake McGrath VL moved C1/C2 about 8° vs 1.5° with a flexible scope (Dutta 2020), though no new deficits occurred. VL with manual in-line stabilisation is reasonable if scope skills are limited.')}
+ if(ans.path==='glot')L.push('Periglottic tumours: awake channelled King Vision intubation succeeded in 23 of 25 patients; both failures were inadequate local anaesthesia (Markova 2017). Choose a smaller tube.');
+ if(ans.path==='blood')L.push('Blood obscures a flexible scope tip more than a VL camera with its wider field and room for suction: a point in favour of VL.');
+ h=h||'Awake VL is a reasonable first choice';
+ if(!w)L.unshift('Oral route, adequate mouth opening and no second corner: the situation the technique suits best. Keep a flexible scope ready.');
+ const r=$('#rec');r.className=w?'warn':'';r.innerHTML='<div class="tag">'+(w?'Think again':'Suggested approach')+'</div><h3>'+h+'</h3><ul>'+L.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+}
+rec();
+
+/* troubleshooting */
+const T=[
+['Gagging or coughing on the blade','Topicalisation is inadequate. Withdraw, top up the oropharynx and retest with suction before reinserting. Do not chase it with sedation. Track the lidocaine total as you top up.'],
+['Good view, tube will not advance','You can see round the bend but the tube cannot follow. Withdraw the blade slightly so the larynx drops posteriorly. Rotate the tube 90° anticlockwise to clear the right arytenoid. Use the catheter or a bougie as a guide. Downsize the tube. Pass a flexible scope through the tube and steer under VL vision.'],
+['Anxious or uncooperative patient','Stop and re-explain. Small sedation increments only. If cooperation cannot be restored, abandon and re-plan rather than persist.'],
+['Neck pain or limited positioning','Trauma or cervical pathology may stop the patient tolerating blade pressure. A flexible scope needs no lift.'],
+['Falling saturation','Check high-flow oxygen is still on and the airway open. Stop or reduce sedation. Encourage deep breaths. Pause instrumentation.'],
+['Oversedation','Apnoea, obstruction or loss of response. Stop the infusion, support the airway and reassess whether ATI is still possible. Sedation is an adjunct, not a substitute for local anaesthesia.'],
+['Attempts mounting up','Stop after three attempts plus one by a more experienced operator (DAS ATI 2020). Options include postponing, a different awake technique, awake front-of-neck access or general anaesthesia if judged safe.'],
+['Signs of lidocaine toxicity','Perioral tingling, tinnitus, metallic taste, agitation, seizures or arrhythmia. Stop lidocaine, call for help and follow the AAGBI local anaesthetic toxicity guideline including lipid emulsion.']];
+$('#tg').innerHTML=T.map(t=>'<details><summary>'+t[0]+'</summary><div><p>'+t[1]+'</p></div></details>').join('');
+
+/* dumbbell plot */
+const P=[
+{n:'Kamga 2023',d:'RCT, n = 78, overall success',a:['Airtraq',82,'low'],b:['Nasal scope',97,'cmp']},
+{n:'Taboada 2024',d:'RCT, n = 90, first attempt',a:['D-blade',84,'vl'],b:['Airtraq',62,'low']},
+{n:'Xu 2025',d:'RCT, n = 148, first attempt',a:['SEEKflex + VL',93,'vl'],b:['Flexible scope',80,'cmp']},
+{n:'Markova 2017',d:'Series, n = 25, King Vision',a:['',92,'vl']},
+{n:'Kajekar 2014',d:'Series, n = 30, Pentax AWS',a:['',83,'vl']}];
+const plot=$('#plot');
+function drawPlot(){
+ const W=plot.clientWidth||700,narrow=W<560,L=narrow?10:190,R=W-(narrow?96:130),rh=narrow?66:52,top=26,H=top+P.length*rh+30;
+ plot.setAttribute('viewBox','0 0 '+W+' '+H);plot.setAttribute('height',H);
+ const x=v=>L+(v-50)/50*(R-L),col={vl:'var(--pru)',cmp:'var(--mute)',low:'var(--car)'};
+ let s='';
+ [50,60,70,80,90,100].forEach(v=>{s+='<line x1="'+x(v)+'" x2="'+x(v)+'" y1="'+(top-8)+'" y2="'+(H-26)+'" stroke="var(--line)"/><text class="pl" x="'+x(v)+'" y="'+(H-8)+'" text-anchor="middle">'+v+'%</text>'});
+ P.forEach((p,k)=>{const y=top+k*rh+(narrow?36:rh/2);
+  s+=narrow?'<text class="pn" x="'+L+'" y="'+(y-22)+'">'+p.n+' <tspan class="pl">'+p.d+'</tspan></text>':'<text class="pn" x="0" y="'+(y-2)+'">'+p.n+'</text><text class="pl" x="0" y="'+(y+14)+'">'+p.d+'</text>';
+  if(p.b)s+='<line x1="'+x(p.a[1])+'" x2="'+x(p.b[1])+'" y1="'+y+'" y2="'+y+'" stroke="var(--mute)" stroke-width="2" opacity=".5"/>';
+  [p.a,p.b].filter(Boolean).forEach((d,j)=>{const other=j?p.a:p.b,right=!other||d[1]>=other[1];
+   s+='<circle cx="'+x(d[1])+'" cy="'+y+'" r="8" fill="'+col[d[2]]+'"/><text class="pv" x="'+(x(d[1])+(right?13:-13))+'" y="'+(y+4)+'" text-anchor="'+(right?'start':'end')+'" fill="'+col[d[2]]+'">'+d[1]+'%'+(d[0]?' <tspan class="pl" font-weight="400">'+d[0]+'</tspan>':'')+'</text>'})});
+ plot.innerHTML=s}
+const ro=new ResizeObserver(drawPlot);ro.observe(plot);
+
+/* challenges */
+const C=[
+['VL is as good as a flexible scope','82% vs 97%','True on pooled failure rates, but the meta-analyses rest on small trials graded low quality. The best-designed non-inferiority trial (Kamga 2023) found Airtraq 82% vs nasal flexible scope 97%.'],
+['VL is ideal for cervical spine disease','8° vs 1.5°','VL moves the neck less than direct laryngoscopy, but in unstable upper cervical spine a McGrath moved C1/C2 more than a flexible scope (Dutta 2020). The indication holds for stiff necks; for instability the scope has the edge.'],
+['Any videolaryngoscope will do','84% vs 62%','First-pass success with a hyperangulated D-blade vs a channelled Airtraq (Taboada 2024); overall success was similar. Channels guide the tube but also constrain it.'],
+['The right sedative makes ATI work','48 trials','No sedation regimen was superior for success in a 2025 network meta-analysis. Topicalisation, oxygenation and performance matter more.'],
+['VL will make ATI more common','41%','In a 2026 survey of 4728 clinicians, 41% perceived ATI use had fallen since VL spread. Awake VL may be the route back into ATI, or the route out of flexible scope competence.']];
+$('#chal').innerHTML=C.map(c=>'<div><blockquote>“'+c[0]+'”</blockquote><div class="n">'+c[1]+'</div><p>'+c[2]+'</p></div>').join('');
+
+/* quiz */
+const Z=[
+{q:'What is the DAS ceiling for topical lidocaine during ATI?',o:['4.5 mg/kg actual body weight','7 mg/kg ideal body weight','9 mg/kg lean body weight','No ceiling for topical use'],a:2,f:'9 mg/kg lean body weight. Dosing by actual weight overdoses obese patients.'},
+{q:'The patient gags when the oropharynx is suctioned. Next step?',o:['Increase remifentanil','Insert the VL gently and proceed','Top up oropharyngeal lidocaine and retest','Abandon ATI'],a:2,f:'The suction test is the rehearsal. Failing it means topicalisation is unfinished.'},
+{q:'Grade 2 view on a channelled VL; the tube keeps hitting the arytenoid. Which helps most?',o:['More force on the tube','Lift harder with the blade','Withdraw slightly, rotate the tube anticlockwise, use the catheter as a guide','Change to a larger tube'],a:2,f:'Pulling back drops the larynx into line with the channel; rotation clears the right arytenoid.'},
+{q:'When should general anaesthesia be induced?',o:['When the tube is seen near the cords','After a single CO₂ reading','After the tube is seen through the cords and a sustained capnograph trace','After cuff inflation alone'],a:2,f:'Two independent checks before the patient loses their own airway.'}];
+$('#qz').innerHTML=Z.map((z,k)=>'<fieldset data-k="'+k+'"><legend>'+z.q+'</legend>'+z.o.map((o,j)=>'<button data-j="'+j+'">'+o+'</button>').join('')+'<div class="fb" aria-live="polite"></div></fieldset>').join('');
+$('#qz').onclick=e=>{const j=e.target.dataset.j;if(j==null)return;const f=e.target.closest('fieldset'),z=Z[f.dataset.k];
+ f.querySelectorAll('button').forEach((b,n)=>b.className=n==z.a?'ok':(n==j?'no':''));f.querySelector('.fb').textContent=(j==z.a?'Correct. ':'Not quite. ')+z.f};
+}
+</script>
+</body>
+</html>
