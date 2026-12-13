@@ -2303,6 +2303,45 @@ var EVIDENCE = {
      "flags": [
         "regional"
      ]
+  },
+  {
+   "id": "a63",
+   "title": "Quantifying the trifluoroacetic acid burden of a hospital group",
+   "authors": "Reynard JT, Baxter I",
+   "source": "Anaesthesia",
+   "year": 2026,
+   "type": "Study",
+   "theme": "Anaesthetic gases",
+   "design": "Science letter: estimate from 2025 pharmacy dispensing and estates refrigerant top-up records at one large UK NHS Trust (Newcastle)",
+   "doi": "10.1111/anae.70504",
+   "url": null,
+   "headline": "About 95% of the trifluoroacetic acid (TFA) a large UK hospital group would form came from volatile anaesthetics, so using and releasing less gas is the most effective way to cut it.",
+   "key_numbers": [
+    {
+     "value": "874 kg",
+     "label": "TFA estimated to form from the Trust's 2025 use: 832 kg (95%) anaesthetics, 32 kg (4%) inhalers, 10 kg (1%) air conditioning"
+    },
+    {
+     "value": "358–424 kg",
+     "label": "less TFA a year if capture at 43% efficiency were applied to all volatile anaesthetic (208 kg at 25% efficiency)"
+    },
+    {
+     "value": "1352 kg",
+     "label": "sevoflurane used in 2025, plus 104 kg isoflurane"
+    }
+   ],
+   "key_learning": [
+    "TFA is highly persistent and mobile, and the European Chemicals Agency's risk committee has recommended classifying it as toxic to reproduction.",
+    "Globally, volatile anaesthetics form 0.7 to 1.0 kilotonnes of TFA a year, 3–5% of the 21.8 kilotonnes formed from all sources in 2022; in this hospital group they dominated instead.",
+    "Isoflurane alone would form 61 kg at its upper-limit yield, about the same as refrigerants and inhalers combined.",
+    "Air-conditioning refrigerant is largely contained (152 kg top-up, 64% of the 237 kg installed charge), whereas almost all volatile anaesthetic is vented after one pass through the patient.",
+    "Even a 10-fold increase in refrigerant losses would leave anaesthetics contributing 86% of the total (832/964 kg).",
+    "The authors say their data strengthen the case for evaluating anaesthetic capture devices, which are not used in their hospital."
+   ],
+   "why_it_matters": "It moves the argument beyond carbon: for a hospital like ours, the quickest way to reduce a persistent 'forever chemical' load is to use less volatile anaesthetic, which fits low flows, TIVA and regional techniques.",
+   "try_this": "Use this alongside the carbon figures when making the case for low flows and TIVA: less gas used means less TFA formed.",
+   "caveats": "Estimates rely on dispensing and top-up records, not measured emissions, and on yields that remain uncertain (the sevoflurane yield is known only as an upper limit). Fluoropolymers were not included. One Trust with chilled-water theatre cooling, so results may differ elsewhere. A two-page science letter; we read the full text.",
+   "flags": []
   }
  ]
 };
