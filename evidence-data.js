@@ -2342,6 +2342,83 @@ var EVIDENCE = {
    "try_this": "Use this alongside the carbon figures when making the case for low flows and TIVA: less gas used means less TFA formed.",
    "caveats": "Estimates rely on dispensing and top-up records, not measured emissions, and on yields that remain uncertain (the sevoflurane yield is known only as an upper limit). Fluoropolymers were not included. One Trust with chilled-water theatre cooling, so results may differ elsewhere. A two-page science letter; we read the full text.",
    "flags": []
+  },
+  {
+   "id": "a64",
+   "title": "The financial and environmental cost of anaesthetic emergency drugs: comparing ampoules with prefilled syringes",
+   "authors": "Parkinson EA, Plews E, Hewavitharane C, Catchpole G, Nunoo RA, Arora H, Chapman C",
+   "source": "Cureus",
+   "year": 2026,
+   "type": "QI project",
+   "theme": "Theatre practice & waste",
+   "design": "Two-cycle prospective quality improvement study in nine non-obstetric theatres (about 12,000 cases a year) at one East Kent hospital; paper proforma, February 2024 and February 2025, scaled to a year",
+   "doi": "10.7759/cureus.105373",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13088202/",
+   "headline": "Moving emergency drugs from ampoules to mostly prefilled syringes cut wasted drug by 91% and the yearly bill for metaraminol, ephedrine and atropine by about a third.",
+   "key_numbers": [
+    {
+     "value": "31.6%",
+     "label": "cheaper overall at local prices: about £44,400 to £30,300 a year (about £1,560 per theatre); 51% at national tariff prices"
+    },
+    {
+     "value": "48% to 9%",
+     "label": "of drawn-up emergency drugs wasted (100 of 208, then 15 of 159)"
+    },
+    {
+     "value": "91%",
+     "label": "less carbon (3,372 to 294 kg CO2e a year) and 93% less waste (196.8 to 13.8 kg)"
+    }
+   ],
+   "key_learning": [
+    "The saving came from waste. A prefilled syringe can cost more than an ampoule, but it is only opened when needed.",
+    "The first-cycle model predicted a 22% saving (about £9,900 a year); the measured saving was larger.",
+    "Waste in the first cycle was mostly plastic (78 kg) and drug solution (54 kg), plus paper and glass.",
+    "Excluding the ampoules still in use, the saving was 29.1%, so the result does not depend on a complete swap.",
+    "Staff recorded their own waste, so the first step for any other hospital is to count its own."
+   ],
+   "why_it_matters": "It is the clearest cost case we have for the medicines project: our theatres stock emergency drugs as ampoules only, so we could audit our own waste and price the swap.",
+   "try_this": "Restart the drug waste audit for emergency drugs only, then ask pharmacy to price ampoules against prefilled syringes using the Kent method.",
+   "caveats": "One hospital, one month per cycle, self-reported, no statistical tests and no adjustment for case mix. Carbon uses NHS conversion factors and excludes manufacturing. Glycopyrronium practice also changed, which confounds the cost comparison. Medication errors were not measured. We read the full text.",
+   "flags": []
+  },
+  {
+   "id": "a65",
+   "title": "Sustainable anaesthesia: how to make a difference",
+   "authors": "Brooks L, Fang L, Slingo ME, Southall PJ",
+   "source": "British Journal of Hospital Medicine",
+   "year": 2026,
+   "type": "Review",
+   "theme": "Theatre practice & waste",
+   "design": "Narrative review and position article from the Royal College of Anaesthetists Environmental Advisory Group, with six UK and international case studies",
+   "doi": "10.31083/BJHM52083",
+   "url": "https://ora.ox.ac.uk/objects/uuid:3d2dae2e-3a56-4c1e-a204-3a51c3c0cce1/files/r6108vf23f",
+   "headline": "Six hospital case studies show sustainable anaesthesia often saves money as well as carbon: prefilled syringes, small nitrous oxide cylinders, CoolSticks and switching equipment off.",
+   "key_numbers": [
+    {
+     "value": "£9,907",
+     "label": "a year projected saving from prefilled emergency syringes at one nine-theatre site (9,655 ampoules prepared and unused, £22,628)"
+    },
+    {
+     "value": "£12,000 to £2,500",
+     "label": "yearly nitrous oxide cost at King's College Hospital after four manifolds were replaced by portable cylinders (emissions down 55%)"
+    },
+    {
+     "value": "£26,000+",
+     "label": "a year estimated saving from switching off idle theatre equipment for 13 hours overnight (190,212 kWh, Swansea Bay)"
+    }
+   ],
+   "key_learning": [
+    "Use less healthcare, only when necessary, and practise more efficiently: carbon is the priority metric.",
+    "Phase out pipeline nitrous oxide, use low fresh gas flows, avoid desflurane, and open only what you need.",
+    "Quit support before surgery works: 25% versus 8% still quit at one year in an Ontario trial.",
+    "Reusable CoolStick replacing ethyl chloride in arthroplasty was reported to save £10,621 and 6,241 kg CO2e a year.",
+    "Barriers: upfront cost, departmental budgets, confidence, space and multiple waste streams. Ring-fence savings for reinvestment.",
+    "Ask suppliers for transparent life-cycle and cost analyses, and build carbon literacy to spot greenwashing."
+   ],
+   "why_it_matters": "A single, citable source from the College's own group that backs the cost-saving argument for several of our projects, including prefilled syringes, CoolStick and nitrous oxide.",
+   "try_this": "Use the Sustainable Quality Improvement 'triple bottom line' (patient, financial, environmental) when you present any of our projects.",
+   "caveats": "A narrative review with no systematic search. The case-study figures come from other reports and were not independently checked. The prefilled syringe figures are the first-cycle projection; the later measured result is in the Parkinson study. We read the full text.",
+   "flags": []
   }
  ]
 };

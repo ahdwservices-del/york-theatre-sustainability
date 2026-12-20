@@ -28,6 +28,11 @@ window.PROJECTS = [
    doit: "Tell us what would make it easy to use, or what would put you off.",
    roles: ["anaes", "odp"], acts: [1, 2],
    links: [["Tell us", "feedback.html"]]},
+  {id: "prefilled", name: "Prefilled syringes", page: "prefilled-syringes.html", state: "Proposed project",
+   blurb: "Emergency drugs drawn up and never used are thrown away. One hospital swapped to prefilled syringes and cut its drug bill by about a third.",
+   doit: "Tell us what would make prefilled emergency syringes work for you.",
+   roles: ["anaes", "odp"], acts: [],
+   links: [["Tell us", "feedback.html"]]},
   {id: "obstiva", name: "Obstetric TIVA readiness", page: "obstetric-tiva.html", state: "Resident project",
    blurb: "Could we give TIVA for a category 1 caesarean right now? A ready-made audit a resident can pick up: check, fix, re-check.",
    doit: "Take the readiness check into an obstetric theatre, or pick the project up as your QI.",
@@ -77,6 +82,7 @@ window.CHANGES = [
   {when: "November 2026", what: "Drug waste audit (coming soon)", detail: "On hold for now. It will let us count syringes drawn up but not used.", project: "medicines", done: false},
   {when: "November 2026", what: "Low flow results shared", detail: "Machine data from York, Scarborough and Bridlington, with three things to change.", project: "gases", done: true},
   {when: "November 2026", what: "Entonox manifolds added to the roadmap", detail: "Next step: measure how much is lost compared with how much is used.", project: "gases", done: false},
+  {when: "December 2026", what: "Prefilled syringes proposed", detail: "A Kent hospital cut emergency drug waste by 91% and its drug bill by about a third. Next step: count our own waste. Not yet agreed.", project: "prefilled", done: false},
   {when: "December 2026", what: "CoolStick pilot proposed", detail: "A one month trial of reusable cold sticks instead of ethyl chloride spray at Bridlington. Not yet approved.", project: "coolstick", done: false},
   {when: "December 2026", what: "Obstetric TIVA readiness audit added", detail: "A step-by-step project page for residents: readiness check, 12-week plan and staff survey.", project: "obstiva", done: true}
 ];
