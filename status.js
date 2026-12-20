@@ -31,7 +31,7 @@ window.PROJECTS = [
   {id: "prefilled", name: "Prefilled syringes", page: "prefilled-syringes.html", state: "Proposed project",
    blurb: "Emergency drugs drawn up and never used are thrown away. One hospital swapped to prefilled syringes and cut its drug bill by about a third.",
    doit: "Tell us what would make prefilled emergency syringes work for you.",
-   roles: ["anaes", "odp"], acts: [],
+   roles: ["anaes", "odp"], acts: [43],
    links: [["Tell us", "feedback.html"]]},
   {id: "obstiva", name: "Obstetric TIVA readiness", page: "obstetric-tiva.html", state: "Resident project",
    blurb: "Could we give TIVA for a category 1 caesarean right now? A ready-made audit a resident can pick up: check, fix, re-check.",
