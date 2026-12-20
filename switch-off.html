@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%230f4c4a%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%235fd0c5%27/%3E%3C/svg%3E">
+<title>Switch it off · York Theatre Sustainability</title>
+<meta name="description" content="Computers, anaesthetic machines and scavenging pumps left on overnight. What switching them off could save, and a printable poster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Shared look: scrub-teal masthead, wide working column (matches the other pages). */
+:root{
+  --bg:#f1f5f4; --surface:#ffffff; --ink:#10302f; --muted:#51696a; --line:#d3dedc;
+  --accent:#0b6e69; --accent-ink:#ffffff; --accent-soft:#dcefec; --hero:#0c3f3d; --hero-ink:#eef7f5;
+  --warn:#9a3412; --warn-soft:#fdeee4; --done:#15803d; --done-soft:#dcfce7; --gold:#ffd166;
+  --display:"Bricolage Grotesque","Public Sans",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c1a1a; --surface:#132524; --ink:#e6f1ef; --muted:#9db5b3; --line:#27403e;
+    --accent:#5fd0c5; --accent-ink:#062a28; --accent-soft:#173836; --hero:#0a2e2c; --hero-ink:#eef7f5;
+    --warn:#fdba8c; --warn-soft:#3a2416; --done:#86efac; --done-soft:#14321f; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0;max-width:65ch}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+header.top{background:var(--hero);color:var(--hero-ink);position:sticky;top:0;z-index:5}
+.topbar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px 20px;max-width:1120px;margin:0 auto}
+.brand{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--hero-ink);text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
+.brand i{width:14px;height:14px;border-radius:50%;background:#5fd0c5;display:inline-block}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--hero-ink);text-decoration:none;padding:7px 12px;border-radius:999px;font-size:.92rem;font-weight:500;opacity:.85}
+nav a:hover{opacity:1;background:rgba(255,255,255,.1)}
+nav a[aria-current="page"]{background:#5fd0c5;color:#062a28;opacity:1;font-weight:600}
+main{padding-bottom:72px}
+.pagehead{padding:40px 0 8px}
+.pagehead p{color:var(--muted);margin-top:10px;font-size:1.1rem}
+section.block{padding:36px 0 0}
+section.block>h2{margin-bottom:6px}
+section.block>.lead{color:var(--muted);margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 1rem var(--body);padding:11px 18px;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none}
+.btn.solid{background:var(--accent);color:var(--accent-ink)}
+.btn.line{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill.soon{background:var(--warn-soft);color:var(--warn)}
+.pill.done{background:var(--done-soft);color:var(--done)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.85rem;margin-top:24px}
+@media (max-width:820px){header.top{position:static}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* coolstick page */
+.hero2{padding:40px 0 8px}
+.hero2 p.lead{color:var(--muted);margin-top:12px;font-size:1.1rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:14px}
+.card2{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px}
+.card2 small{color:var(--muted);font-size:.8rem}
+.card2 .tag{align-self:flex-start}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px;max-width:720px}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}
+.steps b{display:block}
+.notice{background:var(--warn-soft);border-radius:var(--r);padding:14px 18px;margin-top:16px;max-width:720px}
+table.est{border-collapse:collapse;margin-top:14px;width:100%;max-width:720px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+table.est th,table.est td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.95rem}
+table.est th{background:var(--accent-soft);color:var(--ink)}
+.refs{font-size:.85rem;color:var(--muted);margin-top:14px;max-width:none;padding-left:20px}
+.refs li{margin-bottom:6px}
+.poster{margin:16px 0 0;max-width:520px}
+.poster img{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r)}
+.poster figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
+.more{background:var(--accent-soft);border-radius:var(--r);padding:20px 24px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:36px}
+
+.saving{background:var(--hero);color:var(--hero-ink);border-radius:var(--r);padding:26px 28px;margin-top:22px}
+.saving h2{color:var(--hero-ink)}
+.saving .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.saving .big div{background:rgba(255,255,255,.08);border-radius:8px;padding:14px 16px}
+.saving .big b{display:block;font-family:var(--display);font-size:2rem;line-height:1.05;color:#ffd166}
+.saving .big span{font-size:.92rem;opacity:.92}
+.saving p.foot{margin-top:14px;font-size:.88rem;opacity:.85;max-width:70ch}
+table.est td.n,table.est th.n{text-align:right;font-variant-numeric:tabular-nums}
+table.est tr.hl td{font-weight:700;background:var(--accent-soft)}
+</style>
+<link rel="stylesheet" href="nav.css">
+</head>
+<body>
+<header class="top">
+  <div class="topbar">
+    <a class="brand" href="index.html#home"><i></i>York Theatre Sustainability</a>
+    <nav aria-label="Main" class="gnav">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navlist"><i aria-hidden="true"></i> Menu</button>
+      <ul class="nav-list" id="navlist">
+        <li><a href="index.html#home">Home</a></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Projects</button><ul class="sub">
+          <li><a href="projects.html">All projects</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="index.html#low-flow">Low flow results</a></li>
+        </ul></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Tools</button><ul class="sub">
+          <li><a href="index.html#waste-finder">Which bin?</a></li>
+          <li><a href="quiz.html">Bin quiz</a></li>
+        </ul></li>
+        <li class="grp"><button type="button" class="grp-btn" aria-expanded="false">Learn</button><ul class="sub">
+          <li><a href="why-bother.html">Why bother?</a></li>
+          <li><a href="boundaries.html">Planet health check</a></li>
+          <li><a href="sixrs.html">The 6 Rs</a></li>
+          <li><a href="propofol.html">Plan your propofol</a></li>
+          <li><a href="evidence.html">Evidence library</a></li>
+          <li><a href="reading.html">Additional reading</a></li>
+        </ul></li>
+        <li><a href="feedback.html">Tell us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <div class="hero2">
+    <span class="pill soon">Proposed project</span>
+    <h1 style="margin-top:12px">Last one out, switch it off</h1>
+    <p class="lead">Nearly half the equipment in unused theatres is left on overnight. Switching off computers, anaesthetic machines and scavenging pumps could save a hospital with 20 theatres about 190,000 kWh a year.</p>
+    <p class="small muted" style="margin-top:10px">Status, December 2026: an idea, not yet agreed or started. The numbers below are another hospital's estimates, not York results. This is roadmap action 7.</p>
+  </div>
+
+  <section class="saving" aria-labelledby="saveH">
+    <h2 id="saveH">What could it save?</h2>
+    <p style="margin-top:8px;opacity:.9">Swansea Bay University Health Board estimated this for its 20 elective theatres, switching off for 13 extra hours a day.<sup><a href="#r1" style="color:#ffd166">1</a></sup></p>
+    <div class="big">
+      <div><b>190,212 kWh</b><span>of electricity a year, across computers, anaesthetic machines and scavenging pumps</span></div>
+      <div><b>≈ £53,000</b><span>a year at 28p per kWh (our arithmetic). The report itself says "well over £26,000".</span></div>
+      <div><b>49.7 tonnes</b><span>of CO₂e a year, at full uptake. About 44.8 tonnes at 90% uptake.</span></div>
+      <div><b>≈ 50%</b><span>of equipment in unused theatres was still on at the baseline audit</span></div>
+    </div>
+    <p class="foot">These are modelled estimates. The team had no measurements after the change, so no saving has been proven.</p>
+  </section>
+
+  <section class="block" aria-labelledby="tabH">
+    <h2 id="tabH">The potential saving, item by item</h2>
+    <div style="overflow-x:auto;max-width:100%"><table class="est" style="min-width:560px">
+      <thead><tr><th scope="col">Equipment</th><th scope="col" class="n">Number</th><th scope="col" class="n">Power each</th><th scope="col" class="n">kWh a year</th><th scope="col" class="n">kg CO₂e a year</th><th scope="col" class="n">Cost at 28p*</th></tr></thead>
+      <tbody>
+        <tr><td>Computers</td><td class="n">70</td><td class="n">200 W</td><td class="n">66,430</td><td class="n">17,375</td><td class="n">£18,600</td></tr>
+        <tr><td>Anaesthetic machines (type A)</td><td class="n">20</td><td class="n">210 W</td><td class="n">19,929</td><td class="n">5,212</td><td class="n">£5,580</td></tr>
+        <tr><td>Anaesthetic machines (type B)</td><td class="n">16</td><td class="n">570 W</td><td class="n">43,274</td><td class="n">11,318</td><td class="n">£12,117</td></tr>
+        <tr><td>Scavenging pumps</td><td class="n">17</td><td class="n">751 W</td><td class="n">60,579</td><td class="n">15,844</td><td class="n">£16,962</td></tr>
+        <tr class="hl"><td>Total</td><td class="n"></td><td class="n"></td><td class="n">190,212</td><td class="n">49,749</td><td class="n">£53,259</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:10px">Table from the Swansea Bay elective theatres shutdown check report.<sup><a href="#r1">1</a></sup> It assumes 13 hours off every day of the year. *The cost column is our own arithmetic from the report's kWh at 28p per kWh, which the report used; the report itself gives only "well over £26,000" for machines and pumps. Ventilation and lighting were left out because no data were available.</p>
+    <div class="notice" style="background:var(--accent-soft)"><b>If pumps cannot be switched off.</b> At Swansea Bay some scavenging control panels were faulty, so those pumps could not be turned off. Without the pumps the carbon saving was up to 30.5 tonnes a year.</div>
+  </section>
+
+  <section class="block" aria-labelledby="planH">
+    <h2 id="planH">How others made it stick</h2>
+    <ol class="steps">
+      <li><b>1. A shutdown list, built into the last case.</b>A short checklist added to the final-case sign-out each day. At Ayrshire and Arran, nursing and domestic staff, usually last to leave, led it.<sup><a href="#r2">2</a></sup></li>
+      <li><b>2. A poster where people will see it.</b>Swansea Bay put theirs near the ventilation and light panels and on the anaesthetic room exit doors.<sup><a href="#r1">1</a></sup></li>
+      <li><b>3. Make the morning easy.</b>Anaesthetic machines run their self-test when switched on, so shutting down moves that check rather than adding to it.<sup><a href="#r1">1</a></sup></li>
+      <li><b>4. Keep emergency cover.</b>Two or three theatres stay on standby. Ventilation goes off only when the theatre is closed, with no cases and no cleaning under way.<sup><a href="#r1">1</a>,<a href="#r2">2</a></sup></li>
+      <li><b>5. Measure it.</b>Count what is left on at the end of the day before and after. Ayrshire and Arran saw an 85% fall in unnecessary energy use after four months with a checklist.<sup><a href="#r2">2</a></sup></li>
+    </ol>
+    <div class="notice"><b>Safety first.</b> Never switch off kit a patient needs, and keep scavenging in use whenever anaesthetic gas is being used. The Swansea Bay team expected the usual machine checklist to catch anything not switched back on. Anything we adopt here must be agreed with Estates, Medical Electronics and IT.</div>
+  </section>
+
+  <section class="block" aria-labelledby="posterH">
+    <h2 id="posterH">Printable poster</h2>
+    <p class="lead">An A3 shutdown checklist based on these two sources. Check the scavenging pump and ventilation steps with Estates before you print.</p>
+    <figure class="poster">
+      <a href="img/switch-off-poster-A3.pdf" target="_blank" rel="noopener"><picture><source srcset="img/switch-off-poster.webp" type="image/webp"><img src="img/switch-off-poster.jpg" width="1100" height="1556" alt="Poster titled Last one out, switch it off. Shutdown checklist for the end of an elective list with five tick boxes: anaesthetic machine, scavenging pump, computers and monitors, lights, laminar flow ventilation. Keep two or three theatres on standby. 85% less unnecessary energy use after four months of a shutdown checklist. 190,212 kWh a year estimated saving at one 20-theatre hospital." loading="lazy"></picture></a>
+      <figcaption><a href="img/switch-off-poster-A3.pdf" target="_blank" rel="noopener">Download the A3 PDF</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="block" aria-labelledby="helpH">
+    <h2 id="helpH">How you can help</h2>
+    <p class="lead">Which theatre kit gets left on in your area? What would make switching it off easy?</p>
+    <p style="margin-top:12px"><a class="btn solid" href="feedback.html">Tell us anonymously</a> <a class="btn line" href="roadmap.html#a7">See it on the roadmap</a></p>
+  </section>
+
+  <section class="block" aria-labelledby="refH">
+    <h2 id="refH">References</h2>
+    <ol class="refs">
+      <li id="r1">Owen E, Range C, Hale G. Elective theatres shutdown check: SusQI project report, anaesthetics. Swansea Bay University Health Board, via the Centre for Sustainable Healthcare network. <a href="https://networks.sustainablehealthcare.org.uk/sites/default/files/resources/SusQI%20Project%20report%20-%20anaesthetics.pdf" rel="noopener">Report (PDF)</a>. Also summarised in Brooks L, et al. Br J Hosp Med 2026;87(3):52083, <a href="https://doi.org/10.31083/BJHM52083" rel="noopener">doi:10.31083/BJHM52083</a></li>
+      <li id="r2">National Green Theatres Programme. Action for adoption: switch off non-productive energy-consuming devices within your working environment. March 2024 (example from Crosshouse Hospital, NHS Ayrshire and Arran). <a href="https://www.nhscfsd.co.uk/media/v4qlnxsu/ngtp-switch-off-non-productive-devices-v10-4-march-2024.pdf" rel="noopener">PDF</a></li>
+    </ol>
+  </section>
+
+  <div class="more">
+    <div><h2>Other projects</h2><p class="muted" style="margin-top:6px">See everything we are working on and where you can join in.</p></div>
+    <a class="btn solid" href="projects.html">All projects →</a>
+  </div>
+</div>
+</main>
+<footer><div class="wrap">Theatre sustainability resources. Contains no patient or organisational data.</div></footer>
+<script src="nav.js"></script>
+</body>
+</html>
